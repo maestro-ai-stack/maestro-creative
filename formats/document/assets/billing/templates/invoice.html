@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>{{CSS}}</style>
+</head>
+<body>
+
+<div class="page-title">Invoice</div>
+
+<div class="header-grid">
+  <div class="header-left">
+    <div class="field">
+      <span class="label">Invoice number</span>
+      <span class="value">{{invoice_num}}</span>
+    </div>
+    <div class="field">
+      <span class="label">Issue date</span>
+      <span class="value">{{date}}</span>
+    </div>
+    <div class="field">
+      <span class="label">Due date</span>
+      <span class="value">{{due_date}}</span>
+    </div>
+  </div>
+  <div class="header-center">
+    <div class="field">
+      <span class="label">Bill to</span>
+      <span class="value">{{client_name}}</span>
+      <span class="value-secondary">{{client_email}}</span>
+    </div>
+    <div class="field" style="margin-top: 1.5em;">
+      <span class="label">From</span>
+      <span class="value">MAESTRO AI PTE. LTD.</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="logo"><img src="{{logo_base64}}" alt="Maestro"></div>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Description</th>
+      <th class="num" style="width:8%">Qty</th>
+      <th class="num" style="width:18%">Unit price</th>
+      <th class="num" style="width:18%">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#line_items}}
+    <tr>
+      <td>{{description}}</td>
+      <td class="num">{{qty}}</td>
+      <td class="num">{{currency}} {{unit_price}}</td>
+      <td class="num">{{currency}} {{amount}}</td>
+    </tr>
+    {{/line_items}}
+    <tr class="subtotal-row">
+      <td colspan="3" class="num">Subtotal</td>
+      <td class="num">{{currency}} {{total}}</td>
+    </tr>
+    <tr class="total-row">
+      <td colspan="3" class="num"><strong>Total</strong></td>
+      <td class="num"><strong>{{currency}} {{total}}</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="bank-details">
+  <div class="label">Bank details</div>
+  <p>Pay via bank transfer</p>
+  <p>Account Name: MAESTRO AI PTE LTD</p>
+  <p>Account No: 885413352356</p>
+  <p>Bank Name: DBS Bank Ltd.</p>
+  <p>Swift: DBSSSGSGXXX</p>
+  <p>Bank Code: 7171</p>
+  <p>Branch Name: Shenton Way (03)</p>
+  <p>Branch Number: 003</p>
+  <p>Bank Address: 12 Marina Boulevard, DBS Asia Central,<br>
+  Marina Bay Financial Centre Tower 3,<br>
+  Singapore 018982</p>
+  <p class="payment-ref">Remember to quote the invoice number as your payment reference.</p>
+</div>
+
+<div class="footer">
+  <hr>
+  <p><strong>Website:</strong> maestro.onl</p>
+  <p><strong>Registered Business Address:</strong></p>
+  <p>160 Robinson Road, #14-04 Singapore Business Federation Center, Singapore, 068914, SGP</p>
+  <p>UEN: 202547477W</p>
+</div>
+
+</body>
+</html>

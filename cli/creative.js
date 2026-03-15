@@ -1,0 +1,256 @@
+#!/usr/bin/env node
+/**
+ * creative — Unified CLI for maestro-creative (创意大师)
+ *
+ * Usage:
+ *   creative <format> <command> [options]
+ *   creative <shared-command> [options]
+ *
+ * Formats: handbook, poster, slides, doc, brand
+ * Shared:  build, qa, pdf, improve, help
+ */
+
+const path = require('node:path');
+const fs = require('node:fs');
+const { execSync } = require('node:child_process');
+const { info, success, fatal } = require('./lib/args');
+
+const HELP = `
+\x1b[1mmaestro-creative\x1b[0m — 创意大师 · Unified Creative Toolkit
+
+\x1b[36mUsage:\x1b[0m
+  creative <format> <command> [options]
+
+\x1b[36mFormats:\x1b[0m
+  \x1b[33mhandbook\x1b[0m     Print handbooks (A4, multi-page, saddle stitch)
+    init <dir>         Scaffold new handbook project
+    add-chapter <slug> Add chapter to existing project
+
+  \x1b[33mposter\x1b[0m       Single-page posters (A3/A4/custom)
+    new <dir>          Scaffold new poster project
+    map <dir>          Map-to-poster (GADM SVG → poster)
+
+  \x1b[33mslides\x1b[0m       HTML presentations
+    new <dir>          Scaffold new presentation
+
+  \x1b[33mdoc\x1b[0m          Business documents (XeLaTeX)
+    new <dir>          Scaffold new document project
+
+  \x1b[33mbrand\x1b[0m        Brand asset generation
+    generate <dir>     Generate logo variants
+
+\x1b[36mShared Commands:\x1b[0m (auto-detect format from cwd)
+  build [--serve]      Build project (Eleventy)
+  qa [--profile <p>]   Run QA checks (overflow + density)
+  pdf [--output <o>]   Export PDF via Puppeteer [--open]
+  improve [--target]   AI-native fix suggestions → markdown report
+
+\x1b[36mOptions:\x1b[0m
+  --use-case, -u   Use-case: travel|science|food|product|outdoor (handbook)
+  --theme, -t      Theme: editorial-classic|science-clean|natural-luxe|vivid-pop|avant-garde|monochrome-minimal
+  --title-zh       Chinese title
+  --title-en       English title
+  --chapters, -c   Comma-separated chapter slugs (handbook)
+  --wireframe, -w  Generate placeholder images
+  --size, -s       Paper size: a3|a4|a5|letter|WxH (poster)
+  --preset, -p     Slide preset (slides)
+  --template       Document template (doc)
+
+\x1b[36mExamples:\x1b[0m
+  creative handbook init ./travel-guide --use-case travel --theme editorial-classic \\
+    --title-zh "云南慢游" --chapters "kunming,dali,tengchong" --wireframe
+  creative poster new ./event-poster --size A3 --theme vivid-pop --title-zh "美食节"
+  creative slides new ./pitch --preset corporate --title "Q4 Review"
+  creative build --serve
+  creative pdf --open
+
+\x1b[2mhttps://maestro.onl\x1b[0m
+`;
+
+// Format registry — lazy-loaded
+const FORMATS = {
+  handbook: () => require('../formats/handbook'),
+  poster:   () => require('../formats/poster'),
+  slides:   () => require('../formats/slides'),
+  doc:      () => require('../formats/document'),
+  brand:    () => require('../formats/brand'),
+};
+
+// Shared commands that auto-detect format
+const SHARED_COMMANDS = ['build', 'qa', 'pdf', 'improve'];
+
+async function main() {
+  const args = process.argv.slice(2);
+  const first = args[0];
+
+  // Help
+  if (!first || first === 'help' || first === '--help' || first === '-h') {
+    console.log(HELP);
+    process.exit(0);
+  }
+
+  // Check if first arg is a format name
+  if (FORMATS[first]) {
+    const format = FORMATS[first]();
+    const command = args[1];
+
+    if (!command) {
+      fatal(`Usage: creative ${first} <command> [options]\nCommands: ${Object.keys(format.commands).join(', ')}`);
+    }
+
+    const handler = format.commands[command];
+    if (!handler) {
+      fatal(`Unknown ${first} command: "${command}". Available: ${Object.keys(format.commands).join(', ')}`);
+    }
+
+    await handler();
+    return;
+  }
+
+  // Check if first arg is a shared command
+  if (SHARED_COMMANDS.includes(first)) {
+    await runSharedCommand(first);
+    return;
+  }
+
+  // Unknown
+  fatal(`Unknown command: "${first}". Run "creative help" for usage.`);
+}
+
+async function runSharedCommand(command) {
+  const cwd = process.cwd();
+
+  if (command === 'build') {
+    // Detect if .eleventy.js exists
+    if (!fs.existsSync(path.join(cwd, '.eleventy.js'))) {
+      fatal('No .eleventy.js found. Run from a creative project directory.');
+    }
+    const serve = process.argv.includes('--serve') || process.argv.includes('-s');
+    const cmd = serve ? 'npx @11ty/eleventy --serve' : 'npx @11ty/eleventy';
+    info(`Running: ${cmd}`);
+    try {
+      execSync(cmd, { stdio: 'inherit', cwd });
+      success('Build complete → dist/');
+    } catch (err) {
+      fatal(`Build failed with exit code ${err.status}`);
+    }
+    return;
+  }
+
+  if (command === 'qa') {
+    const distDir = path.join(cwd, 'dist');
+    if (!fs.existsSync(path.join(distDir, 'index.html'))) {
+      fatal('No dist/index.html found. Run "creative build" first.');
+    }
+    const env = { ...process.env, NODE_PATH: path.join(cwd, 'node_modules') };
+    const SKILL_ROOT = path.resolve(__dirname, '../../maestro-skills/skills/handbook');
+    const overflowScript = path.join(SKILL_ROOT, 'scripts/overflow_detect.js');
+    const densityScript = path.join(SKILL_ROOT, 'scripts/density_check.js');
+    let hasIssues = false;
+
+    info('Running overflow detection...');
+    try { execSync(`node "${overflowScript}" --dist "${distDir}"`, { stdio: 'inherit', env }); }
+    catch { hasIssues = true; }
+
+    console.log('');
+    info('Running density check...');
+    try { execSync(`node "${densityScript}" --dist "${distDir}"`, { stdio: 'inherit', env }); }
+    catch { hasIssues = true; }
+
+    if (hasIssues) {
+      console.log('\n\x1b[33mQA issues found. Run "creative improve" for suggestions.\x1b[0m');
+      process.exit(1);
+    } else {
+      success('All QA checks passed');
+    }
+    return;
+  }
+
+  if (command === 'pdf') {
+    const distDir = path.join(cwd, 'dist');
+    const outputIdx = process.argv.indexOf('--output');
+    const output = outputIdx >= 0 ? path.resolve(process.argv[outputIdx + 1]) : path.join(cwd, 'output/output.pdf');
+
+    if (!fs.existsSync(path.join(distDir, 'index.html'))) {
+      fatal('No dist/index.html found. Run "creative build" first.');
+    }
+
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    const env = { ...process.env, NODE_PATH: path.join(cwd, 'node_modules') };
+    const pdfScript = path.resolve(__dirname, '../../maestro-skills/skills/handbook/scripts/generate_pdf.js');
+
+    info(`Generating PDF → ${output}`);
+    try {
+      execSync(`node "${pdfScript}" --dist "${distDir}" --output "${output}"`, { stdio: 'inherit', env });
+      success(`PDF exported: ${output}`);
+    } catch {
+      fatal('PDF generation failed');
+    }
+
+    if (process.argv.includes('--open')) {
+      try { execSync(`open "${output}"`, { stdio: 'ignore' }); } catch { /* ignore */ }
+    }
+    return;
+  }
+
+  if (command === 'improve') {
+    const distDir = path.join(cwd, 'dist');
+    if (!fs.existsSync(path.join(distDir, 'index.html'))) {
+      fatal('No dist/index.html found. Run "creative build" first.');
+    }
+
+    let puppeteer;
+    try {
+      puppeteer = require(path.join(cwd, 'node_modules', 'puppeteer'));
+    } catch {
+      try { puppeteer = require('puppeteer'); }
+      catch { fatal('puppeteer not installed. Run: npm install puppeteer'); }
+    }
+
+    const { startServer } = require('./lib/server');
+    const outputPath = path.join(cwd, 'output/improve-report.md');
+
+    info('Analyzing pages...');
+    const port = 3851;
+    const server = await startServer(distDir, port);
+    const browser = await puppeteer.launch({ headless: 'new' });
+    const page = await browser.newPage();
+    await page.goto(`http://localhost:${port}/index.html`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await new Promise(r => setTimeout(r, 3000));
+
+    const analysis = await page.evaluate(() => {
+      const pages = document.querySelectorAll('.page');
+      return Array.from(pages).map((el, i) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          page: i + 1,
+          overflow: el.scrollHeight - el.clientHeight,
+          imgCount: el.querySelectorAll('img, svg').length,
+          textBlocks: el.querySelectorAll('p, h1, h2, h3, li').length,
+        };
+      });
+    });
+
+    await browser.close();
+    server.close();
+
+    // Generate report
+    const lines = ['# Improvement Report', '', `Generated: ${new Date().toISOString().slice(0, 16)}`, ''];
+    const overflows = analysis.filter(p => p.overflow > 2);
+    lines.push(`## Overflow (${overflows.length} pages)`, '');
+    if (overflows.length === 0) lines.push('No overflow issues.');
+    else overflows.forEach(p => {
+      const sev = p.overflow > 30 ? 'P1 structural' : p.overflow > 10 ? 'P2 moderate' : 'P3 cosmetic';
+      lines.push(`- **P${p.page}**: ${p.overflow}px overflow (${sev})`);
+    });
+    lines.push('', `## Summary`, '', `- Total pages: ${analysis.length}`, `- Overflow pages: ${overflows.length}`, '');
+
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    fs.writeFileSync(outputPath, lines.join('\n'));
+    success(`Report → ${outputPath}`);
+    console.log(lines.join('\n'));
+    return;
+  }
+}
+
+main().catch(err => { console.error(err); process.exit(1); });

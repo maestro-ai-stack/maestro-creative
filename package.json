@@ -1,0 +1,25 @@
+{
+  "name": "maestro-creative",
+  "version": "0.1.0",
+  "description": "Unified creative toolkit — handbooks, posters, slides, documents, brand assets",
+  "bin": {
+    "creative": "./cli/creative.js"
+  },
+  "scripts": {
+    "test": "node tests/smoke.test.js"
+  },
+  "keywords": [
+    "design", "handbook", "poster", "slides", "brand",
+    "print", "pdf", "css-paged-media", "eleventy", "creative"
+  ],
+  "author": "Maestro AI <hello@maestro.onl>",
+  "license": "MIT",
+  "homepage": "https://maestro.onl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maestro-ai-tech/maestro-creative"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

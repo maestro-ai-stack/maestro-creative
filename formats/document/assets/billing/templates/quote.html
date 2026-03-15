@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>{{CSS}}</style>
+</head>
+<body>
+
+<div class="page-title">Quotation</div>
+<div class="logo-center"><img src="{{logo_base64}}" alt="Maestro"></div>
+<hr class="header-rule">
+
+<div class="meta-grid">
+  <div class="meta-left">
+    <p><span class="meta-label">To:</span> {{client_name}}</p>
+    <p>{{client_email}}</p>
+    <p>{{institution}}</p>
+  </div>
+  <div class="meta-right">
+    <p><span class="meta-label">Ref:</span> {{ref}}</p>
+    <p><span class="meta-label">Date:</span> {{date}}</p>
+    <p><span class="meta-label">Valid until:</span> {{valid_until}}</p>
+  </div>
+</div>
+
+<div class="project-section">
+  <div class="project-title">{{project_title}}</div>
+  <div class="project-desc">{{project_description}}</div>
+</div>
+
+{{#reference_note}}
+<p class="reference-note">{{reference_note}}</p>
+{{/reference_note}}
+
+{{#two_paths}}
+<h2>{{path_a_title}}</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:6%">#</th>
+      <th style="width:22%">Milestone</th>
+      <th>Deliverable</th>
+      <th class="num" style="width:14%">{{currency}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#path_a_milestones}}
+    <tr>
+      <td>{{num}}</td>
+      <td>{{name}}</td>
+      <td>{{description}}</td>
+      <td class="num">{{amount}}</td>
+    </tr>
+    {{/path_a_milestones}}
+  </tbody>
+</table>
+<p class="path-note">{{path_a_note}}</p>
+
+<h2>{{path_b_title}}</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:6%">#</th>
+      <th style="width:22%">Milestone</th>
+      <th>Deliverable</th>
+      <th class="num" style="width:14%">{{currency}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#path_b_milestones}}
+    <tr>
+      <td>{{num}}</td>
+      <td>{{name}}</td>
+      <td>{{description}}</td>
+      <td class="num">{{amount}}</td>
+    </tr>
+    {{/path_b_milestones}}
+    <tr class="total-row">
+      <td colspan="3" style="text-align: right;"><strong>Total</strong></td>
+      <td class="num"><strong>{{path_b_total}}</strong></td>
+    </tr>
+  </tbody>
+</table>
+<p class="path-note">{{path_b_note}}</p>
+{{/two_paths}}
+
+{{#has_milestones}}
+<table>
+  <thead>
+    <tr>
+      <th style="width:6%">#</th>
+      <th style="width:22%">Milestone</th>
+      <th>Deliverable</th>
+      <th class="num" style="width:14%">{{currency}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#milestones}}
+    <tr>
+      <td>{{num}}</td>
+      <td>{{name}}</td>
+      <td>{{description}}</td>
+      <td class="num">{{amount}}</td>
+    </tr>
+    {{/milestones}}
+    {{#total}}
+    <tr class="total-row">
+      <td colspan="3" style="text-align: right;"><strong>Total</strong></td>
+      <td class="num"><strong>{{total}}</strong></td>
+    </tr>
+    {{/total}}
+  </tbody>
+</table>
+{{/has_milestones}}
+
+{{#recommended_entry}}
+<p class="recommended-entry">{{recommended_entry}}</p>
+{{/recommended_entry}}
+
+{{#has_deliverables}}
+<h2>Deliverables</h2>
+<ul class="clean">
+  {{#deliverables}}
+  <li>{{.}}</li>
+  {{/deliverables}}
+</ul>
+{{/has_deliverables}}
+
+{{#has_includes}}
+<h2>Scope</h2>
+<ul class="clean">
+  {{#includes}}
+  <li>{{.}}</li>
+  {{/includes}}
+</ul>
+{{/has_includes}}
+
+{{#has_excludes}}
+<h2>Exclusions</h2>
+<ul class="clean">
+  {{#excludes}}
+  <li>{{.}}</li>
+  {{/excludes}}
+</ul>
+{{/has_excludes}}
+
+{{#revision_policy}}
+<h2>Revisions</h2>
+<ul class="clean">
+  <li>Bug fixes (data errors, processing defects): corrected at no charge</li>
+  <li>Methodology revisions: one round included; additional rounds quoted separately</li>
+  <li>New requirements: quoted as separate engagement</li>
+</ul>
+{{/revision_policy}}
+
+{{#has_terms}}
+<h2>Terms</h2>
+<ol class="terms">
+  {{#terms}}
+  <li>{{.}}</li>
+  {{/terms}}
+</ol>
+{{/has_terms}}
+
+<div class="footer">
+  <hr>
+  <p>MAESTRO AI PTE. LTD. &middot; maestro.onl</p>
+  <p>160 Robinson Road, #14-04 Singapore Business Federation Center, Singapore 068914 &middot; UEN: 202547477W</p>
+</div>
+
+</body>
+</html>

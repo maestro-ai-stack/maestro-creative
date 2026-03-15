@@ -1,0 +1,73 @@
+/**
+ * slides/scaffolds/base.css
+ * Required base CSS for all presentations.
+ * Uses transform-based slides (NOT scroll-snap — see CSS Gotchas in skill.md).
+ */
+
+/* ── Reset & root ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100%;
+    overflow: hidden; /* clip everything — slides are fixed-positioned */
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ── Typography scale (override per theme) ── */
+:root {
+    --title-size:   clamp(1.5rem, 5vw, 4rem);
+    --h2-size:      clamp(1.25rem, 3.5vw, 2.5rem);
+    --body-size:    clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size:   clamp(0.65rem, 1vw, 0.875rem);
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap:  clamp(0.5rem, 2vw, 2rem);
+}
+
+/* ── Slide base — transform-based positioning ── */
+.slide {
+    position: fixed;
+    inset: 0;
+    width: 100vw; height: 100vh; height: 100dvh;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    padding: var(--slide-padding);
+
+    /* Default: parked below viewport */
+    transform: translateY(100%);
+    visibility: hidden;
+
+    /* visibility hides only AFTER transform finishes (delay = transition duration) */
+    transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0s 0.48s;
+}
+
+/* Active slide: centred in viewport */
+.slide.active {
+    transform: translateY(0);
+    visibility: visible;
+    /* visibility shows immediately on enter */
+    transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0s;
+}
+
+/* Forward exit: pushed above viewport */
+.slide.exit-up {
+    transform: translateY(-100%);
+    visibility: visible;
+    transition: transform 0.48s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0s 0.48s;
+}
+
+/* ── Slide content wrapper ── */
+.slide-content {
+    flex: 1;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    max-height: 100%; overflow: hidden;
+    gap: var(--content-gap);
+}
+
+/* ── Responsive height breakpoints ── */
+@media (max-height: 700px) { :root { --slide-padding: clamp(0.75rem, 3vw, 2rem); } }
+@media (max-height: 600px) { :root { --title-size: clamp(1.2rem, 4vw, 2.5rem); } }
+@media (max-height: 500px) { :root { --title-size: clamp(1rem, 3.5vw, 2rem); --body-size: clamp(0.65rem, 1.2vw, 0.9rem); } }

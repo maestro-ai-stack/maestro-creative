@@ -1,0 +1,36 @@
+# maestro-creative
+
+> Unified creative toolkit. Generate handbooks, posters, slides, documents, and brand assets from one CLI.
+
+## Usage
+
+```bash
+# CLI entry point
+node cli/creative.js <format> <command> [options]
+
+# Formats: handbook, poster, slides, doc, brand
+# Shared commands: build, qa, pdf, improve
+```
+
+## Formats
+
+- handbook: Multi-page A4 print handbooks (Eleventy + Puppeteer). 5 use-cases (travel, science, food, product, outdoor), 6 themes, 7 page primitives.
+- poster: Single-page posters (A3/A4/custom). Map-to-poster via GADM SVG.
+- slides: Self-contained HTML presentations. 12 style presets.
+- doc: XeLaTeX business documents (quarterly reports, proposals, invoices).
+- brand: Logo variant generation (50+ sizes for web/iOS/Android/social/print).
+
+## Design System
+
+6 themes: editorial-classic, science-clean, natural-luxe, vivid-pop, avant-garde, monochrome-minimal.
+CSS variables for all design tokens. CJK + Latin bilingual support. 8pt grid for print.
+
+## File Structure
+
+- cli/creative.js — unified CLI entry point
+- core/ — shared design core (tokens, themes, QA, rendering)
+- formats/ — format-specific adapters
+- primitives/ — reusable .njk + .css visual components
+- themes/ — CSS variable blocks per theme
+- generators/ — Python asset generators (map, illustration, diagram, brand)
+- reference/ — design knowledge (tokens, paper sizes, use-cases)

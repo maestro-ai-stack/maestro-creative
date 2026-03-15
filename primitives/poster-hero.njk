@@ -1,0 +1,33 @@
+<div class="page page--poster" style="--ch-color:{{ poster.color }};">
+  <div class="poster-hero">
+    <img class="poster-hero__img" src="{{ poster.image }}" alt="{{ poster.title_zh }}">
+    <div class="poster-hero__overlay"></div>
+    <div class="poster-hero__content">
+      {% if poster.eyebrow %}
+      <span class="poster-hero__eyebrow">{{ poster.eyebrow }}</span>
+      {% endif %}
+      <h1 class="poster-hero__title-zh">{{ poster.title_zh }}</h1>
+      {% if poster.subtitle_zh %}
+      <p class="poster-hero__subtitle-zh">{{ poster.subtitle_zh }}</p>
+      {% endif %}
+      {% if poster.title_en %}
+      <p class="poster-hero__title-en">{{ poster.title_en }}</p>
+      {% endif %}
+    </div>
+    {% if poster.stats %}
+    <div class="poster-hero__stats">
+      {% for s in poster.stats %}
+      <div class="poster-hero__stat">
+        <span class="poster-hero__stat-value">{{ s.value }}</span>
+        <span class="poster-hero__stat-label">{{ s.label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if poster.footer %}
+    <div class="poster-hero__footer">
+      <span class="poster-hero__footer-text">{{ poster.footer }}</span>
+    </div>
+    {% endif %}
+  </div>
+</div>
