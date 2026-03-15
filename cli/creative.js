@@ -143,18 +143,23 @@ async function runSharedCommand(command) {
       fatal('No dist/index.html found. Run "creative build" first.');
     }
     const env = { ...process.env, NODE_PATH: path.join(cwd, 'node_modules') };
-    const SKILL_ROOT = path.resolve(__dirname, '../../maestro-skills/skills/handbook');
-    const overflowScript = path.join(SKILL_ROOT, 'scripts/overflow_detect.js');
-    const densityScript = path.join(SKILL_ROOT, 'scripts/density_check.js');
+    const HANDBOOK_SCRIPTS = path.resolve(__dirname, '../../../maestro-skills/skills/handbook/scripts');
+    const overflowScript = path.join(HANDBOOK_SCRIPTS, 'overflow_detect.js');
+    const densityScript = path.join(HANDBOOK_SCRIPTS, 'density_check.js');
     let hasIssues = false;
 
+    const profileIdx = process.argv.indexOf('--profile');
+    const profile = profileIdx >= 0 ? process.argv[profileIdx + 1] : 'magazine';
+    const tolIdx = process.argv.indexOf('--tolerance');
+    const tolerance = tolIdx >= 0 ? process.argv[tolIdx + 1] : '2';
+
     info('Running overflow detection...');
-    try { execSync(`node "${overflowScript}" --dist "${distDir}"`, { stdio: 'inherit', env }); }
+    try { execSync(`node "${overflowScript}" --dist "${distDir}" --tolerance ${tolerance}`, { stdio: 'inherit', env }); }
     catch { hasIssues = true; }
 
     console.log('');
-    info('Running density check...');
-    try { execSync(`node "${densityScript}" --dist "${distDir}"`, { stdio: 'inherit', env }); }
+    info(`Running density check (profile: ${profile})...`);
+    try { execSync(`node "${densityScript}" --dist "${distDir}" --profile ${profile}`, { stdio: 'inherit', env }); }
     catch { hasIssues = true; }
 
     if (hasIssues) {
@@ -177,7 +182,7 @@ async function runSharedCommand(command) {
 
     fs.mkdirSync(path.dirname(output), { recursive: true });
     const env = { ...process.env, NODE_PATH: path.join(cwd, 'node_modules') };
-    const pdfScript = path.resolve(__dirname, '../../maestro-skills/skills/handbook/scripts/generate_pdf.js');
+    const pdfScript = path.resolve(__dirname, '../../../maestro-skills/skills/handbook/scripts/generate_pdf.js');
 
     info(`Generating PDF → ${output}`);
     try {
