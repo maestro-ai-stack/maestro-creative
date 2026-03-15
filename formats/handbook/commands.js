@@ -77,7 +77,7 @@ async function init() {
   fs.writeFileSync(path.join(projectDir, 'src/assets/theme.css'), `/* Theme: ${theme} */\n${themeCSS}\n`);
   success(`Extracted theme "${theme}"`);
 
-  // 4. Page primitives + base CSS
+  // 4. Page primitives + base CSS + use-case-specific partials
   const partialsDir = path.join(projectDir, 'src/_includes/partials');
   const { files: primFiles } = extractPrimitives(PRIMITIVES_MD, partialsDir);
   // Copy base.css (reset, @page, .page sizing, variable bridge)
@@ -85,7 +85,14 @@ async function init() {
     path.join(CREATIVE_ROOT, 'primitives/base.css'),
     path.join(partialsDir, 'base.css')
   );
-  success(`Extracted ${primFiles.length} page primitives + base.css`);
+  // Copy use-case-specific partials if available
+  const ucDir = path.join(CREATIVE_ROOT, 'primitives', useCase);
+  if (fs.existsSync(ucDir)) {
+    for (const f of fs.readdirSync(ucDir)) {
+      fs.copyFileSync(path.join(ucDir, f), path.join(partialsDir, f));
+    }
+  }
+  success(`Extracted ${primFiles.length} page primitives + base.css + ${useCase} partials`);
 
   // 5. Fonts
   const fontsQuery = loadThemeFonts(theme);
@@ -109,10 +116,21 @@ async function init() {
 
   // 8. index.njk
   const chapterIncludes = generateChapterIncludes(chapters, useCase);
+  // Use-case CSS include (if exists)
+  const ucCssPath = path.join(partialsDir, `${useCase}.css`);
+  const ucCssInclude = fs.existsSync(ucCssPath)
+    ? `{% include "partials/${useCase}.css" %}`
+    : '';
+  // Use-case-specific cover/backcover or generic
+  const coverInclude = useCaseCoverInclude(useCase, partialsDir);
+  const backcoverInclude = useCaseBackcoverInclude(useCase, partialsDir);
   const indexTpl = fs.readFileSync(path.join(__dirname, 'scaffolds/index.njk.tpl'), 'utf-8');
   fs.writeFileSync(path.join(projectDir, 'src/index.njk'), indexTpl
     .replace(/__TITLE_ZH__/g, titleZh)
     .replace(/__TITLE_EN__/g, titleEn)
+    .replace(/__USECASE_CSS__/g, ucCssInclude)
+    .replace(/__COVER_INCLUDE__/g, coverInclude)
+    .replace(/__BACKCOVER_INCLUDE__/g, backcoverInclude)
     .replace(/__CHAPTER_INCLUDES__/g, chapterIncludes));
   success('Generated index.njk');
 
@@ -202,29 +220,65 @@ async function addChapter() {
 
 // ═══ Helpers ═══
 
+function useCaseCoverInclude(useCase, partialsDir) {
+  const ucCover = path.join(partialsDir, 'cover.njk');
+  if (fs.existsSync(ucCover)) return '{% include "partials/cover.njk" %}';
+  return '{% include "partials/cover-backcover--cover-html.njk" %}';
+}
+
+function useCaseBackcoverInclude(useCase, partialsDir) {
+  const ucBack = path.join(partialsDir, 'backcover.njk');
+  if (fs.existsSync(ucBack)) return '{% include "partials/backcover.njk" %}';
+  return '{% include "partials/cover-backcover--backcover-html.njk" %}';
+}
+
 function generateChapterIncludes(chapters, useCase) {
-  const seqs = {
-    travel: ['hero-page', 'intro-page', 'card-grid', 'card-grid', 'deep-block'],
-    science: ['hero-page', 'intro-page', 'card-grid', 'reference-page'],
-    food: ['hero-page', 'intro-page', 'card-grid', 'reference-page'],
-    product: ['hero-page', 'card-grid', 'reference-page'],
-    outdoor: ['hero-page', 'intro-page', 'card-grid', 'reference-page'],
+  // Use-case-specific page sequences with actual partial filenames
+  const sequences = {
+    science: [
+      { page: 'Hero', partial: 'hero.njk' },
+      { page: 'Overview', partial: 'overview.njk' },
+      { page: 'Process', partial: 'process.njk' },
+      { page: 'Glossary', partial: 'glossary.njk' },
+    ],
+    travel: [
+      { page: 'Hero', partial: 'hero-page.njk' },
+      { page: 'Intro', partial: 'intro-page.njk' },
+      { page: 'Spots', partial: 'card-grid--card-grid.njk' },
+      { page: 'Food', partial: 'card-grid--card-grid.njk' },
+      { page: 'History', partial: 'deep-block.njk' },
+    ],
+    food: [
+      { page: 'Hero', partial: 'hero-page.njk' },
+      { page: 'Intro', partial: 'intro-page.njk' },
+      { page: 'Dishes', partial: 'card-grid--card-grid.njk' },
+      { page: 'Reference', partial: 'reference-page.njk' },
+    ],
+    product: [
+      { page: 'Hero', partial: 'hero-page.njk' },
+      { page: 'Features', partial: 'card-grid--card-grid.njk' },
+      { page: 'Specs', partial: 'reference-page.njk' },
+    ],
+    outdoor: [
+      { page: 'Hero', partial: 'hero-page.njk' },
+      { page: 'Intro', partial: 'intro-page.njk' },
+      { page: 'Stops', partial: 'card-grid--card-grid.njk' },
+      { page: 'Safety', partial: 'reference-page.njk' },
+    ],
   };
-  const seq = seqs[useCase] || seqs.travel;
-  const partialMap = {
-    'hero-page': 'hero-page', 'intro-page': 'intro-page',
-    'card-grid': 'card-grid--card-grid', 'deep-block': 'deep-block',
-    'feature-spread': 'feature-spread', 'reference-page': 'reference-page',
-  };
+
+  const seq = sequences[useCase] || sequences.travel;
   const lines = [];
-  for (const ch of chapters) {
-    lines.push(`\n{# ═══ ${ch.toUpperCase()} ═══ #}`);
-    for (let i = 0; i < seq.length; i++) {
-      lines.push(`{# Page ${i + 1}: ${seq[i]} #}`);
-      lines.push(`{% set ch = chapters.${ch} %}`);
-      lines.push(`{% include "partials/${partialMap[seq[i]] || seq[i]}.njk" %}`);
+
+  for (const chapter of chapters) {
+    lines.push(`\n{# ═══ ${chapter.toUpperCase()} ═══ #}`);
+    for (const s of seq) {
+      lines.push(`{# ${s.page} #}`);
+      lines.push(`{% set ch = chapters["${chapter}"] %}`);
+      lines.push(`{% include "partials/${s.partial}" %}`);
     }
   }
+
   return lines.join('\n');
 }
 

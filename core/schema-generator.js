@@ -72,7 +72,7 @@ color_dark: "${colorDark}"
 days: "Day 1-2"
 tagline_zh: "${loremZh(0).slice(0, 25)}"
 tagline_en: "Discover the charm of ${en}"
-hero_image: "${img}/hero.jpg"
+hero_image: "${img}/hero.svg"
 eyebrow: "CHAPTER"
 
 page:
@@ -113,7 +113,7 @@ spots:
     en: Attraction One
     meta_zh: "09:00-17:00 · 免费"
     meta_en: "09:00-17:00 · Free"
-    image: "${img}/spot-1.jpg"
+    image: "${img}/spot-1.svg"
     body_zh: |
       ${loremZh(0)}
     body_en: |
@@ -124,7 +124,7 @@ spots:
     en: Attraction Two
     meta_zh: "08:00-18:00 · ¥50"
     meta_en: "08:00-18:00 · ¥50"
-    image: "${img}/spot-2.jpg"
+    image: "${img}/spot-2.svg"
     body_zh: |
       ${loremZh(1)}
     body_en: |
@@ -133,7 +133,7 @@ spots:
     tip_en: "${loremEn(2).slice(0, 40)}"
   - zh: 景点三
     en: Attraction Three
-    image: "${img}/spot-3.jpg"
+    image: "${img}/spot-3.svg"
     body_zh: |
       ${loremZh(2)}
     body_en: |
@@ -142,25 +142,25 @@ spots:
 foods:
   - zh: 特色菜一
     en: Local Dish One
-    image: "${img}/food-1.jpg"
+    image: "${img}/food-1.svg"
     desc_zh: "${loremZh(0).slice(0, 40)}"
     desc_en: "${loremEn(0).slice(0, 60)}"
     price: "¥20-30"
   - zh: 特色菜二
     en: Local Dish Two
-    image: "${img}/food-2.jpg"
+    image: "${img}/food-2.svg"
     desc_zh: "${loremZh(1).slice(0, 40)}"
     desc_en: "${loremEn(1).slice(0, 60)}"
     price: "¥15-25"
   - zh: 特色菜三
     en: Local Dish Three
-    image: "${img}/food-3.jpg"
+    image: "${img}/food-3.svg"
     desc_zh: "${loremZh(2).slice(0, 40)}"
     desc_en: "${loremEn(2).slice(0, 60)}"
     price: "¥30-50"
   - zh: 特色菜四
     en: Local Dish Four
-    image: "${img}/food-4.jpg"
+    image: "${img}/food-4.svg"
     desc_zh: "${loremZh(3).slice(0, 40)}"
     desc_en: "${loremEn(3).slice(0, 60)}"
     price: "¥10-20"
@@ -204,7 +204,7 @@ title_zh: "${zh}"
 title_en: "${en}"
 subtitle_zh: "探索${zh}的奥秘"
 subtitle_en: "Exploring the mysteries of ${en}"
-hero_image: "${img}/hero.jpg"
+hero_image: "${img}/hero.svg"
 eyebrow: "TOPIC"
 
 overview_zh: |
@@ -212,11 +212,20 @@ overview_zh: |
 overview_en: |
   ${loremEn(0)} ${loremEn(1)}
 
+equation:
+  formula: "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂"
+  label: "CORE EQUATION"
+
+process_callout:
+  label: "SUMMARY"
+  body_zh: "${loremZh(4)}"
+
 page:
   stats:
     - { label_zh: 发现年份, label_en: Discovered, value: "1890" }
     - { label_zh: 关键反应, label_en: Key Reactions, value: "6" }
     - { label_zh: 涉及酶, label_en: Enzymes, value: "12+" }
+    - { label_zh: 峰值波长, label_en: "Peak λ", value: "680nm" }
 
 key_concepts:
   - zh: 核心概念一
@@ -264,13 +273,13 @@ process_steps:
 specimens:
   - zh: 标本一
     en: Specimen One
-    image: "${img}/specimen-1.jpg"
+    image: "${img}/specimen-1.svg"
     desc_zh: "${loremZh(0).slice(0, 40)}"
     desc_en: "${loremEn(0).slice(0, 60)}"
     classification: "Genus species"
   - zh: 标本二
     en: Specimen Two
-    image: "${img}/specimen-2.jpg"
+    image: "${img}/specimen-2.svg"
     desc_zh: "${loremZh(1).slice(0, 40)}"
     desc_en: "${loremEn(1).slice(0, 60)}"
     classification: "Genus species"
@@ -300,7 +309,7 @@ color: "${color}"
 color_dark: "${colorDark}"
 region_zh: "${zh}地区"
 region_en: "${en} Region"
-hero_image: "${img}/hero.jpg"
+hero_image: "${img}/hero.svg"
 eyebrow: "CUISINE"
 
 origin_zh: |
@@ -320,7 +329,7 @@ page:
 signature_dishes:
   - zh: 招牌菜一
     en: Signature Dish One
-    image: "${img}/dish-1.jpg"
+    image: "${img}/dish-1.svg"
     story_zh: |
       ${loremZh(0)}
     story_en: |
@@ -329,7 +338,7 @@ signature_dishes:
     ingredients_zh: 主料、辅料、调料
   - zh: 招牌菜二
     en: Signature Dish Two
-    image: "${img}/dish-2.jpg"
+    image: "${img}/dish-2.svg"
     story_zh: |
       ${loremZh(1)}
     story_en: |
@@ -338,7 +347,7 @@ signature_dishes:
     ingredients_zh: 主料、辅料、调料
   - zh: 招牌菜三
     en: Signature Dish Three
-    image: "${img}/dish-3.jpg"
+    image: "${img}/dish-3.svg"
     story_zh: |
       ${loremZh(2)}
     story_en: |
@@ -382,7 +391,7 @@ product_zh: "${zh}"
 product_en: "${en}"
 tagline_zh: "性能新标杆"
 tagline_en: "The new benchmark"
-hero_image: "${img}/hero.jpg"
+hero_image: "${img}/hero.svg"
 eyebrow: "PRODUCT"
 
 page:
@@ -407,12 +416,12 @@ value_props:
 features:
   - zh: 功能特性一
     en: Feature One
-    image: "${img}/feature-1.jpg"
+    image: "${img}/feature-1.svg"
     spec_zh: "规格参数"
     spec_en: "Specification"
   - zh: 功能特性二
     en: Feature Two
-    image: "${img}/feature-2.jpg"
+    image: "${img}/feature-2.svg"
     spec_zh: "规格参数"
     spec_en: "Specification"
 
@@ -440,7 +449,7 @@ trail_en: "${en}"
 difficulty: "★★★☆☆"
 distance: "25km"
 elevation: "+1,200m / -1,000m"
-hero_image: "${img}/hero.jpg"
+hero_image: "${img}/hero.svg"
 eyebrow: "TRAIL"
 
 overview_zh: |
@@ -463,7 +472,7 @@ stops:
       ${loremZh(0)}
     body_en: |
       ${loremEn(0)}
-    image: "${img}/stop-1.jpg"
+    image: "${img}/stop-1.svg"
   - zh: 中途站
     en: Midpoint Camp
     km: 12
@@ -472,7 +481,7 @@ stops:
       ${loremZh(1)}
     body_en: |
       ${loremEn(1)}
-    image: "${img}/stop-2.jpg"
+    image: "${img}/stop-2.svg"
   - zh: 终点
     en: End Point
     km: 25
@@ -481,7 +490,7 @@ stops:
       ${loremZh(2)}
     body_en: |
       ${loremEn(2)}
-    image: "${img}/stop-3.jpg"
+    image: "${img}/stop-3.svg"
 
 gear:
   - { zh: 登山杖, en: Trekking Poles, essential: true, desc_zh: "下坡保护膝盖", desc_en: "Essential for downhill" }

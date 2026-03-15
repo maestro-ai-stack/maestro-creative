@@ -1,0 +1,24 @@
+{# ═══ SCIENCE HERO ═══ #}
+<div class="page sc-hero">
+  <div class="sc-hero__visual">
+    {% if ch.hero_image %}<img src="{{ ch.hero_image }}" alt="{{ ch.title_zh }}">{% endif %}
+  </div>
+  <div class="sc-hero__grain"></div>
+  <div class="sc-hero__grad"></div>
+  <div class="sc-hero__content">
+    {% if ch.eyebrow %}<div class="sc-hero__badge">{{ ch.eyebrow }}</div>{% endif %}
+    <h1 class="sc-hero__title">{{ ch.title_zh }}</h1>
+    {% if ch.subtitle_zh %}<p class="sc-hero__sub">{{ ch.subtitle_zh }}</p>{% endif %}
+    <p class="sc-hero__en">{{ ch.title_en }}{% if ch.subtitle_en %} — {{ ch.subtitle_en }}{% endif %}</p>
+  </div>
+  {% if ch.page.stats %}
+  <div class="sc-hero__stats">
+    {% for s in ch.page.stats %}
+    <div class="sc-hero__stat">
+      <b>{{ s.value }}</b>
+      <span>{{ s.label_en }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

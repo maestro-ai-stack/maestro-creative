@@ -14,17 +14,18 @@ permalink: /index.html
 <style>
 {% include "partials/base.css" %}
 {% include "partials/pages.css" %}
+__USECASE_CSS__
 </style>
 </head>
 <body>
 
 {# ═══ COVER ═══ #}
-{% include "partials/cover-backcover--cover-html.njk" %}
+__COVER_INCLUDE__
 
 __CHAPTER_INCLUDES__
 
 {# ═══ BACKCOVER ═══ #}
-{% include "partials/cover-backcover--backcover-html.njk" %}
+__BACKCOVER_INCLUDE__
 
 </body>
 </html>

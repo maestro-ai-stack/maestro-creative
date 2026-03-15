@@ -1,0 +1,28 @@
+{# ═══ SCIENCE PROCESS (DARK) ═══ #}
+<div class="page sc-proc">
+  <div class="sc-pad">
+    <h2 class="sc-proc__h">实验步骤</h2>
+    <p class="sc-proc__hen">{{ ch.title_en }} — Step by Step</p>
+
+    {% for step in ch.process_steps %}
+    <div class="sc-step" data-n="{{ "0" if step.step < 10 }}{{ step.step }}">
+      <div class="sc-step__side">
+        <span class="sc-step__n">STEP {{ "0" if step.step < 10 }}{{ step.step }}</span>
+        <h3 class="sc-step__zh">{{ step.zh }}</h3>
+        <p class="sc-step__en-side">{{ step.en }}</p>
+      </div>
+      <div class="sc-step__body">
+        <p class="sc-step__d">{{ step.detail_zh | trim | replace("\n"," ") }}</p>
+        <p class="sc-step__de">{{ step.detail_en | trim | replace("\n"," ") }}</p>
+      </div>
+    </div>
+    {% endfor %}
+
+    {% if ch.process_callout %}
+    <div class="sc-callout">
+      <div class="sc-callout__label">{{ ch.process_callout.label | default("SUMMARY") }}</div>
+      <p class="sc-callout__zh">{{ ch.process_callout.body_zh }}</p>
+    </div>
+    {% endif %}
+  </div>
+</div>

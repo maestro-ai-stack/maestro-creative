@@ -1,0 +1,45 @@
+{# ═══ SCIENCE GLOSSARY ═══ #}
+<div class="page">
+  <div class="sc-pad">
+    {% if ch.specimens and ch.specimens.length %}
+    <div class="sdiv">
+      <div class="sdiv__r"></div>
+      <span class="sdiv__zh">代表物种</span>
+      <span class="sdiv__en">SPECIMENS</span>
+      <div class="sdiv__r"></div>
+    </div>
+
+    <div class="sc-specimens">
+      {% for s in ch.specimens %}
+      <div class="sc-spec{% if loop.index % 2 == 0 %} sc-spec--green{% endif %}">
+        {% if s.image %}<img src="{{ s.image }}" alt="{{ s.zh }}">{% endif %}
+        <div class="sc-spec__ov">
+          <p class="sc-spec__zh">{{ s.zh }}</p>
+          <p class="sc-spec__en">{{ s.en }}</p>
+          {% if s.classification %}<span class="sc-spec__cls">{{ s.classification }}</span>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if ch.glossary and ch.glossary.length %}
+    <div class="sdiv">
+      <div class="sdiv__r"></div>
+      <span class="sdiv__zh">术语表</span>
+      <span class="sdiv__en">GLOSSARY</span>
+      <div class="sdiv__r"></div>
+    </div>
+
+    <div class="sc-gterms">
+      {% for g in ch.glossary %}
+      <div class="sc-gterm">
+        <p class="sc-gterm__t">{{ g.term_zh }} <span class="sc-gterm__te">{{ g.term_en }}</span></p>
+        <p class="sc-gterm__d">{{ g.definition_zh }}</p>
+        <p class="sc-gterm__de">{{ g.definition_en }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>

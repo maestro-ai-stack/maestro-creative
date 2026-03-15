@@ -1,0 +1,54 @@
+{# ═══ SCIENCE OVERVIEW ═══ #}
+<div class="page">
+  <div class="sc-pad">
+    <div class="sdiv">
+      <div class="sdiv__r"></div>
+      <span class="sdiv__zh">概述</span>
+      <span class="sdiv__en">OVERVIEW</span>
+      <div class="sdiv__r"></div>
+    </div>
+
+    <p class="sc-intro">{{ ch.overview_zh | trim | replace("\n"," ") }}</p>
+    <p class="sc-intro-en">{{ ch.overview_en | trim | replace("\n"," ") }}</p>
+
+    {% if ch.equation %}
+    <div class="sc-equation">
+      <p class="sc-equation__formula">{{ ch.equation.formula }}</p>
+      <p class="sc-equation__label">{{ ch.equation.label }}</p>
+    </div>
+    {% endif %}
+
+    {% if ch.key_concepts and ch.key_concepts.length %}
+    <div class="sdiv">
+      <div class="sdiv__r"></div>
+      <span class="sdiv__zh">核心概念</span>
+      <span class="sdiv__en">KEY CONCEPTS</span>
+      <div class="sdiv__r"></div>
+    </div>
+
+    <div class="sc-kcards">
+      {% for c in ch.key_concepts %}
+      <div class="sc-kcard">
+        <div class="sc-kcard__n">{{ "0" if loop.index < 10 }}{{ loop.index }}</div>
+        <h3 class="sc-kcard__zh">{{ c.zh }}</h3>
+        <p class="sc-kcard__en">{{ c.en | upper }}</p>
+        <p class="sc-kcard__d">{{ c.definition_zh | trim | replace("\n"," ") }}</p>
+        <p class="sc-kcard__de">{{ c.definition_en | trim | replace("\n"," ") }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if ch.fun_facts and ch.fun_facts.length %}
+    <div class="sc-facts">
+      <div class="sc-facts__label">DID YOU KNOW</div>
+      {% for f in ch.fun_facts %}
+      <div class="sc-fact">
+        <p class="sc-fact__zh">{{ f.zh }}</p>
+        <p class="sc-fact__en">{{ f.en }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
