@@ -1,5 +1,5 @@
 {# ═══ SCIENCE OVERVIEW ═══ #}
-<div class="page">
+<div class="page sc-content">
   <div class="sc-pad">
     <div class="sdiv">
       <div class="sdiv__r"></div>
@@ -50,5 +50,9 @@
       {% endfor %}
     </div>
     {% endif %}
+  </div>
+  <div class="sc-folio">
+    <span class="sc-folio__num">{{ "0" if loop.index0 is defined and loop.index0 < 9 }}{{ loop.index0 + 2 if loop.index0 is defined else "03" }}</span>
+    <span class="sc-folio__title">{{ ch.title_en | default("") }}</span>
   </div>
 </div>

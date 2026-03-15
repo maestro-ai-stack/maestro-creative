@@ -17,12 +17,29 @@ const path = require('node:path');
  * @param {string} label - Optional label text
  * @returns {string} SVG markup
  */
-function placeholderSVG(width, height, label = '') {
+function placeholderSVG(width, height, label = '', variant = 'gray') {
   const text = label || `${width} × ${height}`;
+  const palettes = {
+    gray:  { bg: '#D1D5DB', stroke: '#9CA3AF', txt: '#6B7280' },
+    blue:  { bg: '#1E3A5F', stroke: '#2563EB', txt: '#60A5FA' },
+    green: { bg: '#064E3B', stroke: '#059669', txt: '#34D399' },
+    amber: { bg: '#78350F', stroke: '#D97706', txt: '#FBBF24' },
+  };
+  const p = palettes[variant] || palettes.gray;
+
+  // Blue/green/amber get a gradient; gray stays flat
+  const fill = variant === 'gray'
+    ? `<rect width="100%" height="100%" fill="${p.bg}"/>`
+    : `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${p.bg}"/>
+        <stop offset="100%" stop-color="${p.stroke}"/>
+      </linearGradient></defs>
+      <rect width="100%" height="100%" fill="url(#g)"/>`;
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-  <rect width="100%" height="100%" fill="#D1D5DB"/>
-  <rect x="2" y="2" width="${width - 4}" height="${height - 4}" fill="none" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="8 4"/>
-  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6B7280">${text}</text>
+  ${fill}
+  <rect x="2" y="2" width="${width - 4}" height="${height - 4}" fill="none" stroke="${p.stroke}" stroke-width="1" stroke-dasharray="8 4" opacity="0.4"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="14" fill="${p.txt}" opacity="0.6">${text}</text>
 </svg>`;
 }
 
@@ -50,9 +67,10 @@ function generateWireframePlaceholders(assetsDir, chapters, useCase) {
     stop: [800, 600],
   };
 
-  // Hero image (shared)
-  const heroSvg = placeholderSVG(dims.hero[0], dims.hero[1], 'HERO IMAGE');
-  const heroPath = path.join(wireDir, 'hero.jpg');
+  // Hero image — use-case colored variant
+  const heroVariant = { science: 'blue', outdoor: 'green', food: 'amber' }[useCase] || 'gray';
+  const heroSvg = placeholderSVG(dims.hero[0], dims.hero[1], 'HERO IMAGE', heroVariant);
+  const heroPath = path.join(wireDir, 'hero.svg');
   fs.writeFileSync(heroPath, heroSvg);
   files.push(heroPath);
 
@@ -66,11 +84,14 @@ function generateWireframePlaceholders(assetsDir, chapters, useCase) {
   };
 
   const types = imageTypes[useCase] || imageTypes.travel;
-  for (const name of types) {
+  const variantCycle = ['blue', 'green', 'amber'];
+  for (let i = 0; i < types.length; i++) {
+    const name = types[i];
     const type = name.replace(/-\d+$/, '');
     const [w, h] = dims[type] || [800, 600];
-    const svg = placeholderSVG(w, h, name.toUpperCase());
-    const filePath = path.join(wireDir, `${name}.jpg`);
+    const variant = useCase === 'science' ? variantCycle[i % variantCycle.length] : 'gray';
+    const svg = placeholderSVG(w, h, name.toUpperCase(), variant);
+    const filePath = path.join(wireDir, `${name}.svg`);
     fs.writeFileSync(filePath, svg);
     files.push(filePath);
   }

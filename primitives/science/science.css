@@ -308,12 +308,118 @@
 .sc-gterm__d { font: 8.5pt/1.65 var(--sc-zh); color: var(--sc-ink); margin-top: 2pt; }
 .sc-gterm__de { font: italic 7pt/1.45 var(--sc-en); color: var(--sc-ink-60); }
 
+/* ═══ CONTENT PAGE ATMOSPHERE ══════════════════════════════ */
+/* Subtle cool tint on light pages instead of flat white */
+.sc-content {
+  background: linear-gradient(180deg, var(--sc-paper) 0%, #F0F2F7 100%);
+}
+
+/* Page top rule — thin blue accent line at top of content pages */
+.sc-pad::before {
+  content: '';
+  display: block;
+  width: 24pt; height: 1.5pt;
+  background: var(--sc-blue);
+  opacity: 0.25;
+  margin-bottom: 14pt;
+}
+
+/* ═══ PAGE FOLIO ═══════════════════════════════════════════ */
+.sc-folio {
+  position: absolute;
+  bottom: 10mm; left: var(--sc-mi); right: var(--sc-mo);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.sc-folio__num {
+  font: 500 6.5pt/1 var(--sc-sans);
+  letter-spacing: 0.12em;
+  color: var(--sc-ink-40);
+}
+.sc-folio__title {
+  font: 400 5.5pt/1 var(--sc-sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sc-ink-20);
+}
+/* Hide folio on dark pages */
+.sc-proc .sc-folio { display: none; }
+
+/* ═══ SPECIMEN CARD VARIANTS ═══════════════════════════════ */
+.sc-spec--blue { background: linear-gradient(135deg, #1E3A5F, var(--sc-blue)); }
+.sc-spec--green { background: linear-gradient(135deg, #064E3B, var(--sc-emerald)); }
+.sc-spec--amber { background: linear-gradient(135deg, #78350F, #D97706); }
+
 /* ═══ BACKCOVER ════════════════════════════════════════════ */
 .sc-back {
   background: var(--sc-ink);
   display: flex; align-items: center; justify-content: center;
   text-align: center; color: white;
 }
-.sc-back__q { font: 300 18pt/1.7 var(--sc-zh); letter-spacing: 0.1em; color: rgba(255,255,255,0.6); max-width: 55%; }
-.sc-back__qe { font: italic 10pt/1.5 var(--sc-en); color: rgba(255,255,255,0.25); margin-top: 12pt; }
-.sc-back__m { font: 400 6.5pt/2.5 var(--sc-sans); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.15); margin-top: 36pt; }
+
+.sc-back::before {
+  content: '';
+  position: absolute; inset: 0;
+  opacity: 0.015;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.5) 39px, rgba(255,255,255,0.5) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.5) 39px, rgba(255,255,255,0.5) 40px);
+  pointer-events: none;
+}
+
+.sc-back__inner { position: relative; z-index: 1; }
+
+.sc-back__rule {
+  width: 24pt; height: 1.5pt;
+  background: var(--sc-blue-60);
+  margin: 0 auto 28pt;
+  opacity: 0.5;
+}
+
+.sc-back__q {
+  font: 300 16pt/1.85 var(--sc-zh);
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.55);
+  max-width: 70%;
+  margin: 0 auto;
+}
+.sc-back__qe {
+  font: italic 9.5pt/1.6 var(--sc-en);
+  color: rgba(255,255,255,0.22);
+  margin-top: 14pt;
+  max-width: 60%;
+  margin-left: auto; margin-right: auto;
+}
+.sc-back__m {
+  font: 400 6pt/2.5 var(--sc-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.12);
+  margin-top: 48pt;
+}
+
+/* ═══ MICRO-REFINEMENTS ════════════════════════════════════ */
+
+/* Tighter concept card number */
+.sc-kcard__n { margin-bottom: -2pt; }
+
+/* Equation callout: add subtle border glow */
+.sc-equation { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+/* Facts strip: tighter spacing */
+.sc-facts { margin-top: 10pt; }
+
+/* Process steps: refine border weight */
+.sc-step { border-bottom-color: rgba(255,255,255,0.05); }
+
+/* Glossary terms: subtle hover-like depth */
+.sc-gterm { border-radius: 0 2px 2px 0; }
+
+/* Section divider rules — thinner, more refined */
+.sdiv__r { height: 0.5pt; background: var(--sc-ink-08); }
+
+/* Process page padding — more breathing room at top */
+.sc-proc .sc-pad { padding-top: 18mm; }
+.sc-proc .sc-pad::before { display: none; }
+
+/* Overview page — no top rule, start with section divider */
+/* (keep the top rule for glossary) */

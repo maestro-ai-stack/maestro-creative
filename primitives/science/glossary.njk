@@ -1,5 +1,5 @@
 {# ═══ SCIENCE GLOSSARY ═══ #}
-<div class="page">
+<div class="page sc-content">
   <div class="sc-pad">
     {% if ch.specimens and ch.specimens.length %}
     <div class="sdiv">
@@ -11,7 +11,7 @@
 
     <div class="sc-specimens">
       {% for s in ch.specimens %}
-      <div class="sc-spec{% if loop.index % 2 == 0 %} sc-spec--green{% endif %}">
+      <div class="sc-spec sc-spec--{{ s.variant | default('blue') }}">
         {% if s.image %}<img src="{{ s.image }}" alt="{{ s.zh }}">{% endif %}
         <div class="sc-spec__ov">
           <p class="sc-spec__zh">{{ s.zh }}</p>
@@ -41,5 +41,9 @@
       {% endfor %}
     </div>
     {% endif %}
+  </div>
+  <div class="sc-folio">
+    <span class="sc-folio__num">05</span>
+    <span class="sc-folio__title">{{ ch.title_en | default("") }}</span>
   </div>
 </div>

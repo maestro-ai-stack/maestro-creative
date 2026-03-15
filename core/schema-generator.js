@@ -202,101 +202,143 @@ color: "${color}"
 color_dark: "${colorDark}"
 title_zh: "${zh}"
 title_en: "${en}"
-subtitle_zh: "探索${zh}的奥秘"
-subtitle_en: "Exploring the mysteries of ${en}"
+subtitle_zh: "深入解析核心机制与前沿发现"
+subtitle_en: "Core Mechanisms and Frontier Discoveries"
 hero_image: "${img}/hero.svg"
-eyebrow: "TOPIC"
+eyebrow: "CHAPTER"
 
 overview_zh: |
-  ${loremZh(0)}${loremZh(1)}
+  本章将系统介绍${zh}的核心原理、关键反应步骤及其在生物体内的调控机制。从分子层面到细胞尺度，我们将逐步拆解这一过程的精密运作方式，并探讨其在当代科学研究中的前沿进展与应用前景。
 overview_en: |
-  ${loremEn(0)} ${loremEn(1)}
+  This chapter provides a systematic introduction to the core principles, key reaction steps, and regulatory mechanisms of ${en} within living organisms. From the molecular to the cellular scale, we will dissect the precision of this process and explore its frontier applications in contemporary research.
 
 equation:
-  formula: "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂"
-  label: "CORE EQUATION"
+  formula: "6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂"
+  label: "OVERALL REACTION EQUATION"
 
 process_callout:
   label: "SUMMARY"
-  body_zh: "${loremZh(4)}"
+  body_zh: "本章核心产物：ATP + NADPH + O₂。其中ATP和NADPH作为高能载体，驱动后续暗反应将大气CO₂固定为有机碳化合物。"
 
 page:
   stats:
-    - { label_zh: 发现年份, label_en: Discovered, value: "1890" }
+    - { label_zh: 发现年份, label_en: Discovered, value: "1893" }
     - { label_zh: 关键反应, label_en: Key Reactions, value: "6" }
     - { label_zh: 涉及酶, label_en: Enzymes, value: "12+" }
     - { label_zh: 峰值波长, label_en: "Peak λ", value: "680nm" }
 
 key_concepts:
-  - zh: 核心概念一
-    en: Core Concept One
+  - zh: 光系统 II
+    en: Photosystem II
     definition_zh: |
-      ${loremZh(0).slice(0, 60)}
+      首先被激活的光合蛋白复合体，负责水的光解和氧气的释放，吸收峰值680nm红光。
     definition_en: |
-      ${loremEn(0).slice(0, 80)}
-  - zh: 核心概念二
-    en: Core Concept Two
+      First activated complex; splits water, releases O₂, absorbs 680nm red light.
+  - zh: 电子传递链
+    en: Electron Transport Chain
     definition_zh: |
-      ${loremZh(1).slice(0, 60)}
+      蛋白质复合体接力传递高能电子，从PSII到PSI，过程中建立跨膜质子梯度。
     definition_en: |
-      ${loremEn(1).slice(0, 80)}
-  - zh: 核心概念三
-    en: Core Concept Three
+      Protein relay from PSII to PSI, building transmembrane H⁺ gradient en route.
+  - zh: 化学渗透
+    en: Chemiosmosis
     definition_zh: |
-      ${loremZh(2).slice(0, 60)}
+      质子沿浓度梯度通过ATP合酶旋转门回流，驱动ADP磷酸化生成ATP分子。
     definition_en: |
-      ${loremEn(2).slice(0, 80)}
+      H⁺ flows through ATP synthase rotary motor, phosphorylating ADP into ATP.
 
 process_steps:
   - step: 1
-    zh: 步骤一
-    en: Step One
+    zh: 光能吸收
+    en: Light Absorption
     detail_zh: |
-      ${loremZh(0)}
+      叶绿素a和b吸收红光(680nm)和蓝光(440nm)，天线复合体将光能汇聚到反应中心，激发特殊叶绿素对P680。
     detail_en: |
-      ${loremEn(0)}
+      Chlorophyll a/b absorb red (680nm) and blue (440nm) light. Antenna complexes funnel energy to P680 reaction center.
   - step: 2
-    zh: 步骤二
-    en: Step Two
+    zh: 水的光解
+    en: Water Photolysis
     detail_zh: |
-      ${loremZh(1)}
+      锰簇催化水分子裂解：2H₂O → 4H⁺ + 4e⁻ + O₂。释放的电子补充P680，氧气作为副产物释放。
     detail_en: |
-      ${loremEn(1)}
+      Mn₄CaO₅ cluster splits water: 2H₂O → 4H⁺ + 4e⁻ + O₂. Electrons replenish P680; O₂ exits as byproduct.
   - step: 3
-    zh: 步骤三
-    en: Step Three
+    zh: 电子传递
+    en: Electron Transport
     detail_zh: |
-      ${loremZh(2)}
+      高能电子沿传递链经质体醌(PQ)、细胞色素b6f和质体蓝素(PC)，每一步释放能量泵送H⁺进入类囊体腔。
     detail_en: |
-      ${loremEn(2)}
+      Electrons flow through PQ → Cyt b6f → PC, pumping H⁺ into the thylakoid lumen at each transfer step.
+  - step: 4
+    zh: ATP合成
+    en: ATP Synthesis
+    detail_zh: |
+      累积的质子梯度驱动H⁺通过ATP合酶旋转门，每转一圈合成3个ATP，完成光能到化学能的核心转换。
+    detail_en: |
+      H⁺ gradient drives ATP synthase rotation — 3 ATP per revolution, converting photon energy to chemical bonds.
+  - step: 5
+    zh: NADPH生成
+    en: NADPH Formation
+    detail_zh: |
+      PSI再激发电子，经铁氧还蛋白传至NADP⁺还原酶，将NADP⁺还原为NADPH——暗反应的核心还原力来源。
+    detail_en: |
+      PSI re-excites electrons via ferredoxin to NADP⁺ reductase, producing NADPH — the Calvin cycle's reducing agent.
 
 specimens:
-  - zh: 标本一
-    en: Specimen One
+  - zh: 向日葵
+    en: Sunflower
     image: "${img}/specimen-1.svg"
-    desc_zh: "${loremZh(0).slice(0, 40)}"
-    desc_en: "${loremEn(0).slice(0, 60)}"
-    classification: "Genus species"
-  - zh: 标本二
-    en: Specimen Two
+    classification: "Helianthus annuus"
+    variant: blue
+  - zh: 银杏
+    en: Ginkgo
     image: "${img}/specimen-2.svg"
-    desc_zh: "${loremZh(1).slice(0, 40)}"
-    desc_en: "${loremEn(1).slice(0, 60)}"
-    classification: "Genus species"
+    classification: "Ginkgo biloba · 2.7亿年活化石"
+    variant: green
+  - zh: 水稻
+    en: Rice
+    image: "${img}/specimen-1.svg"
+    classification: "Oryza sativa · C₃ 作物典型"
+    variant: amber
+  - zh: 玉米
+    en: Maize
+    image: "${img}/specimen-2.svg"
+    classification: "Zea mays · C₄ 高效光合"
+    variant: blue
 
 glossary:
-  - term_zh: 术语一
-    term_en: Term One
-    definition_zh: "${loremZh(0).slice(0, 40)}"
-    definition_en: "${loremEn(0).slice(0, 60)}"
-  - term_zh: 术语二
-    term_en: Term Two
-    definition_zh: "${loremZh(1).slice(0, 40)}"
-    definition_en: "${loremEn(1).slice(0, 60)}"
+  - term_zh: ATP
+    term_en: Adenosine Triphosphate
+    definition_zh: 腺苷三磷酸——细胞的通用能量货币
+    definition_en: The cell's universal energy currency
+  - term_zh: NADPH
+    term_en: Reduced Coenzyme II
+    definition_zh: 还原型辅酶II——暗反应的核心还原力
+    definition_en: Key reducing agent for the Calvin cycle
+  - term_zh: 叶绿素
+    term_en: Chlorophyll
+    definition_zh: 绿色光合色素，吸收红蓝光反射绿光
+    definition_en: Green pigment absorbing red and blue light
+  - term_zh: 类囊体
+    term_en: Thylakoid
+    definition_zh: 叶绿体内扁平膜囊，光反应发生场所
+    definition_en: Flattened membrane sacs where light reactions occur
+  - term_zh: 光系统
+    term_en: Photosystem
+    definition_zh: 色素-蛋白超分子复合体，PSI与PSII
+    definition_en: Pigment-protein supercomplexes PSI and PSII
+  - term_zh: 卡尔文循环
+    term_en: Calvin Cycle
+    definition_zh: 暗反应核心途径，固定CO₂为有机碳
+    definition_en: Dark reactions fixing CO₂ into organic carbon
 
 fun_facts:
-  - { zh: "${loremZh(3).slice(0, 35)}", en: "${loremEn(3).slice(0, 60)}" }
-  - { zh: "${loremZh(4).slice(0, 35)}", en: "${loremEn(4).slice(0, 60)}" }
+  - zh: 一片成熟树叶含约5亿个叶绿体，每个叶绿体每秒完成数百次光反应循环。
+    en: A mature leaf contains ~500 million chloroplasts, each cycling hundreds of reactions per second.
+  - zh: 光合作用每年固定约1,300亿吨碳，释放约2,600亿吨O₂——维系地球所有好氧生命。
+    en: "Photosynthesis fixes ~130 Gt carbon/year, releasing ~260 Gt O₂ — sustaining all aerobic life on Earth."
+  - zh: 最早的光合生物蓝藻出现于27亿年前，它们制造的氧气引发了地球大氧化事件。
+    en: "Cyanobacteria appeared 2.7 Gya — their oxygen output triggered Earth's Great Oxidation Event."
 `;
 }
 
@@ -539,8 +581,8 @@ route: ""
 date: "${new Date().toISOString().slice(0, 10)}"
 
 # Backcover
-quote_zh: "${loremZh(3).slice(0, 25)}"
-quote_en: "${loremEn(3).slice(0, 50)}"
+quote_zh: "万物生长靠太阳，知识点亮每一程。"
+quote_en: "All life depends on the sun; knowledge illuminates every step."
 edition: "First Edition"
 `;
 }
