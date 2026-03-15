@@ -12,6 +12,7 @@ permalink: /index.html
 <link rel="stylesheet" href="/assets/design.css">
 <link rel="stylesheet" href="/assets/theme.css">
 <style>
+{% include "partials/base.css" %}
 {% include "partials/poster-hero.css" %}
 </style>
 </head>

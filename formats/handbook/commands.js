@@ -77,10 +77,15 @@ async function init() {
   fs.writeFileSync(path.join(projectDir, 'src/assets/theme.css'), `/* Theme: ${theme} */\n${themeCSS}\n`);
   success(`Extracted theme "${theme}"`);
 
-  // 4. Page primitives
+  // 4. Page primitives + base CSS
   const partialsDir = path.join(projectDir, 'src/_includes/partials');
   const { files: primFiles } = extractPrimitives(PRIMITIVES_MD, partialsDir);
-  success(`Extracted ${primFiles.length} page primitives`);
+  // Copy base.css (reset, @page, .page sizing, variable bridge)
+  fs.copyFileSync(
+    path.join(CREATIVE_ROOT, 'primitives/base.css'),
+    path.join(partialsDir, 'base.css')
+  );
+  success(`Extracted ${primFiles.length} page primitives + base.css`);
 
   // 5. Fonts
   const fontsQuery = loadThemeFonts(theme);

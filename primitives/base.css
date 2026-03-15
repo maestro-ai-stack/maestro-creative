@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════════════════════
+   maestro-creative — Base Stylesheet
+   Required for all formats (handbook, poster).
+   Provides: reset, @page, .page sizing, typography, print rules.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── CSS Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--color-paper, #F8F4EE);
+  color: var(--color-ink, #1C1A18);
+  font-family: var(--font-serif-zh, 'Noto Serif SC', serif);
+  font-size: var(--text-body-zh, 11pt);
+  line-height: 1.85;
+  text-align: justify;
+  text-wrap: pretty;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Orphans / widows */
+p { orphans: 2; widows: 2; }
+
+/* Headings: balanced wrap */
+h1, h2, h3, h4, h5, h6,
+.sec-div__zh {
+  text-wrap: balance;
+}
+
+/* ── @page Rules ────────────────────────────────────────── */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@page chapter {
+  margin: 0;
+}
+
+@page cover {
+  margin: 0;
+}
+
+/* ── Page Container ─────────────────────────────────────── */
+.page {
+  page-break-after: always;
+  break-after: page;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--color-paper, #F8F4EE);
+  position: relative;
+}
+
+.page--cover {
+  page: cover;
+  background: var(--color-ink, #1C1A18);
+  color: white;
+  min-height: 297mm;
+  width: 210mm;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.page--chapter {
+  page: chapter;
+  min-height: 297mm;
+  width: 210mm;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Variable Bridge ──────────────────────────────────────
+   Themes may use short names (--font-zh, --accent).
+   Primitives use long names (--font-serif-zh, --color-gold).
+   This bridge ensures both resolve.
+   ──────────────────────────────────────────────────────── */
+:root {
+  /* Font bridges: theme short → primitive long */
+  --font-serif-zh: var(--font-zh, 'Noto Serif SC', serif);
+  --font-serif-en: var(--font-en-body, var(--font-en-heading, 'EB Garamond', serif));
+  --font-label:    var(--font-label, 'Futura', 'Century Gothic', sans-serif);
+
+  /* Color bridges: theme short → primitive long */
+  --color-paper:     var(--paper, #F8F4EE);
+  --color-ink:       var(--ink, #1C1A18);
+  --color-ink-mid:   var(--ink-light, #4A4540);
+  --color-ink-faint: var(--ink-light, #9A948C);
+  --color-gold:      var(--accent, #C49A20);
+  --color-accent:    var(--accent, #C49A20);
+  --color-accent-lt: var(--accent-light, #E8D48A);
+
+  /* Page geometry */
+  --margin-inner: 14mm;
+  --margin-outer: 14mm;
+  --margin-top:   12mm;
+  --margin-bottom:14mm;
+  --col-gap:      6mm;
+
+  /* Type scale */
+  --text-hero:       52pt;
+  --text-hero-en:    28pt;
+  --text-chapter:    36pt;
+  --text-chapter-en: 18pt;
+  --text-section:    18pt;
+  --text-section-en: 11pt;
+  --text-body-zh:    11pt;
+  --text-body-en:    9.5pt;
+  --text-caption:    8pt;
+  --text-folio:      7.5pt;
+
+  /* Spacing (8pt grid) */
+  --space-xs:  4pt;
+  --space-sm:  8pt;
+  --space-md:  16pt;
+  --space-lg:  24pt;
+  --space-xl:  40pt;
+
+  /* Component tokens */
+  --card-radius:   5px;
+  --accent-bar-w:  3pt;
+  --overlay-dark:  rgba(28,26,24,.92);
+  --glass-bg:      rgba(255,255,255,.08);
+  --glass-blur:    8px;
+}
+
+/* ── Page Padding ───────────────────────────────────────── */
+.page__pad {
+  padding: var(--margin-top, 12mm) var(--margin-outer, 14mm) var(--margin-bottom, 14mm) var(--margin-inner, 14mm);
+}
+
+/* ── Typography Utilities ───────────────────────────────── */
+.zh-body {
+  font-family: var(--font-serif-zh);
+  font-size: var(--text-body-zh);
+  line-height: 1.9;
+  color: var(--color-ink);
+  margin-bottom: 4pt;
+}
+.en-body {
+  font-family: var(--font-serif-en);
+  font-size: var(--text-body-en);
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--color-ink-mid);
+  margin-bottom: 12pt;
+}
+.label {
+  font-family: var(--font-label);
+  font-size: 7pt;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}

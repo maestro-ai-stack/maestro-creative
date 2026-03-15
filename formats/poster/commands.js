@@ -78,7 +78,11 @@ async function newPoster() {
     : `/* Add font imports manually */\n`;
   fs.writeFileSync(path.join(projectDir, 'src/assets/fonts.css'), fontsCSS);
 
-  // Copy poster primitive
+  // Copy base.css + poster primitive
+  fs.copyFileSync(
+    path.join(CREATIVE_ROOT, 'primitives/base.css'),
+    path.join(projectDir, 'src/_includes/partials/base.css')
+  );
   fs.copyFileSync(
     path.join(CREATIVE_ROOT, 'primitives/poster-hero.njk'),
     path.join(projectDir, 'src/_includes/partials/poster-hero.njk')
