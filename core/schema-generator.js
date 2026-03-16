@@ -339,6 +339,81 @@ fun_facts:
     en: "Photosynthesis fixes ~130 Gt carbon/year, releasing ~260 Gt O₂ — sustaining all aerobic life on Earth."
   - zh: 最早的光合生物蓝藻出现于27亿年前，它们制造的氧气引发了地球大氧化事件。
     en: "Cyanobacteria appeared 2.7 Gya — their oxygen output triggered Earth's Great Oxidation Event."
+
+# ── Sidebar Page Data ──
+sidebar_section_zh: 深度解析
+sidebar_section_en: DEEP ANALYSIS
+sidebar_body_zh: |
+  叶绿素a（C₅₅H₇₂MgN₄O₅）的卟啉环中心螯合一个镁离子，其共轭双键系统赋予分子吸收红光(680nm)和蓝光(440nm)的能力，反射绿光使植物呈现绿色。
+sidebar_body_en: |
+  Chlorophyll a (C₅₅H₇₂MgN₄O₅) chelates a magnesium ion in its porphyrin ring — the conjugated double-bond system enables absorption of red (680nm) and blue (440nm) light.
+sidebar_detail_zh: |
+  叶绿素b与a的结构差异仅在于C-7位上的甲基被替换为醛基，这微小变化使吸收峰偏移至453nm和642nm，拓宽光能利用波段。
+sidebar_detail_en: |
+  Chlorophyll b differs at the C-7 position (methyl → aldehyde), shifting absorption peaks to 453nm and 642nm, broadening the usable light spectrum.
+margin_notes:
+  - { label: "KEY FIGURE", value: "680", unit: "nm", zh: 叶绿素a的吸收峰值波长, en: "Peak absorption of chlorophyll a" }
+  - { label: "ETYMOLOGY", zh: "chlorophyll = χλωρός (绿) + φύλλον (叶)", en: "Greek: chloros (green) + phyllon (leaf)" }
+  - { label: "DISCOVERY", zh: "1893年 Charles Barnes首创此词", en: "Term coined by Charles Barnes, 1893" }
+  - { label: "EFFICIENCY", value: "3–6", unit: "%", zh: 典型植物光能转化效率, en: "Typical plant conversion efficiency" }
+  - { label: "SCALE", value: "130", unit: "Gt", zh: 全球光合固碳量/年, en: "Global carbon fixation per year" }
+
+# ── Infographic Page Data ──
+infographic_title_zh: 关键数据
+infographic_title_en: PHOTOSYNTHESIS BY THE NUMBERS
+stats_cards:
+  - { value: "130", unit: "Gt", zh: 全球年固碳量, en: "Annual global carbon fixation", color: "var(--sc-blue-60)" }
+  - { value: "260", unit: "Gt", zh: 年释放氧气量, en: "Annual O₂ released", color: "#10B981" }
+  - { value: "2.7", unit: "Gya", zh: 光合生物起源, en: "Origin of photosynthetic life", color: "#D97706" }
+highlight_stat:
+  value: "500M"
+  zh: 一片成熟树叶含有约5亿个叶绿体，每个叶绿体每秒完成数百次光反应循环，是地球上最高效的太阳能电池。
+  en: "A mature leaf contains ~500 million chloroplasts, each cycling hundreds of reactions per second."
+bar_chart:
+  - { label: "C₃ 水稻", pct: 35, value: "3.5%", color: "var(--sc-blue-60)", color_end: "var(--sc-blue)" }
+  - { label: "C₃ 小麦", pct: 42, value: "4.2%", color: "var(--sc-blue-60)", color_end: "var(--sc-blue)" }
+  - { label: "C₄ 玉米", pct: 60, value: "6.0%", color: "#10B981", color_end: "#34D399" }
+  - { label: "C₄ 甘蔗", pct: 80, value: "8.0%", color: "#10B981", color_end: "#34D399" }
+  - { label: "理论极限", pct: 100, value: "11.0%", color: "#D97706", color_end: "#FBBF24" }
+
+# ── Comparison Page Data ──
+comparison:
+  a:
+    badge: "C₃ PATHWAY"
+    title_zh: "C₃ 光合"
+    title_en: "Calvin Cycle Classic"
+    items:
+      - { zh: 首个产物, en: First product, value: "3-PGA (三碳)" }
+      - { zh: 固碳酶, en: Carbon-fixing enzyme, value: "RuBisCO" }
+      - { zh: 光呼吸, en: Photorespiration, value: "显著 (20-30%)" }
+      - { zh: 最适温度, en: Optimal temperature, value: "15–25°C" }
+      - { zh: 代表物种, en: Representative, value: "水稻、小麦、大豆" }
+      - { zh: 光合效率, en: Efficiency, value: "3–4%" }
+  b:
+    badge: "C₄ PATHWAY"
+    title_zh: "C₄ 光合"
+    title_en: "Hatch-Slack Pathway"
+    items:
+      - { zh: 首个产物, en: First product, value: "OAA (四碳)" }
+      - { zh: 固碳酶, en: Carbon-fixing enzyme, value: "PEP 羧化酶" }
+      - { zh: 光呼吸, en: Photorespiration, value: "极少 (<5%)" }
+      - { zh: 最适温度, en: Optimal temperature, value: "30–40°C" }
+      - { zh: 代表物种, en: Representative, value: "玉米、甘蔗、高粱" }
+      - { zh: 光合效率, en: Efficiency, value: "6–8%" }
+
+# ── Timeline Page Data ──
+timeline_title_zh: 研究历史
+timeline_title_en: "TIMELINE · KEY DISCOVERIES"
+timeline_nodes:
+  - { year: "1771", zh: 普利斯特利, en: "Priestley's mint experiment" }
+  - { year: "1845", zh: 迈尔, en: "Mayer: energy conservation" }
+  - { year: "1937", zh: 希尔反应, en: "Hill reaction discovered" }
+  - { year: "1961", zh: 卡尔文循环, en: "Calvin wins Nobel Prize" }
+  - { year: "2006", zh: PSII晶体结构, en: "PSII crystal at 3.0Å" }
+timeline_details:
+  - { label_en: "EARLY OBSERVATIONS", zh: 早期探索, body_zh: "普利斯特利发现植物能净化空气，英格豪斯证实阳光是必要条件，萨克斯首次证明光合作用产生淀粉。", body_en: "Priestley found plants purify air; Ingenhousz showed light is essential; Sachs proved starch production." }
+  - { label_en: "MOLECULAR ERA", zh: 分子时代, body_zh: "希尔发现离体叶绿体可释放氧气，阿尔农阐明光合磷酸化，卡尔文用¹⁴C追踪揭示暗反应路径。", body_en: "Hill showed isolated chloroplasts release O₂; Arnon clarified photophosphorylation; Calvin mapped dark reactions." }
+  - { label_en: "STRUCTURAL BIOLOGY", zh: 结构生物学, body_zh: "戴森霍费尔解析细菌反应中心获诺奖，岩田想一解析PSII至3.0Å分辨率，揭示水裂解机制。", body_en: "Deisenhofer solved bacterial reaction center (Nobel); Iwata resolved PSII at 3.0Å, revealing water splitting." }
 `;
 }
 

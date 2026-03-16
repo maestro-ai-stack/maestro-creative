@@ -1,0 +1,41 @@
+{# ═══ SCIENCE INFOGRAPHIC ═══ #}
+<div class="page sc-infographic">
+  <div class="sc-pad">
+    <h2 class="sc-infographic__h">{{ ch.infographic_title_zh | default("关键数据") }}</h2>
+    <p class="sc-infographic__sub">{{ ch.infographic_title_en | default("KEY FIGURES") }}</p>
+
+    {% if ch.stats_cards %}
+    <div class="sc-infographic__grid">
+      {% for s in ch.stats_cards %}
+      <div class="sc-infographic__card" style="border-top-color:{{ s.color | default('var(--sc-blue-60)') }};">
+        <div class="sc-infographic__num">{{ s.value }}<span class="sc-infographic__unit">{{ s.unit | default("") }}</span></div>
+        <p class="sc-infographic__zh">{{ s.zh }}</p>
+        <p class="sc-infographic__en">{{ s.en }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if ch.highlight_stat %}
+    <div class="sc-infographic__big">
+      <div class="sc-infographic__big-num">{{ ch.highlight_stat.value }}</div>
+      <div>
+        <p class="sc-infographic__big-zh">{{ ch.highlight_stat.zh }}</p>
+        <p class="sc-infographic__big-en">{{ ch.highlight_stat.en }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if ch.bar_chart %}
+    <div class="sc-infographic__bars">
+      {% for bar in ch.bar_chart %}
+      <div class="sc-infographic__bar-row">
+        <span class="sc-infographic__bar-label">{{ bar.label }}</span>
+        <div class="sc-infographic__bar-track"><div class="sc-infographic__bar-fill" style="width:{{ bar.pct }}%;{% if bar.color %}background:linear-gradient(90deg,{{ bar.color }},{{ bar.color_end | default(bar.color) }});{% endif %}"></div></div>
+        <span class="sc-infographic__bar-val">{{ bar.value }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>

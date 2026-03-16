@@ -17,7 +17,7 @@ permalink: /index.html
 __USECASE_CSS__
 </style>
 </head>
-<body>
+<body class="__BODY_CLASS__">
 
 {# ═══ COVER ═══ #}
 __COVER_INCLUDE__

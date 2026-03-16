@@ -1,0 +1,31 @@
+{# ═══ SCIENCE SIDEBAR PAGE ═══ #}
+<div class="page sc-content">
+  <div class="layout-sidebar" style="padding: 14mm var(--sc-mo, 14mm) 16mm var(--sc-mi, 16mm); height: 100%;">
+    <div class="sc-sidebar-main">
+      <div class="sdiv">
+        <div class="sdiv__r"></div>
+        <span class="sdiv__zh">{{ ch.sidebar_section_zh | default("深度解析") }}</span>
+        <span class="sdiv__en">{{ ch.sidebar_section_en | default("DEEP ANALYSIS") }}</span>
+        <div class="sdiv__r"></div>
+      </div>
+      <p class="sc-intro">{{ ch.sidebar_body_zh | default(ch.overview_zh) | trim | replace("\n"," ") }}</p>
+      <p class="sc-intro-en">{{ ch.sidebar_body_en | default(ch.overview_en) | trim | replace("\n"," ") }}</p>
+      {% if ch.sidebar_detail_zh %}
+      <p class="sc-intro" style="margin-top:12pt;">{{ ch.sidebar_detail_zh | trim | replace("\n"," ") }}</p>
+      <p class="sc-intro-en">{{ ch.sidebar_detail_en | trim | replace("\n"," ") }}</p>
+      {% endif %}
+    </div>
+    <div class="sidebar">
+      {% if ch.margin_notes %}
+      {% for note in ch.margin_notes %}
+      <div style="margin-bottom:14pt;">
+        <div style="font:600 5.5pt/1 var(--sc-sans, sans-serif); letter-spacing:0.18em; text-transform:uppercase; color:var(--sc-blue, #2563EB); margin-bottom:4pt;">{{ note.label }}</div>
+        {% if note.value %}<div style="font:700 20pt/1 var(--sc-sans, sans-serif); color:var(--sc-blue, #2563EB); margin-bottom:2pt;">{{ note.value }}<span style="font-size:10pt;font-weight:400;color:var(--sc-ink-40, #8896A7);">{{ note.unit | default("") }}</span></div>{% endif %}
+        <p style="font:7.5pt/1.55 var(--sc-zh, serif); color:var(--sc-ink, #1A2332);">{{ note.zh }}</p>
+        <p style="font:italic 6.5pt/1.4 var(--sc-en, serif); color:var(--sc-ink-60, #4A5568); margin-top:2pt;">{{ note.en }}</p>
+      </div>
+      {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</div>

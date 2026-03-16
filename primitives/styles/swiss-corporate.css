@@ -1,0 +1,143 @@
+/* ═══════════════════════════════════════════════════════════
+   STYLE: Swiss Corporate
+   Swiss International Style / Helvetica School
+   Grid-driven, minimal, red accent only, sharp geometry
+   Activate: add .style-swiss to <body> or .page
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Variable Overrides ──────────────────────────────────── */
+.style-swiss {
+  --sc-zh: 'IBM Plex Sans', sans-serif;
+  --sc-en: 'IBM Plex Sans', sans-serif;
+  --sc-sans: 'IBM Plex Sans', sans-serif;
+  --sc-mono: 'IBM Plex Mono', monospace;
+  --sc-blue: #E53E3E;
+  --sc-blue-90: #C53030;
+  --sc-blue-60: #E53E3E;
+  --sc-blue-20: #FED7D7;
+  --sc-blue-08: #FFF5F5;
+  --sc-paper: #FFFFFF;
+  --sc-ink: #1A1A1A;
+  --sc-ink-04: #F5F5F5;
+  --sc-ink-08: #E5E5E5;
+}
+
+/* ── Cover ───────────────────────────────────────────────── */
+.style-swiss .sc-cover {
+  background: #FFFFFF;
+  color: #1A1A1A;
+}
+.style-swiss .sc-cover::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 6mm;
+  background: #E53E3E;
+  opacity: 1;
+  /* Reset grid pattern */
+  background-image: none;
+}
+.style-swiss .sc-cover__top { color: rgba(0,0,0,0.3); }
+.style-swiss .sc-cover__zh { color: #1A1A1A; font-weight: 800; }
+.style-swiss .sc-cover__en { color: #E53E3E; }
+.style-swiss .sc-cover__rule { background: #E53E3E; border-radius: 0; }
+.style-swiss .sc-cover__meta { color: rgba(0,0,0,0.25); }
+.style-swiss .sc-cover__corners::before,
+.style-swiss .sc-cover__corners::after { border-color: rgba(0,0,0,0.06); }
+
+/* ── Hero ────────────────────────────────────────────────── */
+.style-swiss .sc-hero__visual {
+  background: #FFFFFF;
+}
+.style-swiss .sc-hero__grain { display: none; }
+.style-swiss .sc-hero__grad { display: none; }
+.style-swiss .sc-hero__content { color: #1A1A1A; }
+.style-swiss .sc-hero__title { color: #1A1A1A; }
+.style-swiss .sc-hero__badge {
+  background: #E53E3E;
+  color: white;
+  border-radius: 0;
+}
+.style-swiss .sc-hero__sub { color: rgba(0,0,0,0.5); }
+.style-swiss .sc-hero__en { color: rgba(0,0,0,0.3); }
+.style-swiss .sc-hero__stats {
+  background: rgba(0,0,0,0.03);
+  backdrop-filter: none;
+  border-top: 1pt solid rgba(0,0,0,0.08);
+}
+.style-swiss .sc-hero__stat b { color: #E53E3E; }
+.style-swiss .sc-hero__stat span { color: rgba(0,0,0,0.4); }
+
+/* ── Section Divider ─────────────────────────────────────── */
+.style-swiss .sdiv__r { height: 2pt; background: #1A1A1A; }
+.style-swiss .sdiv__zh { color: #1A1A1A; }
+.style-swiss .sdiv__en { color: rgba(0,0,0,0.4); }
+
+/* ── Cards ───────────────────────────────────────────────── */
+.style-swiss .sc-kcard {
+  background: transparent;
+  border: 1pt solid #1A1A1A;
+  border-left: 1pt solid #1A1A1A;
+  border-radius: 0;
+}
+.style-swiss .sc-kcard__n { color: #E53E3E; opacity: 1; }
+.style-swiss .sc-kcard__en { color: #E53E3E; }
+
+/* ── Equation ────────────────────────────────────────────── */
+.style-swiss .sc-equation {
+  background: #1A1A1A;
+  color: white;
+  border-radius: 0;
+}
+.style-swiss .sc-equation__formula { color: white; }
+.style-swiss .sc-equation__label { color: #E53E3E; }
+
+/* ── Facts ───────────────────────────────────────────────── */
+.style-swiss .sc-facts { border-radius: 0; }
+
+/* ── Process Page ────────────────────────────────────────── */
+.style-swiss .sc-proc { background: #FFFFFF; color: #1A1A1A; }
+.style-swiss .sc-proc__h { color: #1A1A1A; }
+.style-swiss .sc-proc__hen { color: rgba(0,0,0,0.35); }
+.style-swiss .sc-step { border-bottom-color: rgba(0,0,0,0.08); }
+.style-swiss .sc-step::after { color: rgba(0,0,0,0.03); }
+.style-swiss .sc-step__side { border-right-color: rgba(0,0,0,0.12); }
+.style-swiss .sc-step__n { color: #E53E3E; }
+.style-swiss .sc-step__zh { color: #1A1A1A; }
+.style-swiss .sc-step__d { color: rgba(0,0,0,0.75); }
+.style-swiss .sc-step__de { color: rgba(0,0,0,0.4); }
+
+/* ── Callout ─────────────────────────────────────────────── */
+.style-swiss .sc-callout {
+  background: transparent;
+  border-left-color: #E53E3E;
+  border-radius: 0;
+}
+.style-swiss .sc-callout__label { color: #E53E3E; }
+.style-swiss .sc-callout__zh { color: rgba(0,0,0,0.7); }
+
+/* ── Specimens & Glossary ────────────────────────────────── */
+.style-swiss .sc-spec { border-radius: 0; }
+.style-swiss .sc-gterm { border-radius: 0; border-left-color: #E53E3E; }
+
+/* ── Infographic ─────────────────────────────────────────── */
+.style-swiss .sc-infographic__card { border-radius: 0; border-top-color: #E53E3E; }
+.style-swiss .sc-infographic__big { border-radius: 0; border-left-color: #E53E3E; }
+
+/* ── Timeline ────────────────────────────────────────────── */
+.style-swiss .sc-timeline__dot { border-radius: 0; box-shadow: none; }
+.style-swiss .sc-timeline__detail { border-radius: 0; }
+
+/* ── Back Cover ──────────────────────────────────────────── */
+.style-swiss .sc-back { background: #FFFFFF; color: #1A1A1A; }
+.style-swiss .sc-back::before { background-image: none; }
+.style-swiss .sc-back__rule { background: #E53E3E; }
+.style-swiss .sc-back__q { color: rgba(0,0,0,0.55); }
+.style-swiss .sc-back__qe { color: rgba(0,0,0,0.25); }
+.style-swiss .sc-back__m { color: rgba(0,0,0,0.15); }
+
+/* ── Global: No border-radius ────────────────────────────── */
+.style-swiss * { border-radius: 0 !important; }
+
+/* ── Content page ────────────────────────────────────────── */
+.style-swiss .sc-content { background: #FFFFFF; }
+.style-swiss .sc-pad::before { background: #E53E3E; }

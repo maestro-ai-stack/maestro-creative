@@ -158,3 +158,77 @@ h1, h2, h3, h4, h5, h6,
   text-transform: uppercase;
   color: var(--color-ink-faint);
 }
+
+/* ═══════════════════════════════════════════════════════════
+   Paged-Design Enhancements
+   Source: layout_research → paged-design patterns
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── CJK Professional Typesetting ─────────────────────────── */
+.zh-body {
+  text-justify: inter-ideograph;
+  line-break: strict;
+  word-break: normal;
+  hanging-punctuation: first last allow-end;
+  text-autospace: ideograph-alpha ideograph-numeric;
+}
+
+/* ── Named Page Rules ─────────────────────────────────────── */
+@page chapter:first { @bottom-center { content: none; } }
+
+@page content { margin: 14mm; }
+@page content:left {
+  @bottom-left  { content: counter(page); }
+  @bottom-right { content: string(chapter-title); }
+}
+@page content:right {
+  @bottom-right { content: counter(page); }
+  @bottom-left  { content: string(chapter-title); }
+}
+
+@page dark     { margin: 0; }
+@page fullbleed { margin: 0; }
+
+/* ── Running Header String System ─────────────────────────── */
+.chapter-title-set { string-set: chapter-title content(); }
+
+/* ── Multi-column Utilities ───────────────────────────────── */
+.cols-2 { column-count: 2; column-gap: 6mm; column-fill: balance; }
+.cols-3 { column-count: 3; column-gap: 5mm; column-fill: balance; }
+.col-span { column-span: all; }
+
+/* ── Bleed Utilities ──────────────────────────────────────── */
+.bleed-full {
+  margin-left: calc(-1 * var(--margin-inner));
+  margin-right: calc(-1 * var(--margin-outer));
+  width: calc(100% + var(--margin-inner) + var(--margin-outer));
+}
+.bleed-left {
+  margin-left: calc(-1 * var(--margin-inner));
+  width: calc(100% + var(--margin-inner));
+}
+.bleed-right {
+  margin-right: calc(-1 * var(--margin-outer));
+  width: calc(100% + var(--margin-outer));
+}
+
+/* ── Break Control Utilities ──────────────────────────────── */
+.break-before       { break-before: page; }
+.break-before-right { break-before: right; }
+.break-after        { break-after: page; }
+.break-avoid        { break-inside: avoid; }
+
+/* ── Sidebar Layout Pattern ───────────────────────────────── */
+.layout-sidebar {
+  display: grid;
+  grid-template-columns: 1fr 38mm;
+  column-gap: 5mm;
+}
+.layout-sidebar--wide {
+  grid-template-columns: 1fr 50mm;
+}
+.sidebar {
+  border-left: 0.5pt solid var(--color-ink-faint, #B8C4D0);
+  padding-left: 4mm;
+  font-size: 7.5pt;
+}

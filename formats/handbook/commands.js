@@ -24,6 +24,7 @@ async function init() {
   const { values, positionals } = parseHandbookArgs({
     'use-case': { type: 'string', short: 'u' },
     theme:      { type: 'string', short: 't' },
+    style:      { type: 'string', short: 's' },
     'title-zh': { type: 'string' },
     'title-en': { type: 'string' },
     chapters:   { type: 'string', short: 'c' },
@@ -36,6 +37,7 @@ async function init() {
 
   let useCase = values['use-case'];
   let theme = values.theme;
+  const style = values.style || null; // e.g. 'swiss-corporate', 'acid-y2k', 'pop-art'
   let titleZh = values['title-zh'];
   let titleEn = values['title-en'];
   let chapters = values.chapters ? values.chapters.split(',').map(s => s.trim()) : null;
@@ -94,6 +96,22 @@ async function init() {
   }
   success(`Extracted ${primFiles.length} page primitives + base.css + ${useCase} partials`);
 
+  // 4b. Style CSS (visual aesthetic override)
+  const STYLES_DIR = path.join(CREATIVE_ROOT, 'primitives/styles');
+  const VALID_STYLES = fs.existsSync(STYLES_DIR)
+    ? fs.readdirSync(STYLES_DIR).filter(f => f.endsWith('.css')).map(f => f.replace('.css', ''))
+    : [];
+  if (style) {
+    if (!VALID_STYLES.includes(style)) {
+      fatal(`Invalid style: "${style}". Valid: ${VALID_STYLES.join(', ')}`);
+    }
+    fs.copyFileSync(
+      path.join(STYLES_DIR, `${style}.css`),
+      path.join(partialsDir, 'style.css')
+    );
+    success(`Applied style "${style}"`);
+  }
+
   // 5. Fonts
   const fontsQuery = loadThemeFonts(theme);
   const fontsCSS = fontsQuery
@@ -121,6 +139,21 @@ async function init() {
   const ucCssInclude = fs.existsSync(ucCssPath)
     ? `{% include "partials/${useCase}.css" %}`
     : '';
+  // Style CSS include (visual aesthetic override)
+  const styleCssPath = path.join(partialsDir, 'style.css');
+  const styleCssInclude = fs.existsSync(styleCssPath)
+    ? `{% include "partials/style.css" %}`
+    : '';
+  // Style class name for body
+  const styleClassMap = {
+    'swiss-corporate': 'style-swiss',
+    'acid-y2k': 'style-acid',
+    'pop-art': 'style-pop',
+    'brutalist': 'style-brutal',
+    'editorial-luxury': 'style-editorial',
+    'retro-terminal': 'style-terminal',
+  };
+  const bodyClass = style ? (styleClassMap[style] || '') : '';
   // Use-case-specific cover/backcover or generic
   const coverInclude = useCaseCoverInclude(useCase, partialsDir);
   const backcoverInclude = useCaseBackcoverInclude(useCase, partialsDir);
@@ -128,10 +161,11 @@ async function init() {
   fs.writeFileSync(path.join(projectDir, 'src/index.njk'), indexTpl
     .replace(/__TITLE_ZH__/g, titleZh)
     .replace(/__TITLE_EN__/g, titleEn)
-    .replace(/__USECASE_CSS__/g, ucCssInclude)
+    .replace(/__USECASE_CSS__/g, ucCssInclude + (styleCssInclude ? '\n' + styleCssInclude : ''))
     .replace(/__COVER_INCLUDE__/g, coverInclude)
     .replace(/__BACKCOVER_INCLUDE__/g, backcoverInclude)
-    .replace(/__CHAPTER_INCLUDES__/g, chapterIncludes));
+    .replace(/__CHAPTER_INCLUDES__/g, chapterIncludes)
+    .replace(/__BODY_CLASS__/g, bodyClass));
   success('Generated index.njk');
 
   // 9. .eleventy.js
@@ -238,7 +272,11 @@ function generateChapterIncludes(chapters, useCase) {
     science: [
       { page: 'Hero', partial: 'hero.njk' },
       { page: 'Overview', partial: 'overview.njk' },
+      { page: 'Sidebar', partial: 'sidebar.njk' },
       { page: 'Process', partial: 'process.njk' },
+      { page: 'Infographic', partial: 'infographic.njk' },
+      { page: 'Comparison', partial: 'comparison.njk' },
+      { page: 'Timeline', partial: 'timeline.njk' },
       { page: 'Glossary', partial: 'glossary.njk' },
     ],
     travel: [

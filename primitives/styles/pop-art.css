@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════════════════════
+   STYLE: Pop Art
+   Warhol / Lichtenstein / Halftone — bold, loud, joyful
+   Yellow base, hot pink + navy, heavy borders, tilted cards
+   Activate: add .style-pop to <body> or .page
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Variable Overrides ──────────────────────────────────── */
+.style-pop {
+  --sc-zh: 'Noto Serif SC', serif;
+  --sc-en: 'Bebas Neue', Impact, sans-serif;
+  --sc-sans: 'Bebas Neue', Impact, sans-serif;
+  --sc-blue: #FF2D55;
+  --sc-blue-90: #D00040;
+  --sc-blue-60: #FF2D55;
+  --sc-blue-20: #FFD6DE;
+  --sc-blue-08: #FFF0F3;
+  --sc-paper: #FFDD00;
+  --sc-ink: #1B2A4A;
+  --sc-ink-60: #3D4F6F;
+  --sc-ink-08: rgba(27,42,74,0.08);
+  --pop-blue: #4361EE;
+}
+
+/* ── Halftone overlay ────────────────────────────────────── */
+.style-pop .page::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 100;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* ── Cover ───────────────────────────────────────────────── */
+.style-pop .sc-cover {
+  background: #FFDD00;
+  color: #1B2A4A;
+}
+.style-pop .sc-cover::before { opacity: 0; }
+.style-pop .sc-cover__top { color: rgba(27,42,74,0.4); letter-spacing: 0.3em; }
+.style-pop .sc-cover__zh {
+  color: #1B2A4A;
+  font-weight: 900;
+  text-shadow: 3px 3px 0 #FF2D55;
+}
+.style-pop .sc-cover__en { color: #FF2D55; font-family: 'Bebas Neue', sans-serif; font-size: 18pt; letter-spacing: 0.12em; }
+.style-pop .sc-cover__rule {
+  background: #FF2D55;
+  height: 4pt; width: 48pt;
+  box-shadow: 3px 3px 0 #1B2A4A;
+}
+.style-pop .sc-cover__meta { color: rgba(27,42,74,0.3); }
+.style-pop .sc-cover__corners::before,
+.style-pop .sc-cover__corners::after { border-color: rgba(27,42,74,0.15); border-width: 2pt; }
+
+/* ── Hero ────────────────────────────────────────────────── */
+.style-pop .sc-hero__visual { background: linear-gradient(145deg, #FF2D55 0%, #FFDD00 100%); }
+.style-pop .sc-hero__grain { display: none; }
+.style-pop .sc-hero__badge {
+  background: #1B2A4A; color: #FFDD00;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 9pt; letter-spacing: 0.2em;
+  border-radius: 0;
+}
+.style-pop .sc-hero__title {
+  color: white; font-weight: 900;
+  text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+}
+.style-pop .sc-hero__sub { color: rgba(255,255,255,0.8); }
+.style-pop .sc-hero__en { color: rgba(255,255,255,0.5); font-family: 'Bebas Neue', sans-serif; }
+.style-pop .sc-hero__stats { background: #1B2A4A; backdrop-filter: none; border-top: 3pt solid #FF2D55; }
+.style-pop .sc-hero__stat b { color: #FFDD00; }
+.style-pop .sc-hero__stat span { color: rgba(255,255,255,0.5); font-family: 'Bebas Neue', sans-serif; }
+
+/* ── Section Divider ─────────────────────────────────────── */
+.style-pop .sdiv__r { height: 3pt; background: #1B2A4A; }
+.style-pop .sdiv__zh { color: #FF2D55; font-weight: 700; }
+.style-pop .sdiv__en { color: #4361EE; font-family: 'Bebas Neue', sans-serif; font-size: 7pt; }
+
+/* ── Cards ───────────────────────────────────────────────── */
+.style-pop .sc-kcard {
+  background: white;
+  border: 3pt solid #1B2A4A;
+  border-left: 3pt solid #1B2A4A;
+  border-radius: 0;
+  transform: rotate(-1deg);
+  box-shadow: 4px 4px 0 #FF2D55;
+}
+.style-pop .sc-kcard:nth-child(2) { transform: rotate(1deg); box-shadow: 4px 4px 0 #4361EE; }
+.style-pop .sc-kcard:nth-child(3) { transform: rotate(-0.5deg); }
+.style-pop .sc-kcard__n { color: #FF2D55; opacity: 1; font-size: 22pt; font-weight: 900; }
+.style-pop .sc-kcard__en { color: #4361EE; font-family: 'Bebas Neue', sans-serif; }
+
+/* ── Equation ────────────────────────────────────────────── */
+.style-pop .sc-equation {
+  background: #1B2A4A;
+  color: #FFDD00;
+  border-radius: 0;
+  border: 3pt solid #1B2A4A;
+  box-shadow: 4px 4px 0 #FF2D55;
+  transform: rotate(1deg);
+}
+.style-pop .sc-equation__formula { color: #FFDD00; }
+.style-pop .sc-equation__label { color: #FF2D55; font-family: 'Bebas Neue', sans-serif; font-size: 8pt; }
+
+/* ── Facts ───────────────────────────────────────────────── */
+.style-pop .sc-facts {
+  background: white;
+  border: 2pt solid #1B2A4A;
+  border-radius: 0;
+}
+.style-pop .sc-facts__label { color: #FF2D55; font-family: 'Bebas Neue', sans-serif; font-size: 8pt; }
+.style-pop .sc-fact { border-bottom-color: rgba(27,42,74,0.15); }
+
+/* ── Process Page ────────────────────────────────────────── */
+.style-pop .sc-proc { background: #4361EE; color: white; }
+.style-pop .sc-proc__h { color: #FFDD00; text-shadow: 2px 2px 0 rgba(0,0,0,0.2); }
+.style-pop .sc-proc__hen { color: rgba(255,255,255,0.5); }
+.style-pop .sc-step { border-bottom-color: rgba(255,255,255,0.15); }
+.style-pop .sc-step__n { color: #FFDD00; }
+.style-pop .sc-step__side { border-right-color: rgba(255,255,255,0.2); }
+.style-pop .sc-step::after { color: rgba(255,255,255,0.05); }
+
+/* ── Callout ─────────────────────────────────────────────── */
+.style-pop .sc-callout {
+  background: rgba(255,255,255,0.1);
+  border-left: 4pt solid #FFDD00;
+  border-radius: 0;
+}
+.style-pop .sc-callout__label { color: #FFDD00; }
+
+/* ── Glossary ────────────────────────────────────────────── */
+.style-pop .sc-gterm {
+  border-left: 3pt solid #FF2D55;
+  background: white;
+  border-radius: 0;
+}
+.style-pop .sc-spec { border-radius: 0; }
+
+/* ── Infographic ─────────────────────────────────────────── */
+.style-pop .sc-infographic { background: #FFDD00; color: #1B2A4A; }
+.style-pop .sc-infographic__h { color: #1B2A4A; text-shadow: 2px 2px 0 #FF2D55; }
+.style-pop .sc-infographic__sub { color: #FF2D55; }
+.style-pop .sc-infographic__card { background: white; border: 2pt solid #1B2A4A; border-top: 4pt solid #FF2D55; border-radius: 0; }
+.style-pop .sc-infographic__num { color: #1B2A4A; }
+.style-pop .sc-infographic__unit { color: #FF2D55; }
+.style-pop .sc-infographic__zh { color: rgba(27,42,74,0.7); }
+.style-pop .sc-infographic__bar-fill { background: linear-gradient(90deg, #FF2D55, #4361EE); }
+
+/* ── Back Cover ──────────────────────────────────────────── */
+.style-pop .sc-back { background: #FF2D55; color: white; }
+.style-pop .sc-back::before { opacity: 0; }
+.style-pop .sc-back__rule { background: #FFDD00; height: 4pt; }
+.style-pop .sc-back__q { color: rgba(255,255,255,0.85); }
+.style-pop .sc-back__qe { color: rgba(255,255,255,0.4); }
+.style-pop .sc-back__m { color: rgba(255,255,255,0.25); }
+
+/* ── Content page ────────────────────────────────────────── */
+.style-pop .sc-content { background: #FFDD00; }
+.style-pop .sc-pad::before { background: #FF2D55; height: 3pt; }

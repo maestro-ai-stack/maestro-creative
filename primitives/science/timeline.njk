@@ -1,0 +1,36 @@
+{# ═══ SCIENCE TIMELINE ═══ #}
+<div class="page sc-content">
+  <div class="sc-pad">
+    <h2 style="font:700 22pt/1.15 var(--sc-zh, serif); color:var(--sc-ink, #1A2332);">{{ ch.timeline_title_zh | default("研究历史") }}</h2>
+    <p style="font:500 8pt/1.4 var(--sc-sans, sans-serif); color:var(--sc-blue, #2563EB); letter-spacing:0.08em; margin-top:4pt;">{{ ch.timeline_title_en | default("TIMELINE") }}</p>
+
+    {% if ch.timeline_nodes %}
+    <div class="sc-timeline">
+      <div class="sc-timeline__line"><div class="sc-timeline__line-fill"></div></div>
+      <div class="sc-timeline__nodes">
+        {% for node in ch.timeline_nodes %}
+        <div class="sc-timeline__node">
+          <div class="sc-timeline__dot"></div>
+          <p class="sc-timeline__year">{{ node.year }}</p>
+          <p class="sc-timeline__node-zh">{{ node.zh }}</p>
+          <p class="sc-timeline__node-en">{{ node.en }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if ch.timeline_details %}
+    <div class="sc-timeline__details">
+      {% for d in ch.timeline_details %}
+      <div class="sc-timeline__detail">
+        <p class="sc-timeline__detail-en">{{ d.label_en }}</p>
+        <h3 class="sc-timeline__detail-zh">{{ d.zh }}</h3>
+        <p class="sc-timeline__detail-body">{{ d.body_zh }}</p>
+        <p class="sc-timeline__detail-body-en">{{ d.body_en }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>

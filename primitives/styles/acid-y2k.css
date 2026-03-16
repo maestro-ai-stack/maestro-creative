@@ -1,0 +1,144 @@
+/* ═══════════════════════════════════════════════════════════
+   STYLE: Acid Y2K
+   Cyberpunk / Y2K aesthetic — neon green, scanlines, glitch
+   Dark bg, monospace English, phosphorescent accents
+   Activate: add .style-acid to <body> or .page
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Variable Overrides ──────────────────────────────────── */
+.style-acid {
+  --sc-zh: 'Noto Serif SC', serif;
+  --sc-en: 'Space Mono', 'IBM Plex Mono', monospace;
+  --sc-sans: 'Space Mono', 'IBM Plex Mono', monospace;
+  --sc-blue: #39FF14;
+  --sc-blue-90: #00FF80;
+  --sc-blue-60: #39FF14;
+  --sc-blue-20: rgba(57,255,20,0.12);
+  --sc-blue-08: rgba(57,255,20,0.04);
+  --sc-paper: #0A0A0A;
+  --sc-ink: #E0E0E0;
+  --sc-ink-60: rgba(57,255,20,0.35);
+  --sc-ink-40: rgba(57,255,20,0.2);
+  --sc-ink-08: rgba(57,255,20,0.06);
+  --sc-ink-04: rgba(57,255,20,0.03);
+  --acid-pink: #FF00FF;
+  --acid-cyan: #00FFFF;
+}
+
+/* ── Scanline + neon glow overlay ────────────────────────── */
+.style-acid .page {
+  background: #0A0A0A !important;
+}
+.style-acid .page::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 100;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px, transparent 2px,
+      rgba(57,255,20,0.03) 2px, rgba(57,255,20,0.03) 4px
+    ),
+    radial-gradient(ellipse at 20% 80%, rgba(57,255,20,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,0,255,0.04) 0%, transparent 50%);
+}
+
+/* ── Cover ───────────────────────────────────────────────── */
+.style-acid .sc-cover {
+  background: #0A0A0A;
+  color: #39FF14;
+}
+.style-acid .sc-cover::before { opacity: 0; }
+.style-acid .sc-cover__top { color: rgba(57,255,20,0.2); }
+.style-acid .sc-cover__zh {
+  font-weight: 900;
+  color: transparent;
+  background: linear-gradient(90deg, #39FF14, #00FFFF, #FF00FF, #39FF14);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.style-acid .sc-cover__en { color: rgba(57,255,20,0.5); font-family: var(--sc-sans); }
+.style-acid .sc-cover__rule { background: #39FF14; box-shadow: 0 0 12px rgba(57,255,20,0.4); }
+.style-acid .sc-cover__meta { color: rgba(57,255,20,0.15); }
+.style-acid .sc-cover__corners::before,
+.style-acid .sc-cover__corners::after { border-color: rgba(57,255,20,0.08); }
+
+/* ── Hero ────────────────────────────────────────────────── */
+.style-acid .sc-hero__visual { background: linear-gradient(145deg, #0A0A0A, #0F1A0F, #0A0A0A); }
+.style-acid .sc-hero__grain { display: none; }
+.style-acid .sc-hero__badge { background: rgba(57,255,20,0.15); color: #39FF14; }
+.style-acid .sc-hero__title { color: #39FF14; text-shadow: 0 0 20px rgba(57,255,20,0.3); }
+.style-acid .sc-hero__sub { color: rgba(0,255,255,0.4); }
+.style-acid .sc-hero__en { color: rgba(57,255,20,0.25); font-family: var(--sc-sans); }
+.style-acid .sc-hero__stats { background: rgba(57,255,20,0.03); border-top-color: rgba(57,255,20,0.08); backdrop-filter: none; }
+.style-acid .sc-hero__stat b { color: #39FF14; }
+.style-acid .sc-hero__stat span { color: rgba(57,255,20,0.3); }
+
+/* ── Section Divider ─────────────────────────────────────── */
+.style-acid .sdiv__r { background: linear-gradient(90deg, #39FF14, transparent); height: 1pt; }
+.style-acid .sdiv__zh { color: #39FF14; }
+.style-acid .sdiv__en { color: rgba(57,255,20,0.25); }
+
+/* ── Cards ───────────────────────────────────────────────── */
+.style-acid .sc-kcard {
+  background: rgba(57,255,20,0.02);
+  border: 1pt solid rgba(57,255,20,0.12);
+  border-left: 2pt solid rgba(57,255,20,0.3);
+}
+.style-acid .sc-kcard__n { color: #39FF14; opacity: 0.04; font-size: 24pt; }
+.style-acid .sc-kcard__zh { color: #E0E0E0; }
+.style-acid .sc-kcard__en { color: rgba(57,255,20,0.35); font-family: var(--sc-sans); }
+.style-acid .sc-kcard__d { color: rgba(255,255,255,0.7); }
+.style-acid .sc-kcard__de { color: rgba(57,255,20,0.25); font-family: var(--sc-sans); font-style: normal; }
+
+/* ── Equation ────────────────────────────────────────────── */
+.style-acid .sc-equation {
+  background: transparent;
+  border: 1pt solid rgba(57,255,20,0.2);
+}
+.style-acid .sc-equation__formula { color: #39FF14; text-shadow: 0 0 8px rgba(57,255,20,0.3); }
+.style-acid .sc-equation__label { color: rgba(255,0,255,0.5); }
+
+/* ── Facts ───────────────────────────────────────────────── */
+.style-acid .sc-facts { background: rgba(57,255,20,0.02); border: 1pt solid rgba(57,255,20,0.06); }
+.style-acid .sc-facts__label { color: #39FF14; }
+.style-acid .sc-fact { border-bottom-color: rgba(57,255,20,0.06); }
+.style-acid .sc-fact__zh { color: rgba(255,255,255,0.75); }
+.style-acid .sc-fact__en { color: rgba(57,255,20,0.25); font-family: var(--sc-sans); font-style: normal; }
+
+/* ── Process Page ────────────────────────────────────────── */
+.style-acid .sc-proc { background: #0A0A0A; }
+.style-acid .sc-proc__h { color: #39FF14; text-shadow: 0 0 16px rgba(57,255,20,0.25); }
+.style-acid .sc-proc__hen { color: rgba(0,255,255,0.3); font-family: var(--sc-sans); }
+.style-acid .sc-step { border-bottom-color: rgba(57,255,20,0.05); }
+.style-acid .sc-step::after { color: rgba(57,255,20,0.03); }
+.style-acid .sc-step__side { border-right-color: rgba(57,255,20,0.1); }
+.style-acid .sc-step__n { color: #39FF14; }
+
+/* ── Callout ─────────────────────────────────────────────── */
+.style-acid .sc-callout { background: rgba(57,255,20,0.02); border-left-color: #39FF14; }
+.style-acid .sc-callout__label { color: #39FF14; }
+
+/* ── Glossary ────────────────────────────────────────────── */
+.style-acid .sc-gterm { background: rgba(57,255,20,0.02); border-left-color: #39FF14; }
+.style-acid .sc-spec { background: linear-gradient(135deg, #0A0A0A, #0F1A0F); }
+
+/* ── Infographic ─────────────────────────────────────────── */
+.style-acid .sc-infographic { background: #0A0A0A; }
+.style-acid .sc-infographic__card { background: rgba(57,255,20,0.03); border-top-color: #39FF14; }
+.style-acid .sc-infographic__num { color: #39FF14; text-shadow: 0 0 12px rgba(57,255,20,0.3); }
+.style-acid .sc-infographic__bar-fill { background: linear-gradient(90deg, #39FF14, #00FFFF); }
+
+/* ── Back Cover ──────────────────────────────────────────── */
+.style-acid .sc-back { background: #0A0A0A; }
+.style-acid .sc-back__rule { background: #39FF14; box-shadow: 0 0 10px rgba(57,255,20,0.4); }
+.style-acid .sc-back__q { color: rgba(57,255,20,0.4); }
+.style-acid .sc-back__qe { color: rgba(0,255,255,0.2); }
+.style-acid .sc-back__m { color: rgba(57,255,20,0.1); }
+
+/* ── Content page ────────────────────────────────────────── */
+.style-acid .sc-content { background: #0A0A0A; }
+.style-acid .sc-pad::before { background: #39FF14; box-shadow: 0 0 8px rgba(57,255,20,0.3); }
+.style-acid .sc-intro { color: rgba(255,255,255,0.8); }
+.style-acid .sc-intro-en { color: rgba(57,255,20,0.35); font-family: var(--sc-sans); font-style: normal; }

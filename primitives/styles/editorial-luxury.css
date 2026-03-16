@@ -1,0 +1,179 @@
+/* ═══════════════════════════════════════════════════════════
+   STYLE: Editorial Luxury
+   Conde Nast / Vogue / haute couture editorial
+   Warm cream, gold accents, Playfair Display, drop caps
+   Activate: add .style-editorial to <body> or .page
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Variable Overrides ──────────────────────────────────── */
+.style-editorial {
+  --sc-zh: 'Noto Serif SC', serif;
+  --sc-en: 'Playfair Display', Georgia, serif;
+  --sc-sans: 'IBM Plex Sans', sans-serif;
+  --sc-blue: #B8860B;
+  --sc-blue-90: #996F0A;
+  --sc-blue-60: #D4A017;
+  --sc-blue-20: #F5E6C8;
+  --sc-blue-08: #FBF6EE;
+  --sc-paper: #FAF8F3;
+  --sc-ink: #2C1810;
+  --sc-ink-60: #5C4A3E;
+  --sc-ink-40: #9E8E82;
+  --sc-ink-08: #EDE8E2;
+  --sc-ink-04: #F5F2ED;
+  --sc-mi: 22mm;
+  --sc-mo: 22mm;
+}
+
+/* ── Cover ───────────────────────────────────────────────── */
+.style-editorial .sc-cover {
+  background: #FAF8F3;
+  color: #2C1810;
+  padding: 40mm 28mm;
+}
+.style-editorial .sc-cover::before { display: none; }
+.style-editorial .sc-cover__top { color: #B8860B; letter-spacing: 0.5em; }
+.style-editorial .sc-cover__zh {
+  font: 400 52pt/1.1 'Noto Serif SC', serif;
+  color: #2C1810;
+  letter-spacing: 0.12em;
+}
+.style-editorial .sc-cover__en {
+  font: 400 14pt/1.6 'Playfair Display', serif;
+  color: #B8860B;
+  font-style: italic;
+}
+.style-editorial .sc-cover__rule {
+  background: #B8860B;
+  width: 48pt; height: 0.5pt;
+}
+.style-editorial .sc-cover__meta { color: #9E8E82; }
+.style-editorial .sc-cover__corners::before,
+.style-editorial .sc-cover__corners::after { border-color: rgba(184,134,11,0.12); }
+
+/* ── Hero ────────────────────────────────────────────────── */
+.style-editorial .sc-hero__visual { background: linear-gradient(145deg, #3D2B1F, #5C4A3E); }
+.style-editorial .sc-hero__grain { opacity: 0.03; }
+.style-editorial .sc-hero__badge {
+  background: rgba(184,134,11,0.25);
+  color: #D4A017;
+  font-family: var(--sc-sans);
+  letter-spacing: 0.3em;
+}
+.style-editorial .sc-hero__title { font-weight: 400; letter-spacing: 0.1em; }
+.style-editorial .sc-hero__sub { color: rgba(255,255,255,0.5); font-weight: 300; }
+.style-editorial .sc-hero__en { color: rgba(212,160,23,0.4); font-family: 'Playfair Display', serif; font-style: italic; }
+.style-editorial .sc-hero__stats { background: rgba(184,134,11,0.08); border-top-color: rgba(184,134,11,0.15); }
+.style-editorial .sc-hero__stat b { color: #D4A017; font-family: 'Playfair Display', serif; }
+.style-editorial .sc-hero__stat span { color: rgba(255,255,255,0.4); }
+
+/* ── Section Divider ─────────────────────────────────────── */
+.style-editorial .sdiv__r { height: 0.5pt; background: #B8860B; }
+.style-editorial .sdiv__zh { color: #2C1810; font-weight: 400; }
+.style-editorial .sdiv__en { color: #B8860B; font-family: 'Playfair Display', serif; font-style: italic; letter-spacing: 0.1em; text-transform: none; }
+
+/* ── Drop cap on intro ───────────────────────────────────── */
+.style-editorial .sc-intro::first-letter {
+  initial-letter: 3;
+  color: #B8860B;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  margin-right: 4pt;
+}
+.style-editorial .sc-intro { text-indent: 0; }
+.style-editorial .sc-intro-en { font-family: 'Playfair Display', serif; font-style: italic; color: #9E8E82; }
+
+/* ── Cards ───────────────────────────────────────────────── */
+.style-editorial .sc-kcard {
+  background: transparent;
+  border: none;
+  border-left: 1.5pt solid #B8860B;
+  border-radius: 0;
+}
+.style-editorial .sc-kcard__n {
+  color: #B8860B; opacity: 0.15;
+  font-family: 'Playfair Display', serif; font-weight: 400;
+}
+.style-editorial .sc-kcard__zh { font-weight: 400; }
+.style-editorial .sc-kcard__en { color: #B8860B; font-family: 'Playfair Display', serif; font-style: italic; text-transform: none; letter-spacing: 0; }
+.style-editorial .sc-kcard__de { font-family: 'Playfair Display', serif; }
+
+/* ── Equation ────────────────────────────────────────────── */
+.style-editorial .sc-equation {
+  background: transparent;
+  color: #2C1810;
+  border-radius: 0;
+  border-top: 0.5pt solid #B8860B;
+  border-bottom: 0.5pt solid #B8860B;
+  box-shadow: none;
+  padding: 14pt 20pt;
+}
+.style-editorial .sc-equation__formula { color: #2C1810; font-family: 'Playfair Display', serif; font-style: italic; }
+.style-editorial .sc-equation__label { color: #B8860B; font-family: 'Playfair Display', serif; font-style: italic; text-transform: none; letter-spacing: 0; }
+
+/* ── Facts ───────────────────────────────────────────────── */
+.style-editorial .sc-facts {
+  background: transparent;
+  border-top: 0.5pt solid #B8860B;
+  border-bottom: 0.5pt solid #B8860B;
+  border-radius: 0;
+}
+.style-editorial .sc-facts__label { color: #B8860B; font-family: 'Playfair Display', serif; font-style: italic; text-transform: none; letter-spacing: 0.05em; }
+.style-editorial .sc-fact { border-bottom-color: rgba(184,134,11,0.12); }
+.style-editorial .sc-fact__en { font-family: 'Playfair Display', serif; }
+
+/* ── Process Page ────────────────────────────────────────── */
+.style-editorial .sc-proc { background: #2C1810; color: rgba(255,255,255,0.85); }
+.style-editorial .sc-proc__h { font-weight: 400; color: #D4A017; }
+.style-editorial .sc-proc__hen { color: rgba(212,160,23,0.35); font-family: 'Playfair Display', serif; font-style: italic; }
+.style-editorial .sc-step { border-bottom-color: rgba(184,134,11,0.1); }
+.style-editorial .sc-step::after { color: rgba(184,134,11,0.04); font-family: 'Playfair Display', serif; }
+.style-editorial .sc-step__side { border-right-color: rgba(184,134,11,0.2); }
+.style-editorial .sc-step__n { color: #D4A017; }
+.style-editorial .sc-step__en-side { font-family: 'Playfair Display', serif; }
+
+/* ── Callout ─────────────────────────────────────────────── */
+.style-editorial .sc-callout {
+  background: rgba(184,134,11,0.04);
+  border-left-color: #B8860B;
+  border-radius: 0;
+}
+.style-editorial .sc-callout__label { color: #B8860B; font-family: 'Playfair Display', serif; font-style: italic; text-transform: none; }
+
+/* ── Glossary ────────────────────────────────────────────── */
+.style-editorial .sc-gterm {
+  border-left-color: #B8860B;
+  background: transparent;
+  border-radius: 0;
+}
+.style-editorial .sc-gterm__te { font-family: 'Playfair Display', serif; }
+.style-editorial .sc-spec { border-radius: 0; }
+
+/* ── Infographic ─────────────────────────────────────────── */
+.style-editorial .sc-infographic { background: #2C1810; }
+.style-editorial .sc-infographic__h { font-weight: 400; }
+.style-editorial .sc-infographic__sub { color: #D4A017; }
+.style-editorial .sc-infographic__card { background: rgba(184,134,11,0.06); border-top-color: #B8860B; border-radius: 0; }
+.style-editorial .sc-infographic__num { font-family: 'Playfair Display', serif; font-weight: 400; }
+.style-editorial .sc-infographic__unit { color: #D4A017; }
+.style-editorial .sc-infographic__big { border-left-color: #B8860B; background: rgba(184,134,11,0.06); border-radius: 0; }
+.style-editorial .sc-infographic__big-num { font-family: 'Playfair Display', serif; color: #D4A017; font-weight: 400; }
+.style-editorial .sc-infographic__bar-fill { background: linear-gradient(90deg, #B8860B, #D4A017); }
+
+/* ── Timeline ────────────────────────────────────────────── */
+.style-editorial .sc-timeline__dot { box-shadow: 0 0 0 3pt rgba(184,134,11,0.15); background: #B8860B; }
+.style-editorial .sc-timeline__detail { border-left-color: #B8860B; background: #FAF8F3; border-radius: 0; }
+.style-editorial .sc-timeline__line-fill { background: linear-gradient(90deg, #B8860B, #D4A017); }
+
+/* ── Back Cover ──────────────────────────────────────────── */
+.style-editorial .sc-back { background: #2C1810; }
+.style-editorial .sc-back::before { display: none; }
+.style-editorial .sc-back__rule { background: #B8860B; height: 0.5pt; width: 48pt; }
+.style-editorial .sc-back__q { font-weight: 300; color: rgba(255,255,255,0.5); }
+.style-editorial .sc-back__qe { color: rgba(212,160,23,0.3); font-family: 'Playfair Display', serif; font-style: italic; }
+.style-editorial .sc-back__m { color: rgba(184,134,11,0.15); }
+
+/* ── Content page ────────────────────────────────────────── */
+.style-editorial .sc-content { background: #FAF8F3; }
+.style-editorial .sc-pad { padding-top: 28mm; }
+.style-editorial .sc-pad::before { background: #B8860B; opacity: 0.4; }

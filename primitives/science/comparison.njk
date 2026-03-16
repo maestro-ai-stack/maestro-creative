@@ -1,0 +1,30 @@
+{# ═══ SCIENCE COMPARISON ═══ #}
+<div class="page sc-comparison">
+  <div class="sc-comparison__vs">VS</div>
+  {% if ch.comparison %}
+  <div class="sc-comparison__panel sc-comparison__panel--a">
+    <p class="sc-comparison__badge">{{ ch.comparison.a.badge }}</p>
+    <h2 class="sc-comparison__title">{{ ch.comparison.a.title_zh }}</h2>
+    <p class="sc-comparison__sub">{{ ch.comparison.a.title_en }}</p>
+    {% for item in ch.comparison.a.items %}
+    <div class="sc-comparison__item">
+      <p class="sc-comparison__item-zh">{{ item.zh }}</p>
+      <p class="sc-comparison__item-en">{{ item.en }}</p>
+      <p class="sc-comparison__item-val">{{ item.value }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="sc-comparison__panel sc-comparison__panel--b">
+    <p class="sc-comparison__badge">{{ ch.comparison.b.badge }}</p>
+    <h2 class="sc-comparison__title">{{ ch.comparison.b.title_zh }}</h2>
+    <p class="sc-comparison__sub">{{ ch.comparison.b.title_en }}</p>
+    {% for item in ch.comparison.b.items %}
+    <div class="sc-comparison__item">
+      <p class="sc-comparison__item-zh">{{ item.zh }}</p>
+      <p class="sc-comparison__item-en">{{ item.en }}</p>
+      <p class="sc-comparison__item-val">{{ item.value }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
