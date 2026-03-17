@@ -6,14 +6,15 @@
  *   creative <format> <command> [options]
  *   creative <shared-command> [options]
  *
- * Formats: handbook, poster, slides, doc, brand
+ * Formats: handbook, poster, slides, doc, brand, web, generative, infographic, motion
  * Shared:  build, qa, pdf, improve, help
+ * Style:   style list|info|search
  */
 
 const path = require('node:path');
 const fs = require('node:fs');
 const { execSync } = require('node:child_process');
-const { info, success, fatal } = require('./lib/args');
+const { parseHandbookArgs, info, success, fatal } = require('./lib/args');
 
 const HELP = `
 \x1b[1mmaestro-creative\x1b[0m — 创意大师 · Unified Creative Toolkit
@@ -39,6 +40,26 @@ const HELP = `
   \x1b[33mbrand\x1b[0m        Brand asset generation
     generate <dir>     Generate logo variants
 
+  \x1b[33mweb\x1b[0m          Vite landing pages with art styles
+    new <dir>          Scaffold Vite project (--style, --title, --title-zh)
+
+  \x1b[33mgenerative\x1b[0m   p5.js generative art sketches
+    new <dir>          Scaffold sketch (--algorithm, --style, --title)
+
+  \x1b[33minfographic\x1b[0m  Data visualization posters (D3.js)
+    new <dir>          Scaffold infographic (--style, --layout, --size)
+
+  \x1b[33mmotion\x1b[0m       Video/GIF from existing formats
+    from-slides        Slides → MP4 (Puppeteer + ffmpeg)
+    from-poster        Poster → Ken Burns MP4
+    gif                Capture animation → GIF
+    template <dir>     Motion template (--type lower-third|intro|social)
+
+\x1b[36mStyle Commands:\x1b[0m
+  style list [--tag X] [--era Y]   List available art styles
+  style info <slug>                Show style details
+  style search <query>             Search styles by name/tag/era
+
 \x1b[36mShared Commands:\x1b[0m (auto-detect format from cwd)
   build [--serve]      Build project (Eleventy)
   qa [--profile <p>]   Run QA checks (overflow + density)
@@ -48,6 +69,10 @@ const HELP = `
 \x1b[36mOptions:\x1b[0m
   --use-case, -u   Use-case: travel|science|food|product|outdoor (handbook)
   --theme, -t      Theme: editorial-classic|science-clean|natural-luxe|vivid-pop|avant-garde|monochrome-minimal
+  --style, -s      Art style slug from styles/ (web, generative, infographic, motion)
+  --algorithm, -a  Algorithm: flow-field|particle-system|voronoi|cellular-automata|fractal|wave (generative)
+  --layout, -l     Layout: vertical|horizontal|grid (infographic)
+  --type           Template type: lower-third|intro|social (motion template)
   --title-zh       Chinese title
   --title-en       English title
   --chapters, -c   Comma-separated chapter slugs (handbook)
@@ -61,6 +86,13 @@ const HELP = `
     --title-zh "云南慢游" --chapters "kunming,dali,tengchong" --wireframe
   creative poster new ./event-poster --size A3 --theme vivid-pop --title-zh "美食节"
   creative slides new ./pitch --preset corporate --title "Q4 Review"
+  creative web new ./landing --style art-deco --title "Product Launch"
+  creative generative new ./sketch --algorithm flow-field --style impressionism
+  creative infographic new ./data-viz --layout vertical --style pop-art
+  creative motion template ./intro --type intro --style art-nouveau
+  creative motion gif --dist ./dist --output animation.gif
+  creative style list --era modern
+  creative style info impressionism
   creative build --serve
   creative pdf --open
 
@@ -69,11 +101,15 @@ const HELP = `
 
 // Format registry — lazy-loaded
 const FORMATS = {
-  handbook: () => require('../formats/handbook'),
-  poster:   () => require('../formats/poster'),
-  slides:   () => require('../formats/slides'),
-  doc:      () => require('../formats/document'),
-  brand:    () => require('../formats/brand'),
+  handbook:    () => require('../formats/handbook'),
+  poster:      () => require('../formats/poster'),
+  slides:      () => require('../formats/slides'),
+  doc:         () => require('../formats/document'),
+  brand:       () => require('../formats/brand'),
+  web:         () => require('../formats/web'),
+  generative:  () => require('../formats/generative'),
+  infographic: () => require('../formats/infographic'),
+  motion:      () => require('../formats/motion'),
 };
 
 // Shared commands that auto-detect format
@@ -87,6 +123,92 @@ async function main() {
   if (!first || first === 'help' || first === '--help' || first === '-h') {
     console.log(HELP);
     process.exit(0);
+  }
+
+  // Style commands
+  if (first === 'style') {
+    const { loadStyle, listStyles, filterByTag, filterByEra, getStyleCSS } = require('../core/style-loader');
+    const sub = args[1]; // list, info, search
+
+    if (!sub || sub === 'list') {
+      const { values } = parseHandbookArgs({
+        tag: { type: 'string' },
+        era: { type: 'string' },
+      });
+
+      let styles = listStyles();
+      if (values.tag) styles = filterByTag(values.tag);
+      if (values.era) styles = filterByEra(values.era);
+
+      if (styles.length === 0) {
+        info('No styles found matching criteria.');
+      } else {
+        console.log(`\n\x1b[1m${styles.length} art styles\x1b[0m\n`);
+        // Group by era
+        const byEra = {};
+        for (const s of styles) {
+          if (!byEra[s.era]) byEra[s.era] = [];
+          byEra[s.era].push(s);
+        }
+        for (const [era, eraStyles] of Object.entries(byEra)) {
+          console.log(`\x1b[36m${era}\x1b[0m`);
+          for (const s of eraStyles) {
+            const tags = s.tags.length > 0 ? ` \x1b[2m[${s.tags.join(', ')}]\x1b[0m` : '';
+            console.log(`  \x1b[33m${s.slug}\x1b[0m — ${s.name}${s.period ? ` (${s.period})` : ''}${tags}`);
+          }
+          console.log('');
+        }
+      }
+      return;
+    }
+
+    if (sub === 'info') {
+      const slug = args[2];
+      if (!slug) fatal('Usage: creative style info <slug>');
+      try {
+        const style = loadStyle(slug);
+        console.log(`\n\x1b[1m${style.name}\x1b[0m`);
+        console.log(`Slug: ${style.slug}`);
+        console.log(`Era: ${style.era}`);
+        if (style.period) console.log(`Period: ${style.period}`);
+        if (style.tags.length) console.log(`Tags: ${style.tags.join(', ')}`);
+        if (style.formats.length) console.log(`Formats: ${style.formats.join(', ')}`);
+        console.log('');
+        try {
+          const css = getStyleCSS(slug);
+          console.log('\x1b[36mCSS Variables:\x1b[0m');
+          console.log(css);
+        } catch { /* no CSS block */ }
+        console.log('');
+      } catch (err) {
+        fatal(err.message);
+      }
+      return;
+    }
+
+    if (sub === 'search') {
+      const query = args.slice(2).join(' ').toLowerCase();
+      if (!query) fatal('Usage: creative style search <query>');
+      const all = listStyles();
+      const results = all.filter(s =>
+        s.slug.includes(query) ||
+        s.name.toLowerCase().includes(query) ||
+        s.era.includes(query) ||
+        s.tags.some(t => t.includes(query))
+      );
+      if (results.length === 0) {
+        info(`No styles matching "${query}".`);
+      } else {
+        console.log(`\n\x1b[1m${results.length} result(s) for "${query}"\x1b[0m\n`);
+        for (const s of results) {
+          console.log(`  \x1b[33m${s.slug}\x1b[0m — ${s.name} (${s.era}) [${s.tags.join(', ')}]`);
+        }
+        console.log('');
+      }
+      return;
+    }
+
+    fatal(`Unknown style command: "${sub}". Use: list, info, search`);
   }
 
   // Check if first arg is a format name

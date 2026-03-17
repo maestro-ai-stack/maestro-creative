@@ -1,0 +1,174 @@
+# Style Index — maestro-creative
+# Complete registry of all 54 art styles across 7 eras
+
+eras:
+  ancient:
+    label: "Ancient Civilizations"
+    period: "3000 BCE – 476 CE"
+    styles: [egyptian, greek, roman]
+
+  medieval:
+    label: "Medieval"
+    period: "330 – 1500"
+    styles: [byzantine, gothic, islamic, romanesque]
+
+  renaissance:
+    label: "Renaissance & Mannerism"
+    period: "1400 – 1600"
+    styles: [early-renaissance, high-renaissance, northern-renaissance, venetian, mannerism]
+
+  modern:
+    label: "Modern"
+    period: "1750 – 1970"
+    styles:
+      - neoclassicism
+      - romanticism
+      - impressionism
+      - post-impressionism
+      - art-nouveau
+      - art-deco
+      - bauhaus
+      - constructivism
+      - de-stijl
+      - cubism
+      - futurism
+      - expressionism
+      - surrealism
+      - minimalism
+      - pop-art
+      - op-art
+      - international-style
+
+  postmodern:
+    label: "Postmodern & Contemporary"
+    period: "1960 – present"
+    styles:
+      - abstract-expressionism
+      - memphis
+      - deconstructivism
+      - grunge
+      - psychedelic
+      - retro-futurism
+      - vaporwave
+      - brutalism
+
+  digital:
+    label: "Digital & Interface"
+    period: "1990 – present"
+    styles:
+      - skeuomorphism
+      - flat-design
+      - material-design
+      - neumorphism
+      - glassmorphism
+      - cyberpunk
+      - synthwave
+      - y2k
+      - neo-brutalism
+      - bento-grid
+
+  eastern:
+    label: "Eastern"
+    period: "400 – present"
+    styles: [ink-wash, gongbi, ukiyo-e, dunhuang, song-minimal, wabi-sabi, chinoiserie]
+
+# --- Tag Registry ---
+
+tags:
+  geometric:
+    description: "Strong geometric shapes, grids, and mathematical precision"
+    styles: [egyptian, islamic, art-deco, bauhaus, de-stijl, constructivism, cubism, futurism, op-art, memphis, flat-design, material-design, bento-grid]
+
+  ornamental:
+    description: "Rich decorative detail and embellishment"
+    styles: [egyptian, byzantine, gothic, islamic, baroque, rococo, art-nouveau, gongbi, dunhuang, chinoiserie]
+
+  minimal:
+    description: "Reduction to essentials, negative space"
+    styles: [minimalism, flat-design, neumorphism, international-style, ink-wash, song-minimal, wabi-sabi]
+
+  monochrome:
+    description: "Single-color or grayscale palette dominance"
+    styles: [ink-wash, brutalism, neo-brutalism, minimalism, constructivism]
+
+  organic:
+    description: "Natural curves, biological forms, flowing lines"
+    styles: [art-nouveau, ink-wash, wabi-sabi, psychedelic, surrealism]
+
+  flat:
+    description: "No depth, shadow, or gradient — pure 2D planes"
+    styles: [ukiyo-e, flat-design, de-stijl, pop-art, memphis, constructivism]
+
+  serif:
+    description: "Serif typography as defining characteristic"
+    styles: [neoclassicism, romanticism, early-renaissance, high-renaissance, chinoiserie]
+
+  sans-serif:
+    description: "Sans-serif typography as defining characteristic"
+    styles: [bauhaus, international-style, flat-design, material-design, futurism, constructivism]
+
+  brush:
+    description: "Visible brush strokes or calligraphic mark-making"
+    styles: [ink-wash, expressionism, abstract-expressionism, gongbi]
+
+  symmetrical:
+    description: "Bilateral or radial symmetry as structural principle"
+    styles: [egyptian, greek, roman, byzantine, islamic, neoclassicism, art-deco]
+
+  asymmetrical:
+    description: "Deliberate imbalance and dynamic tension"
+    styles: [ink-wash, wabi-sabi, deconstructivism, grunge, constructivism, cubism]
+
+  layered:
+    description: "Multiple overlapping planes and transparency"
+    styles: [gongbi, glassmorphism, vaporwave, cubism, surrealism, psychedelic]
+
+  aged:
+    description: "Patina, weathering, and visible passage of time"
+    styles: [wabi-sabi, dunhuang, grunge, brutalism, romanesque]
+
+  religious:
+    description: "Sacred or devotional visual language"
+    styles: [byzantine, gothic, islamic, dunhuang, romanesque]
+
+  precise:
+    description: "Exacting detail and technical control"
+    styles: [gongbi, art-deco, bauhaus, de-stijl, op-art, material-design]
+
+  expressive:
+    description: "Emotional intensity and gestural energy"
+    styles: [expressionism, abstract-expressionism, grunge, psychedelic, futurism]
+
+  retro:
+    description: "Nostalgic reference to past aesthetics"
+    styles: [retro-futurism, vaporwave, synthwave, y2k, skeuomorphism]
+
+  neon:
+    description: "Bright electric colors, glow effects"
+    styles: [cyberpunk, synthwave, vaporwave, y2k, psychedelic, neon]
+
+  japanese:
+    description: "Japanese aesthetic traditions"
+    styles: [ukiyo-e, wabi-sabi]
+
+  zen:
+    description: "Meditative calm and spiritual emptiness"
+    styles: [ink-wash, song-minimal, wabi-sabi, minimalism]
+
+  porcelain:
+    description: "Ceramic surface qualities and blue-white palette"
+    styles: [chinoiserie, song-minimal]
+
+  woodblock:
+    description: "Block-print aesthetic with flat color and bold outline"
+    styles: [ukiyo-e, expressionism]
+
+  fresco:
+    description: "Wall painting aesthetic with mineral pigments"
+    styles: [dunhuang, romanesque, early-renaissance]
+
+  silk:
+    description: "Textile-ground warmth and layered pigment"
+    styles: [gongbi, byzantine]
+
+total_styles: 54
