@@ -7,13 +7,14 @@
 
 const path = require('path');
 const fs = require('fs');
-const { newDocumentCLI } = require('./commands');
+const { newDocumentCLI, renderMarkdownCLI } = require('./commands');
 
 module.exports = {
   name: 'document',
 
   commands: {
     new: newDocumentCLI,
+    'render-md': renderMarkdownCLI,
   },
 
   /**

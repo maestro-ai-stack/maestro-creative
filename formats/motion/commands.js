@@ -319,18 +319,22 @@ async function gif() {
 }
 
 /**
- * template — Scaffold a motion graphics template.
+ * template — Scaffold a professional motion graphics template with anime.js + vivus.js.
  *
  * Options:
  *   --type <type>    Template type: lower-third|intro|social (default: lower-third)
  *   --style <slug>   Art style (default: impressionism)
  *   --title <str>    Title text
+ *   --tagline <str>  Tagline / subtitle text
+ *   --ornament <v>   SVG ornament variant: organic-vine|geometric-frame (default: auto from style tags)
  */
 async function motionTemplate() {
   const { values, positionals } = parseHandbookArgs({
-    type:  { type: 'string' },
-    style: { type: 'string', short: 's' },
-    title: { type: 'string' },
+    type:    { type: 'string' },
+    style:   { type: 'string', short: 's' },
+    title:   { type: 'string' },
+    tagline: { type: 'string' },
+    ornament:{ type: 'string' },
   });
 
   const positionalPath = positionals.find(
@@ -342,6 +346,7 @@ async function motionTemplate() {
   const templateType = values.type || 'lower-third';
   const styleName = values.style || 'impressionism';
   const title = values.title || 'Title Text';
+  const tagline = values.tagline || 'Subtitle or tagline';
   const validTypes = ['lower-third', 'intro', 'social'];
 
   if (!validTypes.includes(templateType)) {
@@ -359,191 +364,45 @@ async function motionTemplate() {
     fatal(err.message);
   }
 
-  info(`Scaffolding motion template "${templateType}" (${style.name}) → ${projectDir}`);
+  // Determine ornament style: organic for organic/natural tags, geometric otherwise
+  const organicTags = ['organic', 'natural', 'impressionism', 'romantic', 'art-nouveau', 'botanical'];
+  const isOrganic = values.ornament === 'organic-vine' ||
+    (!values.ornament && style.tags.some(t => organicTags.includes(t)));
+  const ornamentVariant = isOrganic ? 'organic-vine' : 'geometric-frame';
+
+  info(`Scaffolding motion template "${templateType}" (${style.name}, ${ornamentVariant}) → ${projectDir}`);
   fs.mkdirSync(projectDir, { recursive: true });
 
   const fontsLink = fontsQuery
     ? `<link href="https://fonts.googleapis.com/css2?family=${fontsQuery}&display=swap" rel="stylesheet">`
     : '';
 
-  const TEMPLATES = {
-    'lower-third': {
-      width: 1920, height: 1080,
-      animation: `
-    .lower-third {
-      position: absolute; bottom: 80px; left: 60px;
-      display: flex; flex-direction: column; gap: 4px;
-      transform: translateX(-120%);
-      animation: slideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
-    }
-    .lower-third .name {
-      font-family: var(--font-heading, serif);
-      font-size: 2rem; color: var(--paper, #fff);
-      background: var(--accent, #6A8EC1);
-      padding: 0.3em 1em;
-      display: inline-block;
-    }
-    .lower-third .role {
-      font-family: var(--font-label, sans-serif);
-      font-size: 0.9rem; color: var(--paper, #fff);
-      background: var(--ink, #333);
-      padding: 0.3em 1em;
-      display: inline-block;
-      transform: translateX(-120%);
-      animation: slideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
-    }
-    @keyframes slideIn { to { transform: translateX(0); } }`,
-      body: `<div class="lower-third">
-      <div class="name">${title}</div>
-      <div class="role">Subtitle / Role</div>
-    </div>`,
-    },
-    'intro': {
-      width: 1920, height: 1080,
-      animation: `
-    .intro {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 1rem;
-    }
-    .intro h1 {
-      font-family: var(--font-heading, serif);
-      font-size: 4rem; color: var(--ink, #333);
-      opacity: 0; transform: translateY(30px);
-      animation: fadeUp 1s ease-out 0.3s forwards;
-    }
-    .intro .line {
-      width: 0; height: 3px;
-      background: var(--accent, #6A8EC1);
-      animation: expandLine 0.8s ease-out 0.8s forwards;
-    }
-    .intro p {
-      font-family: var(--font-label, sans-serif);
-      font-size: 1.2rem; color: var(--ink-light, #888);
-      opacity: 0;
-      animation: fadeIn 0.6s ease-out 1.4s forwards;
-    }
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    @keyframes expandLine { to { width: 200px; } }
-    @keyframes fadeIn { to { opacity: 1; } }`,
-      body: `<div class="intro">
-      <h1>${title}</h1>
-      <div class="line"></div>
-      <p>Subtitle or tagline</p>
-    </div>`,
-    },
-    'social': {
-      width: 1080, height: 1080,
-      animation: `
-    .social {
-      position: absolute; inset: 0;
-      display: flex; flex-direction: column;
-      padding: 4rem;
-      justify-content: space-between;
-    }
-    .social .top {
-      opacity: 0; transform: translateY(-20px);
-      animation: fadeDown 0.6s ease-out 0.3s forwards;
-    }
-    .social h1 {
-      font-family: var(--font-heading, serif);
-      font-size: 3.5rem; color: var(--ink, #333);
-      line-height: 1.15;
-    }
-    .social .eyebrow {
-      font-family: var(--font-label, sans-serif);
-      font-size: 0.85rem; color: var(--accent, #6A8EC1);
-      text-transform: uppercase; letter-spacing: 0.15em;
-      margin-bottom: 1rem;
-    }
-    .social .bottom {
-      display: flex; align-items: center; gap: 1rem;
-      opacity: 0;
-      animation: fadeIn 0.6s ease-out 1s forwards;
-    }
-    .social .avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--accent, #6A8EC1);
-    }
-    .social .handle {
-      font-family: var(--font-label, sans-serif);
-      font-size: 1rem; color: var(--ink-light, #888);
-    }
-    @keyframes fadeDown { to { opacity: 1; transform: translateY(0); } }
-    @keyframes fadeIn { to { opacity: 1; } }`,
-      body: `<div class="social">
-      <div class="top">
-        <div class="eyebrow">Category</div>
-        <h1>${title}</h1>
-      </div>
-      <div class="bottom">
-        <div class="avatar"></div>
-        <div class="handle">@handle</div>
-      </div>
-    </div>`,
-    },
+  // Build HTML from templates module
+  const tpl = require('./templates');
+  const ctx = { styleName, style, cssVars, fontsLink, ornamentVariant, isOrganic, title, tagline };
+
+  const builders = {
+    'intro':       tpl.buildIntroHTML,
+    'social':      tpl.buildSocialHTML,
+    'lower-third': tpl.buildLowerThirdHTML,
   };
 
-  const tpl = TEMPLATES[templateType];
-
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  ${fontsLink}
-  <style>
-    /* Art Style: ${style.name} (${style.era}) */
-    ${cssVars}
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      width: ${tpl.width}px; height: ${tpl.height}px;
-      overflow: hidden; position: relative;
-      background: var(--paper, #fff);
-    }
-    ${tpl.animation}
-  </style>
-</head>
-<body data-style="${styleName}">
-  ${tpl.body}
-</body>
-</html>
-`;
+  const html = builders[templateType](ctx);
   fs.writeFileSync(path.join(projectDir, 'index.html'), html);
 
-  // Render script
-  const renderScript = `#!/usr/bin/env node
-/**
- * render.js — Capture motion template as MP4 or GIF.
- *
- * Usage:
- *   node render.js --format mp4 --output out.mp4
- *   node render.js --format gif --output out.gif --frames 90 --fps 30
- */
-const path = require('node:path');
-const creativeRoot = ${JSON.stringify(path.resolve(__dirname, '../..'))};
-
-// Delegate to motion commands
-process.argv = [
-  'node', 'creative', 'motion',
-  process.argv.includes('--format') && process.argv[process.argv.indexOf('--format') + 1] === 'gif' ? 'gif' : 'from-poster',
-  '--dist', __dirname,
-  ...process.argv.slice(2).filter(a => a !== '--format' && !['gif', 'mp4'].includes(a)),
-];
-
-console.log('Use: creative motion gif --dist . --output out.gif');
-console.log('  or creative motion from-poster --dist . --output out.mp4');
-`;
+  // Generate render.js
+  const dim = tpl.TEMPLATE_DIMENSIONS[templateType];
+  const renderScript = tpl.buildRenderScript({ width: dim.w, height: dim.h, durationSec: dim.duration });
   fs.writeFileSync(path.join(projectDir, 'render.js'), renderScript);
 
   success(`Created motion template "${templateType}" → ${projectDir}`);
   console.log('');
   info('Preview in browser:');
   console.log(`  open ${projectDir}/index.html`);
-  info('Export:');
-  console.log(`  creative motion gif --dist ${projectDir} --output ${projectDir}/output.gif`);
-  console.log(`  creative motion from-poster --dist ${projectDir} --output ${projectDir}/output.mp4`);
+  info('Render to video:');
+  console.log(`  cd ${projectDir} && node render.js`);
+  console.log(`  cd ${projectDir} && node render.js --gif`);
+  console.log(`  cd ${projectDir} && node render.js --output my-video.mp4`);
 }
 
 module.exports = { fromSlides, fromPoster, gif, motionTemplate };

@@ -9,6 +9,7 @@
  * Formats: handbook, poster, slides, doc, brand, web, generative, infographic, motion
  * Shared:  build, qa, pdf, improve, help
  * Style:   style list|info|search
+ * Tokens:  brand-tokens <style-slug> [--output dir] [--brand-name "X"] [--brand-name-en "Y"]
  */
 
 const path = require('node:path');
@@ -34,8 +35,9 @@ const HELP = `
   \x1b[33mslides\x1b[0m       HTML presentations
     new <dir>          Scaffold new presentation
 
-  \x1b[33mdoc\x1b[0m          Business documents (XeLaTeX)
+  \x1b[33mdoc\x1b[0m          Business documents (XeLaTeX + Markdown)
     new <dir>          Scaffold new document project
+    render-md <.md>    Render markdown → styled HTML (--style, --title)
 
   \x1b[33mbrand\x1b[0m        Brand asset generation
     generate <dir>     Generate logo variants
@@ -54,6 +56,10 @@ const HELP = `
     from-poster        Poster → Ken Burns MP4
     gif                Capture animation → GIF
     template <dir>     Motion template (--type lower-third|intro|social)
+
+\x1b[36mBrand Tokens:\x1b[0m
+  brand-tokens <slug> [--output dir] [--brand-name "X"] [--brand-name-en "Y"] [--json]
+                         Generate unified brand-tokens.css from a style
 
 \x1b[36mStyle Commands:\x1b[0m
   style list [--tag X] [--era Y]   List available art styles
@@ -91,6 +97,8 @@ const HELP = `
   creative infographic new ./data-viz --layout vertical --style pop-art
   creative motion template ./intro --type intro --style art-nouveau
   creative motion gif --dist ./dist --output animation.gif
+  creative brand-tokens art-nouveau --brand-name "森径" --brand-name-en "SENJING"
+  creative doc render-md ./brand-identity.md --style art-nouveau --title "Brand Identity"
   creative style list --era modern
   creative style info impressionism
   creative build --serve
@@ -209,6 +217,35 @@ async function main() {
     }
 
     fatal(`Unknown style command: "${sub}". Use: list, info, search`);
+  }
+
+  // Brand tokens command
+  if (first === 'brand-tokens') {
+    const { generateBrandTokens } = require('../core/brand-tokens');
+    const slug = args[1];
+    if (!slug) fatal('Usage: creative brand-tokens <style-slug> [--output dir] [--brand-name "X"] [--brand-name-en "Y"] [--json]');
+
+    const { values } = parseHandbookArgs({
+      output:         { type: 'string', short: 'o' },
+      'brand-name':   { type: 'string' },
+      'brand-name-en': { type: 'string' },
+      json:           { type: 'boolean' },
+    });
+
+    const outputDir = values.output ? path.resolve(values.output) : process.cwd();
+    info(`Generating brand tokens for style "${slug}"...`);
+    try {
+      const cssPath = generateBrandTokens(slug, outputDir, {
+        brandName: values['brand-name'] || '',
+        brandNameEn: values['brand-name-en'] || '',
+        json: values.json || false,
+      });
+      success(`Brand tokens generated → ${cssPath}`);
+      if (values.json) success(`JSON tokens → ${path.join(outputDir, 'brand-tokens.json')}`);
+    } catch (err) {
+      fatal(err.message);
+    }
+    return;
   }
 
   // Check if first arg is a format name
