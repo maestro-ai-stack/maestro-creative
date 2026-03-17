@@ -527,7 +527,7 @@ function generateIndexHTML({
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
 
   <!-- Project styles (works with Vite dev server or as static file) -->
-  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="src/style.css" />
 </head>
 <body data-style="${styleName}">
 
@@ -552,10 +552,12 @@ function generateIndexHTML({
   <section class="hero" id="hero">
     ${titleZh ? `<span class="overline">${titleZh}</span>` : `<span class="overline">${style.name} &middot; ${style.period}</span>`}
     <h1>${title}</h1>
-    <p class="tagline">A design-driven experience built with the visual language of <em>${style.name}</em> — where aesthetics meet intention.</p>
+    <p class="tagline">${titleZh
+      ? `在自然中找到自己<br><em style="font-size:0.7em;color:var(--ink-light)">Find yourself in nature</em>`
+      : `A design-driven experience built with the visual language of <em>${style.name}</em> — where aesthetics meet intention.`}</p>
     <div class="hero-cta">
-      <a href="#features" class="btn btn-primary">Explore</a>
-      <a href="#about" class="btn btn-ghost">Learn More</a>
+      <a href="#features" class="btn btn-primary">${titleZh ? '探索体验' : 'Explore'}</a>
+      <a href="#about" class="btn btn-ghost">${titleZh ? '了解更多' : 'Learn More'}</a>
     </div>
     <div class="scroll-indicator">
       <span>Scroll</span>
@@ -572,13 +574,17 @@ function generateIndexHTML({
     <div class="container">
       <div class="about-grid">
         <div class="about-text" data-aos="fade-right">
-          <span class="overline">About</span>
-          <h2>Crafted with Purpose</h2>
-          <p>Every visual decision draws from the ${style.name} tradition — ${style.era} era sensibilities translated into modern digital form. The result is a page that feels intentional, not templated.</p>
-          <p>Typography, color, spacing, and rhythm all derive from a unified set of design tokens, ensuring consistency from hero to footer.</p>
+          <span class="overline">${titleZh ? '关于我们' : 'About'}</span>
+          <h2>${titleZh ? '源于自然的初心' : 'Crafted with Purpose'}</h2>
+          ${titleZh ? `<p class="zh">每一次旅程都是一场与自然的对话。我们相信，当都市人走进森林，聆听风声与鸟鸣，内心的焦虑会被大地温柔地接纳。</p>
+          <p class="en" style="color:var(--ink-light);font-size:0.9em">Every journey is a dialogue with nature. We believe that when urbanites step into the forest and listen to the wind and birdsong, the earth gently embraces their anxieties.</p>`
+          : `<p>Every visual decision draws from the ${style.name} tradition — ${style.era} era sensibilities translated into modern digital form. The result is a page that feels intentional, not templated.</p>
+          <p>Typography, color, spacing, and rhythm all derive from a unified set of design tokens, ensuring consistency from hero to footer.</p>`}
         </div>
         <div class="about-visual" data-aos="fade-left">
-          <span>Visual Placeholder</span>
+          <div style="aspect-ratio:4/3;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,var(--paper)),color-mix(in srgb,var(--accent-secondary,var(--accent)) 15%,var(--paper)));border-radius:4px;display:flex;align-items:center;justify-content:center;border-left:3px solid var(--accent)">
+            <span style="font-family:var(--font-label);font-size:0.8rem;color:var(--ink-light);letter-spacing:0.05em;text-transform:uppercase">${titleZh ? '品牌图片' : 'Visual Placeholder'}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -590,9 +596,9 @@ function generateIndexHTML({
   <section class="features" id="features">
     <div class="container">
       <div class="section-header" data-aos="fade-up">
-        <span class="overline">Features</span>
-        <h2>What Sets This Apart</h2>
-        <p>Design-system thinking applied to every pixel.</p>
+        <span class="overline">${titleZh ? '核心体验' : 'Features'}</span>
+        <h2>${titleZh ? '三大森系体验' : 'What Sets This Apart'}</h2>
+        <p>${titleZh ? '每一种体验都经过精心策划，让你与自然深度连接。' : 'Design-system thinking applied to every pixel.'}</p>
       </div>
       <div class="features-grid">
         <div class="card" data-aos="fade-up" data-aos-delay="0">
@@ -604,8 +610,9 @@ function generateIndexHTML({
               <line x1="15" y1="9" x2="15.01" y2="9"></line>
             </svg>
           </div>
-          <h3>Art-Directed Design</h3>
-          <p>Visual language drawn from the <strong>${style.era}</strong> era — not generic templates, but historically informed aesthetics with modern execution.</p>
+          <h3>${titleZh ? '古树冥想' : 'Art-Directed Design'}</h3>
+          <p>${titleZh ? '在百年古树下静坐冥想，感受大地的脉动与森林的呼吸。' : `Visual language drawn from the <strong>${style.era}</strong> era — not generic templates, but historically informed aesthetics with modern execution.`}</p>
+          ${titleZh ? '<p style="color:var(--ink-light);font-size:0.85em;font-style:italic">Ancient Tree Meditation</p>' : ''}
         </div>
         <div class="card" data-aos="fade-up" data-aos-delay="100">
           <div class="card-icon">
@@ -615,8 +622,9 @@ function generateIndexHTML({
               <line x1="12" y1="4" x2="12" y2="20"></line>
             </svg>
           </div>
-          <h3>Curated Typography</h3>
-          <p>A carefully selected font stack loaded from Google Fonts — heading, body, and label faces that work in harmony.</p>
+          <h3>${titleZh ? '溪谷徒步' : 'Curated Typography'}</h3>
+          <p>${titleZh ? '沿着溪流深入峡谷，穿越原始森林与苔藓石阶，聆听水声与鸟鸣的交响。' : 'A carefully selected font stack loaded from Google Fonts — heading, body, and label faces that work in harmony.'}</p>
+          ${titleZh ? '<p style="color:var(--ink-light);font-size:0.85em;font-style:italic">Valley Hiking</p>' : ''}
         </div>
         <div class="card" data-aos="fade-up" data-aos-delay="200">
           <div class="card-icon">
@@ -626,8 +634,9 @@ function generateIndexHTML({
               <line x1="9" y1="21" x2="9" y2="9"></line>
             </svg>
           </div>
-          <h3>Design Tokens</h3>
-          <p>CSS custom properties for color, spacing, and type — ensuring consistency and making customization effortless.</p>
+          <h3>${titleZh ? '星空露营' : 'Design Tokens'}</h3>
+          <p>${titleZh ? '远离光污染的营地，仰望银河与流星，在篝火旁分享旅途的感悟。' : 'CSS custom properties for color, spacing, and type — ensuring consistency and making customization effortless.'}</p>
+          ${titleZh ? '<p style="color:var(--ink-light);font-size:0.85em;font-style:italic">Stargazing Camp</p>' : ''}
         </div>
       </div>
     </div>
@@ -640,20 +649,20 @@ function generateIndexHTML({
     <div class="container">
       <div class="stats-grid">
         <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
-          <div class="stat-number" data-count="12">0</div>
-          <div class="stat-label">Design Tokens</div>
+          <div class="stat-number" data-count="${titleZh ? '16' : '12'}">0</div>
+          <div class="stat-label">${titleZh ? '皮质醇降低 %' : 'Design Tokens'}</div>
         </div>
         <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
-          <div class="stat-number" data-count="3">0</div>
-          <div class="stat-label">Font Families</div>
+          <div class="stat-number" data-count="${titleZh ? '40' : '3'}">0</div>
+          <div class="stat-label">${titleZh ? '焦虑指数降幅 %' : 'Font Families'}</div>
         </div>
         <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
-          <div class="stat-number" data-count="100" data-suffix="%">0</div>
-          <div class="stat-label">Responsive</div>
+          <div class="stat-number" data-count="${titleZh ? '92' : '100'}" data-suffix="${titleZh ? '' : '%'}">0</div>
+          <div class="stat-label">${titleZh ? 'NPS 体验评分' : 'Responsive'}</div>
         </div>
         <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
-          <div class="stat-number" data-count="0" data-suffix="">A+</div>
-          <div class="stat-label">Lighthouse Score</div>
+          <div class="stat-number" data-count="${titleZh ? '700' : '0'}" data-suffix="${titleZh ? '+' : ''}">${titleZh ? '0' : 'A+'}</div>
+          <div class="stat-label">${titleZh ? '小时森林疗愈' : 'Lighthouse Score'}</div>
         </div>
       </div>
     </div>
@@ -665,9 +674,9 @@ function generateIndexHTML({
   <section class="cta" id="cta">
     <div class="container">
       <div data-aos="zoom-in">
-        <h2>Ready to Begin?</h2>
-        <p>Start building on top of this foundation. Every element is customizable through design tokens.</p>
-        <a href="#hero" class="btn btn-invert">Get Started</a>
+        <h2>${titleZh ? '开启你的森径之旅' : 'Ready to Begin?'}</h2>
+        <p>${titleZh ? '让我们一起，在自然中找到自己。' : 'Start building on top of this foundation. Every element is customizable through design tokens.'}</p>
+        <a href="#hero" class="btn btn-invert">${titleZh ? '立即预约' : 'Get Started'}</a>
       </div>
     </div>
   </section>
