@@ -9,7 +9,7 @@ Usage:
         --output src/assets/maps/overview.svg
 
     python3 generate_maps.py \
-        --shapefile ~/Dropbox/datasets/boundaries/gadm/JPN/gadm41_JPN_1.shp \
+        --shapefile $DATASETS_DIR/boundaries/gadm/JPN/gadm41_JPN_1.shp \
         --name-field NAME_1 \
         --regions "Tokyo,Osaka" \
         --cities '{"東京": [139.69, 35.68, "#2563EB", 10, -10]}' \
@@ -24,7 +24,7 @@ import os
 from pathlib import Path
 
 DEFAULT_SHAPEFILE = os.path.expanduser(
-    "~/Dropbox/datasets/boundaries/gadm/CHN/gadm41_CHN_2.shp"
+    os.environ.get("DATASETS_DIR", "./data") + "/boundaries/gadm/CHN/gadm41_CHN_2.shp"
 )
 DEFAULT_NAME_FIELD = "NAME_2"
 

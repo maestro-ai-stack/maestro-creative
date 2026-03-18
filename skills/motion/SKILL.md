@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Motion
 
-**CLI**: `node ~/maestro/projects/maestro-creative/cli/creative.js motion {command}`
+**CLI**: `node ./cli/creative.js motion {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -27,7 +27,7 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=~/maestro/projects/maestro-creative/cli/creative.js
+CLI=./cli/creative.js
 
 # Create from template
 node $CLI motion template ./intro --type intro --style art-nouveau

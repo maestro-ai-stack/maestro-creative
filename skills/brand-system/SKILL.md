@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Brand System (Orchestrator)
 
-**CLI**: `node ~/maestro/projects/maestro-creative/cli/creative.js brand {command}`
+**CLI**: `node ./cli/creative.js brand {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -33,7 +33,7 @@ For single-format tasks, go directly to the specific skill:
 ## Quick Reference
 
 ```bash
-CLI=~/maestro/projects/maestro-creative/cli/creative.js
+CLI=./cli/creative.js
 
 # Generate logo variants from source
 node $CLI brand generate ./assets --source logo.png
@@ -95,11 +95,11 @@ See `_creative-shared/brand-tokens.md` for the token generation API.
 ## Skill Hierarchy
 
 ```
-Impeccable (美学基座)  → ~/.claude/skills/frontend-design/
+Impeccable (美学基座)  → frontend-design skill
   ↓ color, spatial, typography, motion, anti-AI-slop
 maestro-creative (创意大师) → brand-system orchestrates 7 format skills
   ↓ 54 styles, brand tokens, shared core
-Travel-Guide (旅行特化) → ~/.claude/skills/travel-guide/
+Travel-Guide (旅行特化) → travel-guide skill
   ↓ domain-specific travel handbook knowledge
 ```
 

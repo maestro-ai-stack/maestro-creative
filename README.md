@@ -62,7 +62,7 @@ maestro-creative works as a Claude Code skill. The unified CLI auto-detects proj
 
 ```bash
 # Claude Code integration
-# Skill is registered at: ~/.claude/skills/creative/
+# Register as a Claude Code skill by symlinking skills/ into your ~/.claude/skills/
 ```
 
 ## Architecture

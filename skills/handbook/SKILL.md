@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Handbook
 
-**CLI**: `node ~/maestro/projects/maestro-creative/cli/creative.js handbook {command}`
+**CLI**: `node ./cli/creative.js handbook {command}`
 **Styles**: 6 legacy themes OR 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -28,7 +28,7 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=~/maestro/projects/maestro-creative/cli/creative.js
+CLI=./cli/creative.js
 
 # Initialize a new handbook project
 node $CLI handbook init ./guide --use-case travel --theme editorial-classic \

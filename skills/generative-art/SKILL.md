@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Generative Art
 
-**CLI**: `node ~/maestro/projects/maestro-creative/cli/creative.js generative {command}`
+**CLI**: `node ./cli/creative.js generative {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -27,7 +27,7 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=~/maestro/projects/maestro-creative/cli/creative.js
+CLI=./cli/creative.js
 
 node $CLI generative new ./art --algorithm flow-field --style ink-wash
 node $CLI generative new ./bg --algorithm voronoi --style bauhaus --title "Composition"

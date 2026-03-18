@@ -6,7 +6,7 @@ The output is a self-contained design system that ALL formats can import.
 ## Usage
 
 ```js
-const { generateBrandTokens } = require('~/maestro/projects/maestro-creative/core/brand-tokens');
+const { generateBrandTokens } = require('./core/brand-tokens');
 generateBrandTokens('art-nouveau', '/output/dir/', {
   brandName: '森径',
   brandNameEn: 'SENJING',

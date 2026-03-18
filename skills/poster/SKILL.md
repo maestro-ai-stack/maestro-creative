@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Poster
 
-**CLI**: `node ~/maestro/projects/maestro-creative/cli/creative.js poster {command}`
+**CLI**: `node ./cli/creative.js poster {command}`
 **Styles**: 6 legacy themes OR 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -27,7 +27,7 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=~/maestro/projects/maestro-creative/cli/creative.js
+CLI=./cli/creative.js
 
 node $CLI poster new ./poster --size A3 --theme vivid-pop --title-zh "海报标题"
 node $CLI poster new ./flyer --size A4 --style art-deco --title-zh "活动"

@@ -4,7 +4,7 @@
  * Produces favicon, PWA icons, iOS/Android app icons, social media assets,
  * and marketing materials in multiple variants (light/dark/transparent).
  *
- * Absorbed from: ~/maestro/branding/generate-brand-assets.py
+ * Absorbed from the legacy branding generator script.
  */
 
 const path = require('path');

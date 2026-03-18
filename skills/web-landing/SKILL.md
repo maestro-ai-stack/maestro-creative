@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Web Landing Page
 
-**CLI**: `node ~/maestro/projects/maestro-creative/cli/creative.js web {command}`
+**CLI**: `node ./cli/creative.js web {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -29,7 +29,7 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=~/maestro/projects/maestro-creative/cli/creative.js
+CLI=./cli/creative.js
 
 node $CLI web new ./site --style art-deco --title "Launch" --title-zh "发布"
 node $CLI web new ./portfolio --style wabi-sabi --title "Portfolio"

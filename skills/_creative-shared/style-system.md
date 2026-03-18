@@ -5,7 +5,7 @@ Each style is a complete design system: colors, fonts, CSS variables, design DNA
 
 ## Location
 
-Styles live in `~/maestro/projects/maestro-creative/styles/{era}/{slug}.md`.
+Styles live in `styles/{era}/{slug}.md`.
 Loaded by `core/style-loader.js`.
 
 ## 7 Eras (54 styles)
@@ -33,7 +33,7 @@ Each `.md` file contains:
 ## CLI Commands
 
 ```bash
-CLI=~/maestro/projects/maestro-creative/cli/creative.js
+CLI=./cli/creative.js
 node $CLI style list                    # All 54 styles
 node $CLI style list --era modern       # Filter by era
 node $CLI style list --tag minimal      # Filter by tag (24 tags)

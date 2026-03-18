@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Slides
 
-**CLI**: `node ~/maestro/projects/maestro-creative/cli/creative.js slides {command}`
+**CLI**: `node ./cli/creative.js slides {command}`
 **Styles**: 12 slide presets + 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -27,7 +27,7 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=~/maestro/projects/maestro-creative/cli/creative.js
+CLI=./cli/creative.js
 
 node $CLI slides new ./deck --preset bold-signal --title "Quarterly Review"
 node $CLI slides new ./pitch --preset swiss-modern --title-zh "融资路演"

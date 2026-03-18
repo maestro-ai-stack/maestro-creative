@@ -20,7 +20,7 @@ Every document project follows this layout:
 Before starting, always copy the logo:
 
 ```bash
-cp /Users/ding/maestro/branding/maestro-logo-512.png <project-dir>/assets/maestro-logo.png
+cp ./assets/branding/maestro-logo-512.png <project-dir>/assets/maestro-logo.png
 ```
 
 --------------------------------------------------------------------------------
@@ -65,7 +65,8 @@ with `{{PLACEHOLDER}}`.
 \setmainfont{Times New Roman}
 % Source Han Serif for CJK (Chinese/Japanese/Korean)
 \setCJKmainfont[
-  Path=/Users/ding/Library/Fonts/,
+  % NOTE: Set font path to your local font directory, e.g. /usr/share/fonts/ or ~/Library/Fonts/
+  Path=<YOUR_FONT_DIR>/,
   Extension=.ttf.ttc,
   UprightFont=*
 ]{SourceHanSerif-VF}

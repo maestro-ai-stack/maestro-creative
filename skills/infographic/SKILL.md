@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Infographic
 
-**CLI**: `node ~/maestro/projects/maestro-creative/cli/creative.js infographic {command}`
+**CLI**: `node ./cli/creative.js infographic {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -27,7 +27,7 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=~/maestro/projects/maestro-creative/cli/creative.js
+CLI=./cli/creative.js
 
 node $CLI infographic new ./viz --layout vertical --style pop-art --size poster
 node $CLI infographic new ./stats --layout dashboard --style swiss-modern --size A4
