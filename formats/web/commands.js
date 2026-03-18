@@ -1,14 +1,16 @@
 /**
  * web/commands.js — Web format: Vite-based landing pages with art styles applied
  *
- * Scaffolds a professional-quality landing page with CDN animation libraries
- * (anime.js, AOS, vivus.js), responsive design, scroll-driven interactions,
- * and art-style design tokens. Template generators live in ./templates.js.
+ * Scaffolds a professional-quality landing page with preset templates:
+ *   default      — CDN animations (anime.js, AOS, vivus.js)
+ *   scroll-story — GSAP ScrollTrigger + Lenis smooth scroll
+ *   3d-hero      — Three.js hero + standard sections
+ *   editorial    — Magazine-style parallax, CSS-only
  */
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseHandbookArgs, fatal, info, success } = require('../../cli/lib/args');
-const { generateStyleCSS, generateIndexHTML, generateMainJS } = require('./templates');
+const { getPreset, listPresets } = require('./templates');
 
 const CREATIVE_ROOT = path.resolve(__dirname, '../..');
 
@@ -23,6 +25,7 @@ const CREATIVE_ROOT = path.resolve(__dirname, '../..');
 async function newWeb() {
   const { values, positionals } = parseHandbookArgs({
     style:      { type: 'string', short: 's' },
+    preset:     { type: 'string', short: 'p' },
     title:      { type: 'string' },
     'title-zh': { type: 'string' },
   });
@@ -34,9 +37,16 @@ async function newWeb() {
 
   const projectDir = path.resolve(positionalPath);
   const styleName = values.style || 'impressionism';
+  const presetName = values.preset || 'default';
   const title = values.title || 'Landing Page';
   const titleZh = values['title-zh'] || '';
   const projectName = path.basename(projectDir);
+
+  // Validate preset
+  const available = listPresets();
+  if (!available.includes(presetName)) {
+    fatal(`Unknown preset "${presetName}". Available: ${available.join(', ')}`);
+  }
 
   // Load art style
   const { loadStyle, getStyleCSS, getStyleFonts } = require('../../core/style-loader');
@@ -49,7 +59,7 @@ async function newWeb() {
     fatal(err.message);
   }
 
-  info(`Scaffolding web project "${title}" (style: ${style.name}) → ${projectDir}`);
+  info(`Scaffolding web project "${title}" (style: ${style.name}, preset: ${presetName}) → ${projectDir}`);
 
   // Create directory structure
   const dirs = ['public', 'src'];
@@ -69,24 +79,31 @@ async function newWeb() {
 
   const displayTitle = titleZh ? `${titleZh} — ${title}` : title;
 
+  // Load preset templates
+  const templates = getPreset(presetName);
+
+  // Build context object shared across all template functions
+  const ctx = {
+    style, cssVars, fontsImport, fontsQuery, displayTitle, title, titleZh,
+    styleName, hasBotanical, projectName,
+  };
+
   // --- Write src/style.css ---
   fs.writeFileSync(
     path.join(projectDir, 'src/style.css'),
-    generateStyleCSS(style, cssVars, fontsImport)
+    templates.buildCSS(ctx)
   );
 
   // --- Write index.html ---
   fs.writeFileSync(
     path.join(projectDir, 'index.html'),
-    generateIndexHTML({
-      displayTitle, title, titleZh, styleName, style, fontsImport, hasBotanical,
-    })
+    templates.buildHTML(ctx)
   );
 
   // --- Write src/main.js ---
   fs.writeFileSync(
     path.join(projectDir, 'src/main.js'),
-    generateMainJS(title, styleName, style)
+    templates.buildMainJS(ctx)
   );
 
   // --- Write vite.config.js ---
@@ -105,21 +122,7 @@ export default defineConfig({
   fs.writeFileSync(path.join(projectDir, 'vite.config.js'), viteConfig);
 
   // --- Write package.json ---
-  const pkg = {
-    name: projectName,
-    version: '1.0.0',
-    private: true,
-    type: 'module',
-    description: `Web: ${displayTitle}`,
-    scripts: {
-      dev: 'vite',
-      build: 'vite build',
-      preview: 'vite preview',
-    },
-    devDependencies: {
-      vite: '^6.0.0',
-    },
-  };
+  const pkg = templates.buildPackageJSON(ctx);
   fs.writeFileSync(
     path.join(projectDir, 'package.json'),
     JSON.stringify(pkg, null, 2) + '\n'
