@@ -66,6 +66,10 @@ const HELP = `
   style info <slug>                Show style details
   style search <query>             Search styles by name/tag/era
 
+\x1b[36mTheory:\x1b[0m
+  theory list              List all design theory topics
+  theory <topic>           Display theory doc (composition, color-harmony, music-design, ...)
+
 \x1b[36mShared Commands:\x1b[0m (auto-detect format from cwd)
   build [--serve]      Build project (Eleventy)
   qa [--profile <p>]   Run QA checks (overflow + density)
@@ -298,6 +302,42 @@ async function main() {
     } catch (err) {
       fatal(err.message);
     }
+    return;
+  }
+
+  // Theory commands
+  if (first === 'theory') {
+    const theoryDir = path.resolve(__dirname, '../knowledge/theory');
+    const sub = args[1];
+
+    if (!sub || sub === 'list') {
+      const files = fs.readdirSync(theoryDir).filter(f => f.endsWith('.md')).sort();
+      console.log(`\n\x1b[1mDesign Theory Knowledge Base\x1b[0m — ${files.length} topics\n`);
+      for (const f of files) {
+        const slug = f.replace('.md', '');
+        const content = fs.readFileSync(path.join(theoryDir, f), 'utf-8');
+        const titleMatch = content.match(/^#\s+(.+)/m);
+        const title = titleMatch ? titleMatch[1] : slug;
+        console.log(`  \x1b[33m${slug.padEnd(22)}\x1b[0m ${title}`);
+      }
+      console.log(`\n\x1b[2mUsage: creative theory <topic> — display full doc\x1b[0m\n`);
+      return;
+    }
+
+    // Display a specific theory doc
+    const filePath = path.join(theoryDir, `${sub}.md`);
+    if (!fs.existsSync(filePath)) {
+      const files = fs.readdirSync(theoryDir).filter(f => f.endsWith('.md'));
+      const slugs = files.map(f => f.replace('.md', ''));
+      const match = slugs.find(s => s.includes(sub));
+      if (match) {
+        console.log(fs.readFileSync(path.join(theoryDir, `${match}.md`), 'utf-8'));
+      } else {
+        fatal(`Unknown theory topic: "${sub}". Available: ${slugs.join(', ')}`);
+      }
+      return;
+    }
+    console.log(fs.readFileSync(filePath, 'utf-8'));
     return;
   }
 

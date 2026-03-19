@@ -80,6 +80,21 @@ Each style definition includes:
 - CSS variables block: complete `:root` / `[data-style]` override
 - Anti-slop rules: what NOT to do
 
+## Design Theory Knowledge Base
+
+8 deep-dive reference docs in `knowledge/theory/`. CLI: `creative theory list` / `creative theory <topic>`.
+
+| Topic | Content |
+|-------|---------|
+| **composition** | Golden ratio, rule of thirds, dynamic symmetry, gestalt, visual weight, Ma (間) |
+| **color-harmony** | Itten's 7 contrasts, OKLCH, Albers' relativity, synesthetic color-sound mapping |
+| **music-design** | Rhythm→layout, tempo→animation (BPM tables), harmony→color, dynamics→weight |
+| **motion-principles** | Disney's 12 adapted for UI, easing→emotion mapping, choreography patterns |
+| **electronic-art** | Creative coding history (Molnár→Art Blocks), algorithmic aesthetics, shader art |
+| **art-movements** | Cross-era influence chains, key manifestos, Eastern→Western, contemporary movements |
+| **design-engineering** | Atomic design, W3C design tokens, CSS architecture, theming, component APIs |
+| **typography-advanced** | Microtypography, optical corrections, variable fonts, CJK deep rules (避头尾, 标点挤压) |
+
 ## Integrations
 
 | Tool | What | How |
@@ -128,7 +143,10 @@ maestro-creative/
   themes/                # Legacy 6-theme CSS variable blocks
   generators/            # Python asset generators (map, illustration, diagram, brand)
   reference/             # Design knowledge (tokens, paper sizes, use-cases)
-  knowledge/             # Design research and documentation
+  knowledge/
+    principles/          # Practical design rules (color, typography, grid, print, rhythm)
+    references/          # Magazine case studies, CSS techniques
+    theory/              # 8 deep-dive theory docs (composition → typography)
 ```
 
 ## Design System

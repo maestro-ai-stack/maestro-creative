@@ -72,3 +72,5 @@ node $CLI build --serve
 - Style colors are injected as p5 color variables — use them, do not hardcode.
 - Canvas size defaults to viewport — set explicit dimensions for print use.
 - Randomness: use `randomSeed()` for reproducible output in print workflows.
+- **NEVER use `loadFont()` with remote URLs in `preload()`** — p5.js hangs forever if fetch fails (black screen). Load fonts via CSS `@import`, then `textFont('Family Name')` string.
+- `pixelDensity(2)` for Retina — but doubles memory/CPU. Cap with `pixelDensity(min(displayDensity(), 2))`.
