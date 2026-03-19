@@ -103,6 +103,43 @@ Travel-Guide (旅行特化) → travel-guide skill
   ↓ domain-specific travel handbook knowledge
 ```
 
+## Brand Discovery Questions (MANDATORY)
+
+Before generating ANY brand deliverables, ask the user these questions to capture their vision. Use AskUserQuestion. Skip questions already answered in the conversation. Group into rounds — don't ask all at once.
+
+### Round 1: Identity Core
+1. **品牌名称** — Chinese name + English name + any subtitle/tagline ideas?
+2. **核心理念** — What is the brand about in ONE sentence? What problem does it solve or what emotion does it evoke?
+3. **目标受众** — Who is this for? Age, profession, cultural background, aesthetic preferences?
+4. **情感基调** — What 3 adjectives describe how the brand should FEEL? (e.g., 宏大而忧伤, futuristic yet warm, minimal but bold)
+5. **参考灵感** — Any existing brands, films, music, art, or websites that capture the desired feeling?
+
+### Round 2: Visual Direction
+6. **色彩倾向** — Dark or light? Warm or cool? Any colors that MUST or MUST NOT appear?
+7. **风格偏好** — Browse `creative style list` — any era/tag resonates? Or describe: geometric vs organic, dense vs sparse, traditional vs futuristic?
+8. **字体气质** — Serif (classic, literary) or sans-serif (modern, clean)? Display font personality?
+9. **视觉密度** — Minimalist (大量留白) or information-rich (杂志风)?
+10. **禁区** — Any aesthetic they explicitly dislike? (e.g., "不要太科技感", "不要可爱")
+
+### Round 3: Deliverables Scope
+11. **输出清单** — Which formats needed? (Dashboard, web, slides, poster, business card, music, video, generative art, infographic, brand guidelines, social media kit, stationery?)
+12. **内容语言** — Chinese-primary? English-primary? Bilingual 50/50?
+13. **使用场景** — Digital only? Print? Both? What print specs (A4/A3/custom)?
+14. **特殊需求** — Any unique requirements? (e.g., "need to work as screen saver", "poster for exhibition", "pitch deck for investor")
+
+### Round 4: Content & Narrative
+15. **品牌故事** — Any narrative or story arc? What journey does the audience go through?
+16. **核心数据** — Any key numbers, facts, or data points to feature? (important for infographic/poster)
+17. **视觉素材** — Any existing logos, photos, illustrations to incorporate?
+18. **音乐方向** — If music is needed: instrumental only or vocal? What mood? Any reference tracks?
+
+### How to Use Answers
+- Map adjectives to `creative style recommend "<adjectives>"` for style suggestions
+- Map color preferences to token overrides
+- Map visual density to layout presets (minimal vs magazine vs data-dense)
+- Map reference brands to our closest art styles
+- Use the answers to select from `reference/*-advanced.md` techniques
+
 ## Gotchas
 
 - Do NOT use this skill for single-format tasks. Route to the correct format skill.
