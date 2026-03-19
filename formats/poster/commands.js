@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /**
  * poster/commands.js — Poster format commands: new, map
+ *
+ * Background patterns:
+ *   - Cosmic web, CMB texture, starfield, epoch rings — see reference/cosmic-visualization.md
  */
 
 const fs = require('node:fs');
