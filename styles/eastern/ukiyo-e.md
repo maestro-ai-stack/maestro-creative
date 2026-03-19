@@ -5,6 +5,8 @@ era: eastern
 period: "1600–1900"
 tags: [flat, woodblock, wave, outline, japanese]
 formats: [handbook, poster, slides, web]
+tone: poetic
+mood: reflective
 ---
 
 # Ukiyo-e — The floating world pressed flat into color and line
@@ -81,6 +83,13 @@ Google Fonts import: `Shippori+Mincho:wght@700&family=Noto+Serif+JP:wght@400;700
   --gap-paragraph: 1.2rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Mostly safe — red accent is used against neutral backgrounds, not alongside green
 
 ## Anti-Slop
 

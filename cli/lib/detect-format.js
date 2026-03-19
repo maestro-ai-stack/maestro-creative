@@ -48,6 +48,26 @@ function detectFormat(dir) {
     return 'document';
   }
 
+  // Check Remotion video project
+  if (fs.existsSync(path.join(cwd, 'remotion.config.ts')) ||
+      fs.existsSync(path.join(cwd, 'remotion.config.mjs'))) {
+    return 'video';
+  }
+  // Also check package.json for remotion dep
+  const pkgPath = path.join(cwd, 'package.json');
+  if (fs.existsSync(pkgPath)) {
+    try {
+      const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
+      const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+      if (deps && deps['remotion']) return 'video';
+    } catch { /* ignore parse errors */ }
+  }
+
+  // Check logo project
+  if (fs.existsSync(path.join(cwd, 'logo-project.yaml'))) {
+    return 'logo';
+  }
+
   return null;
 }
 

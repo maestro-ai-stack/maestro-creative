@@ -5,6 +5,8 @@ era: modern
 period: "1919–1933"
 tags: [geometric, minimal, functional, primary-colors]
 formats: [handbook, poster, slides, web]
+tone: contemplative
+mood: serene
 ---
 
 # Bauhaus — Form follows function, geometry is the universal language
@@ -82,6 +84,13 @@ Google Fonts import: `DM+Sans:wght@500;700&family=Inter:wght@400;600&family=Spac
   --gap-paragraph: 1.1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Mostly safe — red accent is used against neutral backgrounds, not alongside green
 
 ## Anti-Slop
 

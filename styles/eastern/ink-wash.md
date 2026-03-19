@@ -5,6 +5,8 @@ era: eastern
 period: "600–present"
 tags: [minimal, monochrome, organic, brush, zen]
 formats: [handbook, poster, slides, web]
+tone: contemplative
+mood: serene
 ---
 
 # Ink Wash — Emptiness speaks louder than the stroke
@@ -81,6 +83,13 @@ Google Fonts import: `Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;50
   --gap-paragraph: 1.3rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Inherently safe — monochrome palette avoids color distinction issues
 
 ## Anti-Slop
 

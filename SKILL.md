@@ -1,6 +1,6 @@
 # maestro-creative (创意大师)
 
-> Unified creative toolkit — 9 formats, 54 art styles across 7 eras, one CLI. Generate handbooks, posters, slides, documents, brand assets, web landing pages, generative art, infographics, and motion graphics.
+> Unified creative toolkit — 11 formats, 54 art styles across 7 eras, one CLI. Generate handbooks, posters, slides, documents, brand assets, web landing pages, generative art, infographics, motion graphics, Remotion video compositions, and AI-powered SVG logos.
 
 ## Quick Reference
 
@@ -16,8 +16,17 @@ creative generative new <dir> --algorithm flow-field --style impressionism
 creative infographic new <dir> --layout vertical --style pop-art --size poster
 creative motion template <dir> --type intro --style art-nouveau
 creative motion from-slides --dist ./dist --output slides.mp4
-creative motion from-poster --dist ./dist --output poster.mp4
 creative motion gif --dist ./dist --output animation.gif
+creative video new <dir> --style art-nouveau --title "Brand"
+creative video render BrandIntro --output intro.mp4
+creative video gen-hero --prompt "misty forest" --model wan2.1 --loop
+creative logo gen --prompt "forest path logo" --style art-nouveau
+creative logo from-image --input photo.png --model vtracer
+creative web new <dir> --preset scroll-story --style bauhaus
+creative infographic new <dir> --layout scroll-story --style ink-wash
+creative infographic chart treemap <dir> --style art-deco
+creative slides new <dir> --engine slidev --style impressionism
+creative slides export --format pdf
 
 # Style commands
 creative style list                    # List all styles
@@ -33,19 +42,21 @@ creative pdf [--output path] [--open]
 creative improve
 ```
 
-## 9 Formats
+## 11 Formats
 
 | Format | Output | Key Options |
 |--------|--------|-------------|
 | **handbook** | Multi-page A4, saddle stitch | --use-case, --theme, --chapters, --wireframe |
 | **poster** | Single-page A3/A4/custom | --size, --theme, map subcommand |
-| **slides** | Self-contained HTML presentations | --preset (12 style presets) |
+| **slides** | HTML / Slidev / Motion Canvas | --preset, --engine (html\|slidev\|motion-canvas), export |
 | **doc** | XeLaTeX business documents | --template (quarterly, proposal, invoice) |
 | **brand** | Logo variants (50+ sizes) | --generate |
-| **web** | Vite landing pages | --style, --title, --title-zh |
+| **web** | Vite landing pages | --style, --preset (default\|scroll-story\|3d-hero\|editorial) |
 | **generative** | p5.js sketches | --algorithm, --style, --title |
-| **infographic** | D3.js data-viz posters | --style, --layout, --size |
-| **motion** | MP4/GIF from templates | --type, --style, from-slides, from-poster, gif |
+| **infographic** | D3.js data-viz | --layout (default\|scroll-story\|dashboard), chart subcommand |
+| **motion** | MP4/GIF from screenshots | --type, --style, from-slides, from-poster, gif |
+| **video** | Remotion compositions + AI gen | new, render, preview, gen-hero, gen-animate |
+| **logo** | AI SVG generation | gen, from-image, refine (Chat2SVG/OmniSVG/StarVector) |
 
 ## Art Styles (7 Eras)
 
@@ -68,6 +79,16 @@ Each style definition includes:
 - Font stack: heading, body, label with Google Fonts import
 - CSS variables block: complete `:root` / `[data-style]` override
 - Anti-slop rules: what NOT to do
+
+## Integrations
+
+| Tool | What | How |
+|------|------|-----|
+| Google Stitch | AI design canvas | MCP server + agent skills (.agents/skills/) |
+| Remotion | React video | `creative video new/render` + @remotion/three |
+| Stitch DESIGN.md | Design system export | `creative style export-design-md <slug>` |
+
+See `reference/stitch-integration.md` for token mapping and bidirectional workflows.
 
 ## Architecture
 

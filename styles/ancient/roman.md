@@ -5,6 +5,8 @@ era: ancient
 period: "509 BCE–476 CE"
 tags: [monumental, mosaic, arch, imperial]
 formats: [handbook, poster, slides, web]
+tone: solemn
+mood: timeless
 ---
 
 # Roman Imperial — Power made visible through scale, order, and material splendor
@@ -92,6 +94,13 @@ Google Fonts import: `Cinzel:wght@500;800&family=Spectral:wght@400;600`
   --gap-paragraph: 1.1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Inherently safe — monochrome palette avoids color distinction issues
 
 ## Anti-Slop
 

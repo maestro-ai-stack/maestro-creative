@@ -5,6 +5,8 @@ era: ancient
 period: "3000–30 BCE"
 tags: [geometric, ornamental, monumental, gold]
 formats: [handbook, poster, slides, web]
+tone: authoritative
+mood: dramatic
 ---
 
 # Egyptian — Eternal geometry carved in sunlight and stone
@@ -92,6 +94,13 @@ Google Fonts import: `Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@
   --gap-paragraph: 1.15rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Inherently safe — monochrome palette avoids color distinction issues
 
 ## Anti-Slop
 

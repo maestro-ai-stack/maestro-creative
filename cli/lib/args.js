@@ -104,6 +104,41 @@ function success(msg) {
   console.log(`\x1b[32m✓\x1b[0m ${msg}`);
 }
 
+/**
+ * Check that a binary is available on PATH.
+ * @param {string} name - binary name (e.g. 'ffmpeg', 'nvidia-smi')
+ * @param {string} installCmd - install instruction shown on failure
+ * @returns {boolean} true if available
+ */
+function requireBinary(name, installCmd) {
+  const { execSync } = require('node:child_process');
+  try {
+    execSync(`which ${name}`, { stdio: 'ignore' });
+    return true;
+  } catch {
+    fatal(`${name} not found. Install: ${installCmd}`);
+  }
+}
+
+/**
+ * Require an npm package, resolving from project node_modules or global.
+ * @param {string} name - package name (e.g. 'puppeteer', 'remotion')
+ * @param {string} [installCmd] - install instruction shown on failure
+ * @returns {object} required module
+ */
+function requireNpmPackage(name, installCmd) {
+  const path = require('node:path');
+  const cwd = process.cwd();
+  try {
+    return require(path.join(cwd, 'node_modules', name));
+  } catch {
+    try { return require(name); }
+    catch {
+      fatal(`${name} not installed. Run: ${installCmd || `npm install ${name}`}`);
+    }
+  }
+}
+
 module.exports = {
   parseHandbookArgs,
   isValidUseCase,
@@ -112,6 +147,8 @@ module.exports = {
   fatal,
   info,
   success,
+  requireBinary,
+  requireNpmPackage,
   USE_CASES,
   THEMES,
   USE_CASE_DEFAULT_THEME,

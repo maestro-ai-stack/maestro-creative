@@ -5,6 +5,8 @@ era: modern
 period: "1860–1890"
 tags: [light, broken-color, atmospheric, soft]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # Impressionism — Light dissolved into color, moment captured in a glance
@@ -81,6 +83,13 @@ Google Fonts import: `Libre+Baskerville:wght@400;700&family=Source+Serif+4:wght@
   --gap-paragraph: 1.15rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

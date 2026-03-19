@@ -5,6 +5,8 @@ era: modern
 period: "1886–1910"
 tags: [bold-color, structured, expressive]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # Post-Impressionism — Structure and color reclaim what Impressionism dissolved
@@ -81,6 +83,13 @@ Google Fonts import: `Vollkorn:wght@600;700&family=Merriweather:wght@400;700&fam
   --gap-paragraph: 1.2rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

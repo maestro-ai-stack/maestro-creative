@@ -5,6 +5,8 @@ era: postmodern
 period: "1980–2000"
 tags: [fragmented, angular, chaotic, layered]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # Deconstructivism — Structure made visible through its own fracture
@@ -81,6 +83,13 @@ Google Fonts import: `@import url('https://fonts.googleapis.com/css2?family=Beba
   --gap-paragraph: 1.2rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Mostly safe — red accent is used against neutral backgrounds, not alongside green
 
 ## Anti-Slop
 

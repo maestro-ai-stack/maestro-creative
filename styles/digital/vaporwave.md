@@ -5,6 +5,8 @@ era: digital
 period: "2012–present"
 tags: [retro, neon, pastel, maximal, nostalgic]
 formats: [handbook, poster, slides, web]
+tone: edgy
+mood: energetic
 ---
 
 # Vaporwave — Nostalgia for a future that never arrived
@@ -81,6 +83,13 @@ Google Fonts import: `@import url('https://fonts.googleapis.com/css2?family=Audi
   --gap-paragraph: 1.3rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

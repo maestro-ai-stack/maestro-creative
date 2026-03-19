@@ -5,6 +5,8 @@ era: renaissance
 period: "1720–1780"
 tags: [ornamental, pastel, playful, delicate, asymmetric]
 formats: [handbook, poster, slides, web]
+tone: playful
+mood: vibrant
 ---
 
 # Rococo — Playful asymmetry in shell-pink light and gilded filigree
@@ -92,6 +94,13 @@ Google Fonts import: `Libre+Baskerville:wght@400;700&family=Lora:wght@400;600&fa
   --gap-paragraph: 1.0rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

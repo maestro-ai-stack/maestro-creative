@@ -109,6 +109,8 @@ function loadStyle(slug) {
     period: meta.period || '',
     tags: Array.isArray(meta.tags) ? meta.tags : [],
     formats: Array.isArray(meta.formats) ? meta.formats : [],
+    tone: meta.tone || '',
+    mood: meta.mood || '',
     body,
     filePath: entry.filePath,
   };
@@ -193,6 +195,31 @@ function getStyleFonts(slug) {
 }
 
 /**
+ * Fuzzy-match styles against a multi-word query.
+ * Scores each style by how many query words appear in its metadata.
+ *
+ * @param {string} query - Space/comma-separated keywords (e.g. "warm zen minimal")
+ * @returns {Array<object>} Top 8 matches sorted by score descending
+ */
+function recommendStyles(query) {
+  const q = query.toLowerCase().split(/[\s,]+/).filter(Boolean);
+  if (q.length === 0) return [];
+  return listStyles()
+    .map(s => {
+      const full = loadStyle(s.slug);
+      const haystack = [
+        ...s.tags, s.era, s.slug, s.name.toLowerCase(),
+        full.tone || '', full.mood || '',
+      ].join(' ').toLowerCase();
+      const score = q.reduce((acc, word) => acc + (haystack.includes(word) ? 1 : 0), 0);
+      return { slug: s.slug, name: s.name, era: s.era, tags: s.tags, tone: full.tone, mood: full.mood, score };
+    })
+    .filter(s => s.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8);
+}
+
+/**
  * Clear all caches. Useful for testing or after adding new style files.
  */
 function clearCache() {
@@ -207,6 +234,7 @@ module.exports = {
   filterByEra,
   getStyleCSS,
   getStyleFonts,
+  recommendStyles,
   clearCache,
   STYLES_DIR,
 };

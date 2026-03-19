@@ -36,6 +36,17 @@ node $CLI web new ./portfolio --style wabi-sabi --title "Portfolio"
 node $CLI build --serve
 ```
 
+## Presets
+
+| Preset | Stack | Best For |
+|--------|-------|----------|
+| `default` | Vite + AOS | Standard landing pages, product launches |
+| `scroll-story` | GSAP ScrollTrigger + Lenis smooth scroll | Pinned hero, horizontal gallery, narrative scrolling |
+| `3d-hero` | Three.js hero section | Particles, bloom, scroll-fade 3D scenes |
+| `editorial` | CSS scroll-driven animations | Zero JS deps, magazine parallax, lightweight |
+
+Usage: `creative web new <dir> --preset scroll-story --style <slug>`
+
 ## Key Options
 
 | Option | Values | Default |
@@ -73,3 +84,6 @@ node $CLI build --serve
 - Responsive by default (fluid typography, container queries).
 - Google Fonts loaded via CDN — ensure font import URL from style definition.
 - CJK text needs explicit `lang="zh"` attributes for correct line-breaking.
+- Lenis conflicts with native `scroll-snap` — disable snap when using `scroll-story` preset.
+- Three.js requires `--gl=angle` for SSR / headless rendering in `3d-hero` preset.
+- CSS scroll-driven animations need Chrome 115+ (polyfill included in `editorial` preset).

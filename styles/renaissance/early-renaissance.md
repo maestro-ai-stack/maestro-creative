@@ -5,6 +5,8 @@ era: renaissance
 period: "1400–1490"
 tags: [proportional, perspective, humanist, fresco]
 formats: [handbook, poster, slides, web]
+tone: classical
+mood: majestic
 ---
 
 # Early Renaissance — Humanist clarity where mathematics meets fresco light
@@ -92,6 +94,13 @@ Google Fonts import: `Cormorant+Garamond:wght@400;700&family=Crimson+Pro:wght@40
   --gap-paragraph: 1.1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Mostly safe — red accent is used against neutral backgrounds, not alongside green
 
 ## Anti-Slop
 

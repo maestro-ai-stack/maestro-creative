@@ -5,11 +5,14 @@
 
 const fs = require('fs');
 const path = require('path');
-const { newSlidesCLI } = require('./commands');
+const { newSlidesCLI, exportSlides } = require('./commands');
 
 module.exports = {
   name: 'slides',
-  commands: { new: newSlidesCLI },
+  commands: {
+    new: newSlidesCLI,
+    export: exportSlides,
+  },
 
   /**
    * Detect whether a directory contains a slides project.

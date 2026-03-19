@@ -5,6 +5,8 @@ era: postmodern
 period: "1975–2000"
 tags: [eclectic, ironic, historical-reference, hybrid]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # Postmodernism — Everything is a quote, and the quote knows it
@@ -81,6 +83,13 @@ Google Fonts import: `@import url('https://fonts.googleapis.com/css2?family=Play
   --gap-paragraph: 1.3rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

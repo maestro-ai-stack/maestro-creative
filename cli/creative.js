@@ -97,6 +97,17 @@ const HELP = `
   creative infographic new ./data-viz --layout vertical --style pop-art
   creative motion template ./intro --type intro --style art-nouveau
   creative motion gif --dist ./dist --output animation.gif
+  creative video new ./brand-video --style art-nouveau --title "森径"
+  creative video render BrandIntro --output brand-intro.mp4
+  creative video gen-hero --prompt "misty forest at dawn" --model wan2.1 --loop
+  creative logo gen --prompt "forest path minimalist logo" --style art-nouveau
+  creative logo from-image --input photo.png --model vtracer --output logo.svg
+  creative web new ./site --preset scroll-story --style bauhaus
+  creative web new ./site --preset 3d-hero --style cyberpunk
+  creative infographic new ./viz --layout scroll-story --style ink-wash
+  creative infographic chart treemap ./chart --style art-deco
+  creative slides new ./deck --engine slidev --style impressionism
+  creative slides export --format pdf
   creative brand-tokens art-nouveau --brand-name "森径" --brand-name-en "SENJING"
   creative doc render-md ./brand-identity.md --style art-nouveau --title "Brand Identity"
   creative style list --era modern
@@ -118,6 +129,8 @@ const FORMATS = {
   generative:  () => require('../formats/generative'),
   infographic: () => require('../formats/infographic'),
   motion:      () => require('../formats/motion'),
+  video:       () => require('../formats/video'),
+  logo:        () => require('../formats/logo'),
 };
 
 // Shared commands that auto-detect format
@@ -216,7 +229,47 @@ async function main() {
       return;
     }
 
-    fatal(`Unknown style command: "${sub}". Use: list, info, search`);
+    if (sub === 'recommend') {
+      const { recommendStyles } = require('../core/style-loader');
+      const query = args.slice(2).join(' ');
+      if (!query) fatal('Usage: creative style recommend <query>\nExample: creative style recommend "warm zen minimal"');
+      const results = recommendStyles(query);
+      if (results.length === 0) {
+        info('No matching styles found.');
+      } else {
+        console.log(`\n  Recommended styles for "${query}":\n`);
+        for (const s of results) {
+          const stars = '★'.repeat(Math.min(s.score, 5));
+          console.log(`  ${stars.padEnd(5)}  \x1b[33m${s.slug}\x1b[0m — ${s.name} (${s.era})`);
+          console.log(`         tone: ${s.tone || '—'} · mood: ${s.mood || '—'} · tags: ${s.tags.join(', ')}`);
+        }
+        console.log('');
+      }
+      return;
+    }
+
+    if (sub === 'export-design-md') {
+      const { exportDesignMd } = require('../core/design-md-exporter');
+      const slug = args[2];
+      if (!slug) fatal('Usage: creative style export-design-md <slug> [--output <path>]');
+
+      const { values } = parseHandbookArgs({ output: { type: 'string' } });
+
+      try {
+        const md = exportDesignMd(slug);
+        if (values.output) {
+          fs.writeFileSync(values.output, md, 'utf-8');
+          success(`DESIGN.md written to ${values.output}`);
+        } else {
+          process.stdout.write(md);
+        }
+      } catch (err) {
+        fatal(err.message);
+      }
+      return;
+    }
+
+    fatal(`Unknown style command: "${sub}". Use: list, info, search, recommend, export-design-md`);
   }
 
   // Brand tokens command
@@ -320,6 +373,62 @@ async function runSharedCommand(command) {
     info(`Running density check (profile: ${profile})...`);
     try { execSync(`node "${densityScript}" --dist "${distDir}" --profile ${profile}`, { stdio: 'inherit', env }); }
     catch { hasIssues = true; }
+
+    // Print-specific checks
+    if (profile === 'print') {
+      console.log('');
+      info('Running print-specific checks (typography, safety, cover bleed)...');
+      const { checkTypography, checkPrintSafety, checkCoverBleed } = require('../core/qa');
+
+      let puppeteer;
+      try {
+        puppeteer = require(path.join(cwd, 'node_modules', 'puppeteer'));
+      } catch {
+        try { puppeteer = require('puppeteer'); }
+        catch { fatal('puppeteer not installed. Run: npm install puppeteer'); }
+      }
+
+      const { startServer } = require('./lib/server');
+      const printPort = 3852;
+      const printServer = await startServer(distDir, printPort);
+      const browser = await puppeteer.launch({ headless: 'new' });
+      const puppetPage = await browser.newPage();
+      await puppetPage.goto(`http://localhost:${printPort}/index.html`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await new Promise(r => setTimeout(r, 3000));
+
+      try {
+        const typoIssues = await checkTypography(puppetPage);
+        if (typoIssues.length > 0) {
+          hasIssues = true;
+          console.log(`\x1b[33m  Typography: ${typoIssues.length} issue(s)\x1b[0m`);
+          typoIssues.forEach(t => console.log(`    P${t.page} [${t.type}] ${t.detail}`));
+        } else {
+          console.log('  Typography: OK');
+        }
+
+        const htmlSource = await puppetPage.content();
+        const safetyIssues = checkPrintSafety(htmlSource);
+        if (safetyIssues.length > 0) {
+          hasIssues = true;
+          console.log(`\x1b[33m  Print safety: ${safetyIssues.length} issue(s)\x1b[0m`);
+          safetyIssues.forEach(s => console.log(`    [${s.type}] ${s.detail}`));
+        } else {
+          console.log('  Print safety: OK');
+        }
+
+        const bleedIssues = await checkCoverBleed(puppetPage);
+        if (bleedIssues.length > 0) {
+          hasIssues = true;
+          console.log(`\x1b[33m  Cover bleed: ${bleedIssues.length} issue(s)\x1b[0m`);
+          bleedIssues.forEach(b => console.log(`    P${b.page} [${b.type}] ${b.detail}`));
+        } else {
+          console.log('  Cover bleed: OK');
+        }
+      } finally {
+        await browser.close();
+        printServer.close();
+      }
+    }
 
     if (hasIssues) {
       console.log('\n\x1b[33mQA issues found. Run "creative improve" for suggestions.\x1b[0m');

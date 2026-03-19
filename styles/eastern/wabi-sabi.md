@@ -5,6 +5,8 @@ era: eastern
 period: "1400–present"
 tags: [imperfect, natural, muted, aged, japanese]
 formats: [handbook, poster, slides, web]
+tone: warm
+mood: gentle
 ---
 
 # Wabi-Sabi — Beauty in the broken, wisdom in the worn
@@ -81,6 +83,13 @@ Google Fonts import: `Shippori+Mincho:wght@600&family=Noto+Serif+JP:wght@400&fam
   --gap-paragraph: 1.25rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Inherently safe — muted, limited palette avoids problematic color pairs
 
 ## Anti-Slop
 

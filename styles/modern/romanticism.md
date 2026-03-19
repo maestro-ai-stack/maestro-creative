@@ -5,6 +5,8 @@ era: modern
 period: "1790–1850"
 tags: [dramatic, emotional, nature, sublime]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # Romanticism — The sublime overwhelms the rational
@@ -81,6 +83,13 @@ Google Fonts import: `Cormorant+Garamond:wght@600;700&family=Crimson+Pro:wght@40
   --gap-paragraph: 1.3rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

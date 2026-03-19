@@ -5,6 +5,8 @@ era: modern
 period: "1924–1966"
 tags: [dreamlike, organic, unexpected, juxtaposition]
 formats: [handbook, poster, slides, web]
+tone: warm
+mood: gentle
 ---
 
 # Surrealism — The logic of dreams rendered with photographic clarity
@@ -81,6 +83,13 @@ Google Fonts import: `Playfair+Display:wght@700;900&family=Lora:wght@400;600&fam
   --gap-paragraph: 1.2rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

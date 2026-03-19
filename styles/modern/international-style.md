@@ -5,6 +5,8 @@ era: modern
 period: "1950–1980"
 tags: [grid, helvetica, clean, corporate]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # International Typographic Style — The grid as universal communication
@@ -81,6 +83,13 @@ Google Fonts import: `Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500`
   --gap-paragraph: 1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Mostly safe — red accent is used against neutral backgrounds, not alongside green
 
 ## Anti-Slop
 

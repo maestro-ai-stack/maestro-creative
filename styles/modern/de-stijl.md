@@ -5,6 +5,8 @@ era: modern
 period: "1917–1931"
 tags: [geometric, primary-colors, grid, abstract]
 formats: [handbook, poster, slides, web]
+tone: authoritative
+mood: dramatic
 ---
 
 # De Stijl — Absolute abstraction through orthogonal purity
@@ -81,6 +83,13 @@ Google Fonts import: `Montserrat:wght@400;600;800&family=Roboto+Mono:wght@400;50
   --gap-paragraph: 1.1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Mostly safe — red accent is used against neutral backgrounds, not alongside green
 
 ## Anti-Slop
 

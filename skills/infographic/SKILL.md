@@ -70,6 +70,33 @@ sankey, force-directed graph, geographic choropleth, timeline.
 - Animate charts via `creative-motion` for video presentation
 - Combine with generative-art backgrounds
 
+## Layouts
+
+| Layout | Stack | Best For |
+|--------|-------|----------|
+| `default` | D3 vertical poster | Top-to-bottom data narrative, timelines |
+| `scroll-story` | Scrollama + D3 narrative | Scrollytelling, step-triggered chart transitions |
+| `dashboard` | Grid of chart panels | Multi-metric overview, KPI dashboards |
+
+## Chart Subcommand
+
+Scaffold a single chart component:
+
+```bash
+node $CLI infographic chart <type> <dir>
+```
+
+| Type | D3 Module | Notes |
+|------|-----------|-------|
+| `bar` | d3-scale, d3-axis | Vertical/horizontal, grouped, stacked |
+| `radial` | d3-arc | Donut, gauge, radial bar |
+| `treemap` | d3-hierarchy | Nested categories, area-proportional |
+| `sankey` | d3-sankey | Flow/alluvial diagrams |
+| `choropleth` | d3-geo | Geographic data, needs TopoJSON |
+| `line` | d3-shape | Time series, multi-line |
+| `area` | d3-shape | Stacked area, stream graph |
+| `scatter` | d3-scale | Correlation, bubble chart variant |
+
 ## Gotchas
 
 - Data must be in JSON format — CSV needs pre-processing.
@@ -77,3 +104,5 @@ sankey, force-directed graph, geographic choropleth, timeline.
 - Print infographics: ensure all SVG text uses embedded fonts, not system fonts.
 - Color accessibility: D3 color schemes must pass contrast checks. Run `qa`.
 - Large datasets (>1000 points): simplify or aggregate before visualization.
+- Scrollama requires IntersectionObserver polyfill for Safari <14.
+- D3 selections don't work inside React — use Visx instead for React projects.

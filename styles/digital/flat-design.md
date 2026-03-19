@@ -5,6 +5,8 @@ era: digital
 period: "2012–present"
 tags: [minimal, clean, geometric, colorful]
 formats: [handbook, poster, slides, web]
+tone: contemplative
+mood: serene
 ---
 
 # Flat Design — Honest pixels with nowhere to hide
@@ -81,6 +83,13 @@ Google Fonts import: `@import url('https://fonts.googleapis.com/css2?family=Mont
   --gap-paragraph: 1.2rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Verify with deuteranopia simulation — palette uses both red and green tones
 
 ## Anti-Slop
 

@@ -5,6 +5,8 @@ era: modern
 period: "1909–1944"
 tags: [dynamic, speed, geometric, diagonal]
 formats: [handbook, poster, slides, web]
+tone: authoritative
+mood: dramatic
 ---
 
 # Futurism — Speed, machines, and the violent beauty of motion
@@ -81,6 +83,13 @@ Google Fonts import: `Bebas+Neue&family=IBM+Plex+Sans:wght@400;600&family=Orbitr
   --gap-paragraph: 1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Verify with deuteranopia simulation — palette uses both red and green tones
 
 ## Anti-Slop
 

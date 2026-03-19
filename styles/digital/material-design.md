@@ -5,6 +5,8 @@ era: digital
 period: "2014–present"
 tags: [layered, shadow, grid, systematic]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # Material Design — Digital paper with physics and purpose
@@ -81,6 +83,13 @@ Google Fonts import: `@import url('https://fonts.googleapis.com/css2?family=Robo
   --gap-paragraph: 1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

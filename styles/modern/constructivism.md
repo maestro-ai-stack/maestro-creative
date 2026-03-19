@@ -5,6 +5,8 @@ era: modern
 period: "1913–1940"
 tags: [geometric, political, red-black, angular]
 formats: [handbook, poster, slides, web]
+tone: authoritative
+mood: dramatic
 ---
 
 # Constructivism — Art as engineering for social revolution
@@ -81,6 +83,13 @@ Google Fonts import: `Oswald:wght@500;700&family=PT+Sans:wght@400;700&family=Rus
   --gap-paragraph: 1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Mostly safe — red accent is used against neutral backgrounds, not alongside green
 
 ## Anti-Slop
 

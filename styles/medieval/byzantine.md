@@ -5,6 +5,8 @@ era: medieval
 period: "330–1453"
 tags: [ornamental, gold, mosaic, religious]
 formats: [handbook, poster, slides, web]
+tone: solemn
+mood: timeless
 ---
 
 # Byzantine — Heaven rendered in gold tessera and sacred geometry
@@ -92,6 +94,13 @@ Google Fonts import: `Uncial+Antiqua&family=Spectral:wght@400;600&family=Cinzel:
   --gap-paragraph: 1.05rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Mostly safe — red accent is used against neutral backgrounds, not alongside green
 
 ## Anti-Slop
 

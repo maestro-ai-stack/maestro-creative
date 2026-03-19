@@ -82,6 +82,8 @@ const PRESETS = {
   },
 };
 
+const ENGINES = ['html', 'slidev', 'motion-canvas'];
+
 /**
  * Parse CLI-style args from a string.
  * Supports: --preset bold-signal --title "My Deck" --count 8
@@ -254,12 +256,29 @@ async function newSlidesCLI() {
     preset: { type: 'string', short: 'p' },
     title:  { type: 'string', short: 't' },
     count:  { type: 'string', short: 'c' },
+    engine: { type: 'string', short: 'e' },
+    style:  { type: 'string', short: 's' },
   });
 
+  const engine = values.engine || 'html';
+  if (!ENGINES.includes(engine)) {
+    fatal(`Invalid engine: "${engine}". Valid: ${ENGINES.join(', ')}`);
+  }
+
   const destDir = positionals.find(p => p !== 'slides' && p !== 'new');
-  if (!destDir) fatal('Usage: creative slides new <dir> [--preset <p>] [--title "Title"] [--count 12]');
+  if (!destDir) fatal('Usage: creative slides new <dir> [--preset <p>] [--title "Title"] [--count 12] [--engine html|slidev|motion-canvas]');
 
   const dir = path.resolve(destDir);
+
+  // ── Route to engine-specific scaffolds ──
+  if (engine === 'slidev') {
+    return scaffoldSlidev(dir, values);
+  }
+  if (engine === 'motion-canvas') {
+    return scaffoldMotionCanvas(dir, values);
+  }
+
+  // ── Default: HTML engine ──
   const argsStr = [
     values.preset ? `--preset ${values.preset}` : '',
     values.title ? `--title "${values.title}"` : '',
@@ -272,4 +291,214 @@ async function newSlidesCLI() {
   info(`Open in browser: open ${result.file}`);
 }
 
-module.exports = { newSlides, newSlidesCLI, buildHTML, parseArgs, PRESETS };
+/**
+ * Scaffold a Slidev project with art style theming.
+ */
+function scaffoldSlidev(dir, values) {
+  const { parseHandbookArgs, fatal, info, success } = require('../../cli/lib/args');
+  const { loadStyle, getStyleCSS, getStyleFonts } = require('../../core/style-loader');
+
+  const styleName = values.style || values.preset || 'impressionism';
+  const title = values.title || 'Untitled Presentation';
+  const count = parseInt(values.count, 10) || 10;
+
+  let style, cssVars, fontsQuery;
+  try {
+    style = loadStyle(styleName);
+    cssVars = getStyleCSS(styleName);
+    fontsQuery = getStyleFonts(styleName);
+  } catch (err) {
+    fatal(err.message);
+  }
+
+  const ctx = { title, styleName, style, cssVars, fontsQuery, count };
+  const template = require('./templates/slidev');
+
+  info(`Scaffolding Slidev presentation "${title}" (${style.name}) → ${dir}`);
+
+  fs.mkdirSync(dir, { recursive: true });
+
+  fs.writeFileSync(path.join(dir, 'slides.md'), template.buildSlidesMarkdown(ctx));
+  fs.writeFileSync(path.join(dir, 'package.json'), template.buildPackageJSON(ctx));
+  fs.writeFileSync(path.join(dir, 'theme.css'), template.buildThemeCSS(ctx));
+
+  // slides.json metadata
+  const meta = {
+    format: 'slides',
+    engine: 'slidev',
+    style: styleName,
+    title,
+    slideCount: count,
+    createdAt: new Date().toISOString(),
+  };
+  fs.writeFileSync(path.join(dir, 'slides.json'), JSON.stringify(meta, null, 2) + '\n');
+
+  success(`Created Slidev project → ${dir}`);
+  info('Install and run:');
+  console.log(`  cd ${dir} && npm install && npm run dev`);
+}
+
+/**
+ * Scaffold a Motion Canvas project with art style theming.
+ */
+function scaffoldMotionCanvas(dir, values) {
+  const { parseHandbookArgs, fatal, info, success } = require('../../cli/lib/args');
+  const { loadStyle, getStyleCSS, getStyleFonts } = require('../../core/style-loader');
+
+  const styleName = values.style || values.preset || 'impressionism';
+  const title = values.title || 'Untitled Animation';
+
+  let style, cssVars, fontsQuery;
+  try {
+    style = loadStyle(styleName);
+    cssVars = getStyleCSS(styleName);
+    fontsQuery = getStyleFonts(styleName);
+  } catch (err) {
+    fatal(err.message);
+  }
+
+  const ctx = { title, styleName, style, cssVars, fontsQuery };
+  const template = require('./templates/motion-canvas');
+
+  info(`Scaffolding Motion Canvas project "${title}" (${style.name}) → ${dir}`);
+
+  fs.mkdirSync(path.join(dir, 'src', 'scenes'), { recursive: true });
+
+  fs.writeFileSync(path.join(dir, 'src', 'scenes', 'main.tsx'), template.buildMainScene(ctx));
+  fs.writeFileSync(path.join(dir, 'src', 'project.ts'), template.buildProjectFile(ctx));
+  fs.writeFileSync(path.join(dir, 'package.json'), template.buildPackageJSON(ctx));
+
+  // slides.json metadata
+  const meta = {
+    format: 'slides',
+    engine: 'motion-canvas',
+    style: styleName,
+    title,
+    createdAt: new Date().toISOString(),
+  };
+  fs.writeFileSync(path.join(dir, 'slides.json'), JSON.stringify(meta, null, 2) + '\n');
+
+  success(`Created Motion Canvas project → ${dir}`);
+  info('Install and run:');
+  console.log(`  cd ${dir} && npm install && npm run dev`);
+}
+
+/**
+ * Export slides to various formats.
+ *
+ * Usage: creative slides export [--format pdf|mp4|pptx] [--dist <dir>]
+ */
+async function exportSlides() {
+  const { parseHandbookArgs, fatal, info, success, requireBinary } = require('../../cli/lib/args');
+  const { values, positionals } = parseHandbookArgs({
+    format: { type: 'string', short: 'f' },
+    dist:   { type: 'string', short: 'd' },
+  });
+
+  const format = values.format || 'pdf';
+  const distDir = values.dist ? path.resolve(values.dist) : path.resolve('dist');
+  const VALID_FORMATS = ['pdf', 'mp4', 'pptx'];
+
+  if (!VALID_FORMATS.includes(format)) {
+    fatal(`Invalid export format: "${format}". Valid: ${VALID_FORMATS.join(', ')}`);
+  }
+
+  fs.mkdirSync(distDir, { recursive: true });
+
+  // Detect project type from slides.json
+  const metaPath = path.resolve('slides.json');
+  let meta = {};
+  if (fs.existsSync(metaPath)) {
+    try { meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8')); } catch {}
+  }
+
+  const engine = meta.engine || 'html';
+
+  info(`Exporting slides (${engine} engine) → ${format} → ${distDir}`);
+
+  if (format === 'pdf') {
+    // PDF via Puppeteer — works for HTML and Slidev
+    if (engine === 'slidev') {
+      info('For Slidev, run: npx slidev export --output ' + path.join(distDir, 'slides.pdf'));
+      info('Or install @slidev/cli globally and use "slidev export"');
+    } else {
+      const { execSync } = require('node:child_process');
+      const htmlPath = path.resolve('index.html');
+      if (!fs.existsSync(htmlPath)) fatal('No index.html found. Run from a slides project directory.');
+
+      const outPath = path.join(distDir, 'slides.pdf');
+      try {
+        // Try pagedjs-cli first, fall back to puppeteer
+        requireBinary('npx', 'Install Node.js');
+        info('Generating PDF with Puppeteer...');
+        const puppeteerScript = `
+          const puppeteer = require('puppeteer');
+          (async () => {
+            const browser = await puppeteer.launch({ headless: 'new' });
+            const page = await browser.newPage();
+            await page.goto('file://${htmlPath}', { waitUntil: 'networkidle2' });
+            const slides = await page.$$('.slide');
+            await page.pdf({
+              path: '${outPath}',
+              width: '1920px',
+              height: '1080px',
+              printBackground: true,
+              landscape: true,
+            });
+            await browser.close();
+          })();
+        `;
+        execSync(`node -e "${puppeteerScript.replace(/"/g, '\\"').replace(/\n/g, ' ')}"`, {
+          stdio: 'inherit',
+          timeout: 60000,
+        });
+        success(`Exported PDF → ${outPath}`);
+      } catch (err) {
+        fatal(`PDF export failed: ${err.message}\nEnsure puppeteer is installed: npm install puppeteer`);
+      }
+    }
+  } else if (format === 'mp4') {
+    if (engine === 'motion-canvas') {
+      info('For Motion Canvas, run: npx motion-canvas render');
+      info('Output will be in the project output/ directory.');
+    } else {
+      info('MP4 export from HTML slides: delegate to motion format.');
+      info('Usage: creative motion from-slides <slides-dir> <output-dir>');
+    }
+  } else if (format === 'pptx') {
+    info('PPTX export requires python-pptx. Stub implementation:');
+    info('  pip install python-pptx');
+    info('  python -c "from pptx import Presentation; ...');
+    const stubScript = path.join(distDir, 'export_pptx.py');
+    const pyStub = `"""
+PPTX Export Stub — install python-pptx: pip install python-pptx
+Generated by maestro-creative.
+"""
+from pptx import Presentation
+from pptx.util import Inches, Pt
+
+prs = Presentation()
+prs.slide_width = Inches(13.333)
+prs.slide_height = Inches(7.5)
+
+# TODO: Read slides.json and generate slides
+# For now, create a title slide
+layout = prs.slide_layouts[6]  # Blank
+slide = prs.slides.add_slide(layout)
+
+from pptx.util import Emu
+txBox = slide.shapes.add_textbox(Inches(2), Inches(3), Inches(9), Inches(1.5))
+tf = txBox.text_frame
+tf.text = "${meta.title || 'Presentation'}"
+tf.paragraphs[0].font.size = Pt(44)
+
+prs.save('${path.join(distDir, 'slides.pptx').replace(/'/g, "\\'")}')
+print('Saved slides.pptx')
+`;
+    fs.writeFileSync(stubScript, pyStub);
+    info(`Python stub written → ${stubScript}`);
+    info(`Run: python ${stubScript}`);
+  }
+}
+
+module.exports = { newSlides, newSlidesCLI, buildHTML, parseArgs, exportSlides, PRESETS, ENGINES };

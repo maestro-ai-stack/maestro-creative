@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { parseHandbookArgs, fatal, info, success } = require('../../cli/lib/args');
 
-const LAYOUTS = ['vertical', 'horizontal', 'grid'];
+const LAYOUTS = ['vertical', 'horizontal', 'grid', 'scroll-story', 'dashboard'];
 
 const PAPER_SIZES = {
   a3: { w: 297, h: 420, unit: 'mm' },
@@ -21,7 +21,7 @@ const PAPER_SIZES = {
  * Options:
  *   --style <slug>     Art style (default: impressionism)
  *   --title <string>   Infographic title
- *   --layout <type>    Layout: vertical|horizontal|grid (default: vertical)
+ *   --layout <type>    Layout: vertical|horizontal|grid|scroll-story|dashboard (default: vertical)
  *   --size <preset>    Size: a3|a4|poster|wide|square or WxH (default: poster)
  */
 async function newInfographic() {
@@ -47,17 +47,6 @@ async function newInfographic() {
     fatal(`Invalid layout: "${layout}". Valid: ${LAYOUTS.join(', ')}`);
   }
 
-  // Resolve size
-  let size = PAPER_SIZES[sizeKey];
-  if (!size) {
-    const parts = sizeKey.split('x').map(Number);
-    if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
-      size = { w: parts[0], h: parts[1], unit: 'px' };
-    } else {
-      fatal(`Invalid size: "${sizeKey}". Valid: ${Object.keys(PAPER_SIZES).join(', ')} or WxH`);
-    }
-  }
-
   // Load art style
   const { loadStyle, getStyleCSS, getStyleFonts } = require('../../core/style-loader');
   let style, cssVars, fontsQuery;
@@ -68,6 +57,28 @@ async function newInfographic() {
   } catch (err) {
     fatal(err.message);
   }
+
+  const ctx = { title, styleName, style, cssVars, fontsQuery };
+
+  // ── Route to template-based layouts ──
+  if (layout === 'scroll-story') {
+    return scaffoldFromTemplate('scroll-story', ctx, projectDir);
+  }
+  if (layout === 'dashboard') {
+    return scaffoldFromTemplate('dashboard', ctx, projectDir);
+  }
+
+  // ── Default layouts: vertical / horizontal / grid ──
+  if (!PAPER_SIZES[sizeKey]) {
+    const parts = sizeKey.split('x').map(Number);
+    if (parts.length !== 2 || parts[0] <= 0 || parts[1] <= 0) {
+      fatal(`Invalid size: "${sizeKey}". Valid: ${Object.keys(PAPER_SIZES).join(', ')} or WxH`);
+    }
+  }
+  const size = PAPER_SIZES[sizeKey] || (() => {
+    const parts = sizeKey.split('x').map(Number);
+    return { w: parts[0], h: parts[1], unit: 'px' };
+  })();
 
   info(`Scaffolding infographic "${title}" (${layout} / ${style.name} / ${sizeKey}) → ${projectDir}`);
 
@@ -317,4 +328,90 @@ console.log('[maestro-creative] Infographic loaded — ${styleName} / ${layout}'
   console.log(`  npx serve ${projectDir}`);
 }
 
-module.exports = { newInfographic };
+/**
+ * Scaffold from a named template (scroll-story or dashboard).
+ */
+function scaffoldFromTemplate(templateName, ctx, projectDir) {
+  const template = require(`./templates/${templateName}`);
+
+  info(`Scaffolding infographic "${ctx.title}" (${templateName} / ${ctx.style.name}) → ${projectDir}`);
+
+  fs.mkdirSync(path.join(projectDir, 'data'), { recursive: true });
+
+  fs.writeFileSync(path.join(projectDir, 'index.html'), template.buildHTML(ctx));
+  fs.writeFileSync(path.join(projectDir, 'style.css'), template.buildCSS(ctx));
+  fs.writeFileSync(path.join(projectDir, 'main.js'), template.buildMainJS(ctx));
+  fs.writeFileSync(path.join(projectDir, 'package.json'), template.buildPackageJSON(ctx));
+
+  // Sample data
+  const sampleJSON = JSON.stringify([
+    { label: 'Category A', value: 30 },
+    { label: 'Category B', value: 45 },
+    { label: 'Category C', value: 20 },
+    { label: 'Category D', value: 55 },
+    { label: 'Category E', value: 35 },
+  ], null, 2);
+  fs.writeFileSync(path.join(projectDir, 'data/sample.json'), sampleJSON + '\n');
+
+  success(`Created ${templateName} infographic → ${projectDir}`);
+  console.log('');
+  info('Install deps and serve:');
+  console.log(`  cd ${projectDir} && npm install && npm run dev`);
+}
+
+/**
+ * Scaffold an individual chart component.
+ *
+ * Usage: creative infographic chart <type> <dir> [--style <slug>]
+ */
+async function chartCommand() {
+  const { values, positionals } = parseHandbookArgs({
+    style: { type: 'string', short: 's' },
+  });
+
+  const chartType = positionals.find(p => p !== 'infographic' && p !== 'chart');
+  const dirArg = positionals.filter(p => p !== 'infographic' && p !== 'chart')[1];
+
+  const { CHART_TYPES } = require('./templates/charts');
+
+  if (!chartType || !CHART_TYPES.includes(chartType)) {
+    fatal(`Usage: creative infographic chart <type> <dir> [--style <slug>]\nTypes: ${CHART_TYPES.join(', ')}`);
+  }
+  if (!dirArg) {
+    fatal('Usage: creative infographic chart <type> <dir> [--style <slug>]');
+  }
+
+  const projectDir = path.resolve(dirArg);
+  const styleName = values.style || 'impressionism';
+
+  // Load art style
+  const { loadStyle, getStyleCSS, getStyleFonts } = require('../../core/style-loader');
+  let style, cssVars, fontsQuery;
+  try {
+    style = loadStyle(styleName);
+    cssVars = getStyleCSS(styleName);
+    fontsQuery = getStyleFonts(styleName);
+  } catch (err) {
+    fatal(err.message);
+  }
+
+  const ctx = { title: `${chartType} chart`, styleName, style, cssVars, fontsQuery };
+
+  info(`Scaffolding ${chartType} chart (${style.name}) → ${projectDir}`);
+
+  fs.mkdirSync(projectDir, { recursive: true });
+
+  const { scaffoldChart } = require('./templates/charts');
+  const { html, css, js } = scaffoldChart(chartType, ctx);
+
+  fs.writeFileSync(path.join(projectDir, 'index.html'), html);
+  fs.writeFileSync(path.join(projectDir, 'style.css'), css);
+  fs.writeFileSync(path.join(projectDir, 'chart.js'), js);
+
+  success(`Created ${chartType} chart → ${projectDir}`);
+  console.log('');
+  info('Open in browser:');
+  console.log(`  npx serve ${projectDir}`);
+}
+
+module.exports = { newInfographic, chartCommand };

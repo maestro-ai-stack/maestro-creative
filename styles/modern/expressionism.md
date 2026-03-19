@@ -5,6 +5,8 @@ era: modern
 period: "1905–1930"
 tags: [distorted, emotional, bold-color, angular]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # Expressionism — Inner turmoil made visible through distortion
@@ -81,6 +83,13 @@ Google Fonts import: `Oswald:wght@500;700&family=Bitter:wght@400;700&family=Barl
   --gap-paragraph: 1.1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Verify with deuteranopia simulation — palette uses both red and green tones
 
 ## Anti-Slop
 

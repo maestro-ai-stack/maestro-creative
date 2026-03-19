@@ -19,6 +19,197 @@ const DENSITY_PROFILES = {
   reference: { minImg: 0.05, maxText: 0.75, maxWhite: 0.45, minWhite: 0.03 },
 };
 
+/* ── Print-specific QA checks ────────────────────────────── */
+
+/**
+ * Check typography rules in the rendered page.
+ * - No text element smaller than 9pt (for print legibility)
+ * - No line longer than 75ch
+ * - Report orphans (single-line elements at top of a page)
+ *
+ * @param {import('puppeteer').Page} page
+ * @returns {Promise<Array<{page:number, type:string, detail:string}>>}
+ */
+async function checkTypography(page) {
+  return page.evaluate(() => {
+    const MIN_PT = 9;
+    const MAX_CH = 75;
+    const PX_PER_PT = 96 / 72;
+    const minPx = MIN_PT * PX_PER_PT;
+    const issues = [];
+
+    const pages = document.querySelectorAll('.page');
+    pages.forEach((pageEl, i) => {
+      const pageNum = i + 1;
+      const pageRect = pageEl.getBoundingClientRect();
+
+      // Check all text-bearing elements
+      const textEls = pageEl.querySelectorAll(
+        'p, span, h1, h2, h3, h4, h5, h6, li, td, th, figcaption, blockquote, label, a'
+      );
+      textEls.forEach(el => {
+        if (!el.textContent.trim()) return;
+        const style = getComputedStyle(el);
+        const fontSize = parseFloat(style.fontSize);
+
+        // Font size < 9pt
+        if (fontSize > 0 && fontSize < minPx) {
+          const ptSize = (fontSize / PX_PER_PT).toFixed(1);
+          const tag = el.tagName.toLowerCase();
+          const cls = el.className ? `.${el.className.split(/\s+/)[0]}` : '';
+          issues.push({
+            page: pageNum,
+            type: 'FONT_TOO_SMALL',
+            detail: `<${tag}${cls}> is ${ptSize}pt (min ${MIN_PT}pt)`,
+          });
+        }
+
+        // Line length > 75ch — approximate via element width / ch-width
+        const chWidth = fontSize * 0.5; // rough average character width
+        if (chWidth > 0) {
+          const lineChars = el.clientWidth / chWidth;
+          if (lineChars > MAX_CH && el.clientWidth > 0) {
+            issues.push({
+              page: pageNum,
+              type: 'LINE_TOO_LONG',
+              detail: `~${Math.round(lineChars)}ch (max ${MAX_CH}ch)`,
+            });
+          }
+        }
+      });
+
+      // Orphan detection: first child text block has only 1 visible line
+      const firstText = pageEl.querySelector('p, li, h1, h2, h3');
+      if (firstText) {
+        const rect = firstText.getBoundingClientRect();
+        const lineH = parseFloat(getComputedStyle(firstText).lineHeight) || 20;
+        const lines = rect.height / lineH;
+        // Single line at the very top of page = likely orphan
+        if (lines < 1.5 && rect.top - pageRect.top < 30) {
+          issues.push({
+            page: pageNum,
+            type: 'ORPHAN',
+            detail: `Single-line element at page top: "${firstText.textContent.trim().slice(0, 40)}..."`,
+          });
+        }
+      }
+    });
+
+    return issues;
+  });
+}
+
+/**
+ * Check print-safety rules against the HTML source.
+ * - @page rule must exist
+ * - print-color-adjust: exact must be present
+ * - No clamp() usage (fixed pt sizes required in print)
+ * - overflow: hidden on .page elements
+ *
+ * @param {string} htmlSource - Raw HTML source of the page
+ * @returns {Array<{type:string, detail:string}>}
+ */
+function checkPrintSafety(htmlSource) {
+  const issues = [];
+
+  // Extract all <style> blocks and linked CSS content
+  const styleBlocks = [];
+  const styleRegex = /<style[^>]*>([\s\S]*?)<\/style>/gi;
+  let match;
+  while ((match = styleRegex.exec(htmlSource)) !== null) {
+    styleBlocks.push(match[1]);
+  }
+  const allCSS = styleBlocks.join('\n');
+
+  // @page rule must exist
+  if (!/@page\s*[{:]/.test(allCSS)) {
+    issues.push({ type: 'NO_PAGE_RULE', detail: 'Missing @page rule — required for print layout' });
+  }
+
+  // print-color-adjust: exact
+  if (!/print-color-adjust\s*:\s*exact/.test(allCSS)) {
+    issues.push({ type: 'NO_COLOR_ADJUST', detail: 'Missing print-color-adjust: exact — colors may not print' });
+  }
+
+  // No clamp() — should use fixed pt values in print
+  const clampMatches = allCSS.match(/clamp\s*\(/g);
+  if (clampMatches) {
+    issues.push({
+      type: 'CLAMP_FOUND',
+      detail: `Found ${clampMatches.length} clamp() usage(s) — use fixed pt sizes for print`,
+    });
+  }
+
+  // overflow: hidden on .page
+  if (!/\.page\s*\{[^}]*overflow\s*:\s*hidden/s.test(allCSS)) {
+    issues.push({
+      type: 'PAGE_NO_OVERFLOW_HIDDEN',
+      detail: '.page missing overflow: hidden — content may bleed outside page bounds',
+    });
+  }
+
+  return issues;
+}
+
+/**
+ * Check cover bleed for dark cover pages.
+ * - Background color must extend to edges (no paper-colored border)
+ * - isolation: isolate should be set on cover
+ *
+ * @param {import('puppeteer').Page} page
+ * @returns {Promise<Array<{page:number, type:string, detail:string}>>}
+ */
+async function checkCoverBleed(page) {
+  return page.evaluate(() => {
+    const issues = [];
+    const covers = document.querySelectorAll('.page.cover, .page--cover, .cover');
+    covers.forEach((cover, i) => {
+      const style = getComputedStyle(cover);
+      const pages = document.querySelectorAll('.page');
+      const pageIdx = Array.from(pages).indexOf(cover);
+      const pageNum = pageIdx >= 0 ? pageIdx + 1 : i + 1;
+
+      // Check isolation: isolate
+      if (style.isolation !== 'isolate') {
+        issues.push({
+          page: pageNum,
+          type: 'COVER_NO_ISOLATION',
+          detail: 'Cover missing isolation: isolate — may cause blending artifacts in PDF',
+        });
+      }
+
+      // Check for paper-colored border (padding without matching background)
+      const padding = [
+        parseFloat(style.paddingTop),
+        parseFloat(style.paddingRight),
+        parseFloat(style.paddingBottom),
+        parseFloat(style.paddingLeft),
+      ];
+      const hasPadding = padding.some(p => p > 0);
+      const bg = style.backgroundColor;
+
+      // If cover has padding and a light/transparent background, it has paper border
+      if (hasPadding) {
+        // Parse rgba — if alpha is 0 or color is near-white, flag it
+        const rgba = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        if (rgba) {
+          const [, r, g, b] = rgba.map(Number);
+          const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+          // Bright background + padding = likely paper border showing
+          if (brightness > 200) {
+            issues.push({
+              page: pageNum,
+              type: 'COVER_BLEED_GAP',
+              detail: `Cover has ${Math.max(...padding).toFixed(0)}px padding with light background — paper may show at edges`,
+            });
+          }
+        }
+      }
+    });
+    return issues;
+  });
+}
+
 /**
  * Run overflow detection + density analysis on a built handbook.
  *
@@ -28,7 +219,7 @@ const DENSITY_PROFILES = {
  * @param {string} [options.profile='magazine'] - Density profile name
  * @param {number} [options.port=3851] - HTTP server port
  * @param {number} [options.renderWait=3000] - ms to wait after page load
- * @returns {Promise<{ overflows: Array, density: Array, hasIssues: boolean }>}
+ * @returns {Promise<{ overflows: Array, density: Array, hasIssues: boolean, typography?: Array, printSafety?: Array, coverBleed?: Array }>}
  */
 async function runQA(distDir, options = {}) {
   const {
@@ -146,15 +337,37 @@ async function runQA(distDir, options = {}) {
       entry.warnings = warnings;
     }
 
-    const hasIssues =
-      overflows.length > 0 ||
-      density.some(d => d.warnings.length > 0);
+    const result = { overflows, density, hasIssues: false };
 
-    return { overflows, density, hasIssues };
+    // --- Print-specific checks (--profile print) ---
+    if (profile === 'print') {
+      result.typography = await checkTypography(page);
+
+      // Fetch HTML source for static analysis
+      const htmlSource = await page.content();
+      result.printSafety = checkPrintSafety(htmlSource);
+
+      result.coverBleed = await checkCoverBleed(page);
+    }
+
+    result.hasIssues =
+      overflows.length > 0 ||
+      density.some(d => d.warnings.length > 0) ||
+      (result.typography && result.typography.length > 0) ||
+      (result.printSafety && result.printSafety.length > 0) ||
+      (result.coverBleed && result.coverBleed.length > 0);
+
+    return result;
   } finally {
     if (browser) await browser.close();
     server.close();
   }
 }
 
-module.exports = { runQA, DENSITY_PROFILES };
+module.exports = {
+  runQA,
+  DENSITY_PROFILES,
+  checkTypography,
+  checkPrintSafety,
+  checkCoverBleed,
+};

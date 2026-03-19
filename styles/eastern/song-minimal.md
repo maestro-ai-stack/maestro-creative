@@ -5,6 +5,8 @@ era: eastern
 period: "960–1279"
 tags: [minimal, muted, refined, ceramic, literati]
 formats: [handbook, poster, slides, web]
+tone: contemplative
+mood: serene
 ---
 
 # Song Minimal — The quietest dynasty perfected the art of almost nothing
@@ -81,6 +83,13 @@ Google Fonts import: `Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400`
   --gap-paragraph: 1.3rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Inherently safe — muted, limited palette avoids problematic color pairs
 
 ## Anti-Slop
 

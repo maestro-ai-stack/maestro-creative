@@ -23,6 +23,7 @@ description: |
 - Static print output → `creative-poster` or `creative-handbook`
 - Interactive generative art → `creative-generative-art`
 - Full video editing → use dedicated NLE software
+- Remotion-based video (React compositions, Three.js 3D, AI generation) → `creative-video`
 
 ## Quick Reference
 

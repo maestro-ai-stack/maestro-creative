@@ -5,6 +5,8 @@ era: postmodern
 period: "1960–1975"
 tags: [minimal, monochrome, space, reduction]
 formats: [handbook, poster, slides, web]
+tone: contemplative
+mood: serene
 ---
 
 # Minimalism — What you remove is the design
@@ -81,6 +83,13 @@ Google Fonts import: `@import url('https://fonts.googleapis.com/css2?family=Outf
   --gap-paragraph: 1.5rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Inherently safe — monochrome palette avoids color distinction issues
 
 ## Anti-Slop
 

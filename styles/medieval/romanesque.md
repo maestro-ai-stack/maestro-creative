@@ -5,6 +5,8 @@ era: medieval
 period: "1000–1200"
 tags: [heavy, arch, monumental, earth]
 formats: [handbook, poster, slides, web]
+tone: solemn
+mood: timeless
 ---
 
 # Romanesque — Mass, gravity, and the round arch hewn from living stone
@@ -92,6 +94,13 @@ Google Fonts import: `Cinzel:wght@700&family=Source+Serif+4:wght@400;600&family=
   --gap-paragraph: 1.0rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Inherently safe — monochrome palette avoids color distinction issues
 
 ## Anti-Slop
 

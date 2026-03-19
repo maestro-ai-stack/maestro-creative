@@ -5,6 +5,8 @@ era: modern
 period: "1904–1910"
 tags: [wild-color, flat, bold, liberated]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # Fauvism — Color unchained from description, pure visual joy
@@ -81,6 +83,13 @@ Google Fonts import: `Poppins:wght@600;800&family=Nunito+Sans:wght@400;600&famil
   --gap-paragraph: 1.15rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Verify with deuteranopia simulation — palette uses both red and green tones
 
 ## Anti-Slop
 

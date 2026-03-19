@@ -5,6 +5,8 @@ era: modern
 period: "1750–1850"
 tags: [classical, symmetrical, marble, restrained]
 formats: [handbook, poster, slides, web]
+tone: refined
+mood: balanced
 ---
 
 # Neoclassicism — Rational beauty through classical order
@@ -81,6 +83,13 @@ Google Fonts import: `Playfair+Display:wght@700&family=Lora:wght@400;600&family=
   --gap-paragraph: 1.2rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

@@ -5,6 +5,8 @@ era: digital
 period: "2019–2021"
 tags: [soft, shadow, minimal, extruded]
 formats: [handbook, poster, slides, web]
+tone: contemplative
+mood: serene
 ---
 
 # Neumorphism — Soft extrusion from a monochrome skin
@@ -81,6 +83,13 @@ Google Fonts import: `@import url('https://fonts.googleapis.com/css2?family=Nuni
   --gap-paragraph: 1.2rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Inherently safe — muted, limited palette avoids problematic color pairs
 
 ## Anti-Slop
 

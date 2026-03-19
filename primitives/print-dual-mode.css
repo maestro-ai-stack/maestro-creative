@@ -1,0 +1,67 @@
+/* ═══════════════════════════════════════════════════════════
+   print-dual-mode.css — Reusable A4 Print + Screen Preview
+   maestro-creative primitive
+
+   Usage: @import "print-dual-mode.css";
+   Works with any brand-tokens / theme that sets --paper and --rule.
+   ═══════════════════════════════════════════════════════════ */
+
+/* === CSS PAGED MEDIA — A4 FLUSH === */
+@page { size: 210mm 297mm; margin: 0; }
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  padding: 15mm;
+  position: relative;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+  background: var(--paper, #fff);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* Paper texture — skip on dark pages */
+.page:not(.cover):not(.dark)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  z-index: 1;
+}
+.page > * { position: relative; z-index: 2; }
+
+/* Cover: full-bleed dark, no texture bleed */
+.page.cover {
+  isolation: isolate;
+  z-index: 10;
+}
+
+/* Page footer */
+.page-footer {
+  position: absolute;
+  bottom: var(--margin, 15mm);
+  left: var(--margin, 15mm);
+  right: var(--margin, 15mm);
+  display: flex;
+  justify-content: space-between;
+  font-size: 7pt;
+  color: var(--rule, #ccc);
+  z-index: 2;
+}
+.cover .page-footer { display: none; }
+
+/* === SCREEN PREVIEW === */
+@media screen {
+  body { background: #555; padding: 20px 0; }
+  .page { margin: 20px auto; box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+}
+
+/* === PRINT / PDF === */
+@media print {
+  body { background: white; margin: 0; padding: 0; }
+  .page { margin: 0; box-shadow: none; }
+}

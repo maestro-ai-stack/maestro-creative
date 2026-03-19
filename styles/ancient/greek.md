@@ -5,6 +5,8 @@ era: ancient
 period: "800–31 BCE"
 tags: [classical, proportional, marble, column]
 formats: [handbook, poster, slides, web]
+tone: solemn
+mood: timeless
 ---
 
 # Greek Classical — Harmony through proportion, restraint through reason
@@ -92,6 +94,13 @@ Google Fonts import: `Cormorant+SC:wght@700&family=Cormorant+Garamond:wght@400;5
   --gap-paragraph: 1.1rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Verify with deuteranopia simulation — palette uses both red and green tones
 
 ## Anti-Slop
 

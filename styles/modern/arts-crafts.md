@@ -5,6 +5,8 @@ era: modern
 period: "1860–1910"
 tags: [handmade, organic, medieval-revival, textile]
 formats: [handbook, poster, slides, web]
+tone: warm
+mood: gentle
 ---
 
 # Arts & Crafts — The dignity of handcraft against industrial uniformity
@@ -81,6 +83,13 @@ Google Fonts import: `Cinzel:wght@600;700&family=Spectral:wght@400;600&family=Al
   --gap-paragraph: 1.15rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Verify with deuteranopia simulation — palette uses both red and green tones
 
 ## Anti-Slop
 

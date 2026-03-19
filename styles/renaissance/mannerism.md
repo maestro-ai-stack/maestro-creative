@@ -5,6 +5,8 @@ era: renaissance
 period: "1520–1600"
 tags: [elongated, dramatic, anti-classical, vivid]
 formats: [handbook, poster, slides, web]
+tone: classical
+mood: majestic
 ---
 
 # Mannerism — Elegant distortion that bends classical rules with knowing sophistication
@@ -92,6 +94,13 @@ Google Fonts import: `DM+Serif+Display&family=Lora:wght@400;600&family=Raleway:w
   --gap-paragraph: 1.0rem;
 }
 ```
+
+## Accessibility
+
+- Minimum contrast ratio: 4.5:1 body text, 3:1 large text (WCAG 2.2 AA)
+- Reduced motion: all animations must respect `prefers-reduced-motion: reduce`
+- Touch targets: minimum 44x44px for interactive elements
+- Color-blind safe: Generally safe — verify critical color pairs with a contrast checker
 
 ## Anti-Slop
 

@@ -65,9 +65,28 @@ Each preset defines: color scheme, font pairing, animation easing, slide transit
 - Share design tokens with poster or handbook via brand-tokens
 - Embed generative art sketches as slide backgrounds
 
+## Engines
+
+| Engine | Stack | Best For |
+|--------|-------|----------|
+| `html` | Single HTML file (current default) | Self-contained, no build step, universal |
+| `slidev` | Vue + Markdown | Dev talks, code-heavy presentations, live coding |
+| `motion-canvas` | TypeScript | Programmatic animations, math visualizations |
+
+## Export
+
+```bash
+node $CLI slides export --format pdf     # Static PDF (default)
+node $CLI slides export --format mp4     # Video via Puppeteer + ffmpeg
+node $CLI slides export --format pptx    # PowerPoint (lossy conversion)
+```
+
 ## Gotchas
 
 - Slides are 16:9 aspect ratio. Do not mix with 4:3 content.
 - Keep text minimal — max 6 bullet points per slide, max 8 words per bullet.
 - Animation easing varies by preset feeling (dramatic, techy, playful, professional).
 - Self-contained means fonts are loaded via Google Fonts CDN — needs internet on first load.
+- Slidev requires Node 18+, installs ~200MB deps on first run.
+- Motion Canvas needs TypeScript — plain JS is not supported.
+- PPTX export is lossy — custom CSS, animations, and fonts degrade. Prefer PDF.
