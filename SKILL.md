@@ -1,6 +1,6 @@
 # maestro-creative (创意大师)
 
-> Unified creative toolkit — 11 formats, 54 art styles across 7 eras, one CLI. Generate handbooks, posters, slides, documents, brand assets, web landing pages, generative art, infographics, motion graphics, Remotion video compositions, and AI-powered SVG logos.
+> Unified creative toolkit — 12 formats, 54 art styles across 7 eras, one CLI. Generate handbooks, posters, slides, documents, brand assets, web landing pages, generative art, infographics, motion graphics, Remotion video compositions, AI-powered SVG logos, and AI music (ACE-Step 1.5 on RTX 4090).
 
 ## Quick Reference
 
@@ -42,7 +42,7 @@ creative pdf [--output path] [--open]
 creative improve
 ```
 
-## 11 Formats
+## 12 Formats
 
 | Format | Output | Key Options |
 |--------|--------|-------------|
@@ -57,6 +57,7 @@ creative improve
 | **motion** | MP4/GIF from screenshots | --type, --style, from-slides, from-poster, gif |
 | **video** | Remotion compositions + AI gen | new, render, preview, gen-hero, gen-animate |
 | **logo** | AI SVG generation | gen, from-image, refine (Chat2SVG/OmniSVG/StarVector) |
+| **music** | AI music generation (48kHz stereo) | ACE-Step 1.5 on RTX 4090, instrumental + vocal |
 
 ## Art Styles (7 Eras)
 
