@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Web Landing Page
 
-**CLI**: `node ./cli/creative.js web {command}`
+**CLI**: `bun cli/creative.ts web {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -29,11 +29,11 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=./cli/creative.js
+CLI=cli/creative.ts
 
-node $CLI web new ./site --style art-deco --title "Launch" --title-zh "发布"
-node $CLI web new ./portfolio --style wabi-sabi --title "Portfolio"
-node $CLI build --serve
+bun $CLI web new ./site --style art-deco --title "Launch" --title-zh "发布"
+bun $CLI web new ./portfolio --style wabi-sabi --title "Portfolio"
+bun $CLI build --serve
 ```
 
 ## Presets
@@ -44,8 +44,18 @@ node $CLI build --serve
 | `scroll-story` | GSAP ScrollTrigger + Lenis smooth scroll | Pinned hero, horizontal gallery, narrative scrolling |
 | `3d-hero` | Three.js hero section | Particles, bloom, scroll-fade 3D scenes |
 | `editorial` | CSS scroll-driven animations | Zero JS deps, magazine parallax, lightweight |
+| `shader-hero` | Three.js ShaderMaterial + Fresnel + noise | Distorted sphere/blob with mouse interaction, rim glow |
+| `video-hero` | `<video>` autoplay + GSAP parallax | Full-bleed background video with scroll zoom/pan |
+| `frame-sequence` | Canvas + GSAP ScrollTrigger | Apple-style scroll-driven image sequence (120+ JPGs) |
+| `kinetic-type` | Variable font `wght` axis + scroll | Font weight 100→900 on scroll, per-line stagger |
+| `video-knockout` | WebGL GLSL noise shader + text stroke | Flowing shader colors behind knockout text |
+| `awwwards-full` | All of above: Lenis + GSAP + Three.js + video | Full premium landing page with preloader, cursor, 8+ sections |
 
 Usage: `creative web new <dir> --preset scroll-story --style <slug>`
+
+### Advanced Animation Reference
+See `reference/advanced-animation.md` for copy-paste code patterns for all presets above.
+Demo: `~/maestro/travel/pages/bold_v3.html` (9 sections, all techniques integrated).
 
 ## Key Options
 
@@ -87,3 +97,11 @@ Usage: `creative web new <dir> --preset scroll-story --style <slug>`
 - Lenis conflicts with native `scroll-snap` — disable snap when using `scroll-story` preset.
 - Three.js requires `--gl=angle` for SSR / headless rendering in `3d-hero` preset.
 - CSS scroll-driven animations need Chrome 115+ (polyfill included in `editorial` preset).
+- Video hero: always include `muted playsinline` for autoplay. Use `<source>` with WebM first, MP4 fallback.
+- Video hero target size: 2-5MB for 10-15s at 720p. Use `-movflags +faststart` for streaming.
+- Frame sequence: preload all images into array, reference `images[idx]` — do NOT set `img.src` per frame (causes re-fetch).
+- Scroll-driven video (`vid.currentTime = progress * duration`) has seek lag on H.264 — frame sequence is smoother.
+- Variable fonts: need `@font-face` with `font-weight: 100 900` range. Inter variable works from CDN.
+- GLSL shaders on Three.js r128: no built-in EffectComposer. Fake bloom with CSS `filter: blur()` or upgrade to r150+.
+- Gooey SVG filter: `feColorMatrix values` of `0 0 0 22 -9` controls the goo threshold — lower = more goo.
+- Custom cursor: use `mix-blend-mode: difference` and `cursor: none` on body.

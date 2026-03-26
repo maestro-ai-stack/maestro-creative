@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Motion
 
-**CLI**: `node ./cli/creative.js motion {command}`
+**CLI**: `bun cli/creative.ts motion {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -28,16 +28,16 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=./cli/creative.js
+CLI=cli/creative.ts
 
 # Create from template
-node $CLI motion template ./intro --type intro --style art-nouveau
-node $CLI motion template ./outro --type outro --style bauhaus
+bun $CLI motion template ./intro --type intro --style art-nouveau
+bun $CLI motion template ./outro --type outro --style bauhaus
 
 # Convert existing creative outputs
-node $CLI motion from-slides --dist ./slides/dist --output talk.mp4
-node $CLI motion from-poster --dist ./poster/dist --output reveal.mp4
-node $CLI motion gif --dist ./dist --output animation.gif
+bun $CLI motion from-slides --dist ./slides/dist --output talk.mp4
+bun $CLI motion from-poster --dist ./poster/dist --output reveal.mp4
+bun $CLI motion gif --dist ./dist --output animation.gif
 ```
 
 ## 4 Subcommands

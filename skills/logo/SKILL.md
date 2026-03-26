@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Logo
 
-**CLI**: `node ./cli/creative.js logo {command}`
+**CLI**: `bun cli/creative.ts logo {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -27,16 +27,16 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=./cli/creative.js
+CLI=cli/creative.ts
 
 # Generate SVG logo from text prompt
-node $CLI logo gen --prompt "minimalist mountain peak" --style swiss-modern --output logo.svg
+bun $CLI logo gen --prompt "minimalist mountain peak" --style swiss-modern --output logo.svg
 
 # Vectorize raster image to SVG
-node $CLI logo from-image ./sketch.png --model starVector --output logo.svg
+bun $CLI logo from-image ./sketch.png --model starVector --output logo.svg
 
 # Refine existing SVG (simplify paths, apply style)
-node $CLI logo refine ./rough.svg --style wabi-sabi --simplify --output final.svg
+bun $CLI logo refine ./rough.svg --style wabi-sabi --simplify --output final.svg
 ```
 
 ## 3 Subcommands

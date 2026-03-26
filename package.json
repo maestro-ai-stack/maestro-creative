@@ -3,23 +3,47 @@
   "version": "0.1.0",
   "description": "Unified creative toolkit — handbooks, posters, slides, documents, brand assets",
   "bin": {
-    "creative": "./cli/creative.js"
+    "creative": "cli/creative.ts"
   },
   "scripts": {
-    "test": "node tests/smoke.test.js"
+    "dev": "bun cli/creative.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "bun tests/smoke.test.ts",
+    "eval": "bun tests/eval/runners/run-suite.ts --no-vlm",
+    "eval:full": "bun tests/eval/runners/run-suite.ts --vlm",
+    "eval:ab": "bun tests/eval/runners/run-ab.ts",
+    "eval:baseline": "bun tests/eval/runners/run-suite.ts --no-vlm --save-baseline",
+    "eval:regression": "bun tests/eval/runners/run-suite.ts --no-vlm --check-regression"
   },
   "keywords": [
-    "design", "handbook", "poster", "slides", "brand",
-    "print", "pdf", "css-paged-media", "eleventy", "creative"
+    "design",
+    "handbook",
+    "poster",
+    "slides",
+    "brand",
+    "print",
+    "pdf",
+    "css-paged-media",
+    "eleventy",
+    "creative"
   ],
   "author": "Maestro AI <hello@maestro.onl>",
   "license": "MIT",
   "homepage": "https://maestro.onl",
   "repository": {
     "type": "git",
-    "url": "https://github.com/maestro-ai-tech/maestro-creative"
+    "url": "https://github.com/maestro-ai-stack/maestro-creative"
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.15.3",
+    "jsdom": "^29.0.0",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
   }
 }

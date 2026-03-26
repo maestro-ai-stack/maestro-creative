@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Infographic
 
-**CLI**: `node ./cli/creative.js infographic {command}`
+**CLI**: `bun cli/creative.ts infographic {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -27,12 +27,12 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=./cli/creative.js
+CLI=cli/creative.ts
 
-node $CLI infographic new ./viz --layout vertical --style pop-art --size poster
-node $CLI infographic new ./stats --layout dashboard --style swiss-modern --size A4
-node $CLI build --serve
-node $CLI pdf --open
+bun $CLI infographic new ./viz --layout vertical --style pop-art --size poster
+bun $CLI infographic new ./stats --layout dashboard --style swiss-modern --size A4
+bun $CLI build --serve
+bun $CLI pdf --open
 ```
 
 ## 3 Layouts
@@ -83,7 +83,7 @@ sankey, force-directed graph, geographic choropleth, timeline.
 Scaffold a single chart component:
 
 ```bash
-node $CLI infographic chart <type> <dir>
+bun $CLI infographic chart <type> <dir>
 ```
 
 | Type | D3 Module | Notes |

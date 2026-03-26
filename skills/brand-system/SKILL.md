@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Brand System (Orchestrator)
 
-**CLI**: `node ./cli/creative.js brand {command}`
+**CLI**: `bun cli/creative.ts brand {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -33,13 +33,13 @@ For single-format tasks, go directly to the specific skill:
 ## Quick Reference
 
 ```bash
-CLI=./cli/creative.js
+CLI=cli/creative.ts
 
 # Generate logo variants from source
-node $CLI brand generate ./assets --source logo.png
+bun $CLI brand generate ./assets --source logo.png
 
 # Initialize multi-format brand project
-node $CLI brand init ./my-brand --style art-nouveau --name "森径" --name-en "SENJING"
+bun $CLI brand init ./my-brand --style art-nouveau --name "森径" --name-en "SENJING"
 ```
 
 ## The 7 Format Skills

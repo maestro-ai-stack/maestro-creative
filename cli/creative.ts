@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * creative — Unified CLI for maestro-creative
  *
@@ -6,7 +6,7 @@
  *   creative <format> <command> [options]
  *   creative <shared-command> [options]
  *
- * Formats: handbook, poster, slides, doc, brand, web, generative, infographic, motion, social, business-card, packaging
+ * Formats: handbook, poster, slides, doc, brand, web, generative, infographic, motion, social, business-card, packaging, email
  * Shared:  build, qa, pdf, improve, help
  * Style:   style list|info|search
  * Tokens:  brand-tokens <style-slug> [--output dir] [--brand-name "X"] [--brand-name-en "Y"]
@@ -69,6 +69,9 @@ const HELP = `
 
   \x1b[33mpackaging\x1b[0m    Product packaging layouts (box, label, bag, bottle)
     new <dir>          Generate flat/unfolded packaging template
+
+  \x1b[33memail\x1b[0m        HTML email templates (newsletter, announcement, transactional, invite)
+    new <dir>          Generate email HTML (--style, --title, --template)
 
   \x1b[33mbrand-suite\x1b[0m  Complete brand material suite from one art style
     new <dir>          Generate all formats (web, poster, slides, handbook, guide, social, card)
@@ -180,6 +183,7 @@ const FORMATS: Record<string, () => FormatModule> = {
   'business-card': () => require('../formats/business-card').default ?? require('../formats/business-card'),
   packaging:       () => require('../formats/packaging').default ?? require('../formats/packaging'),
   'brand-suite':   () => require('../formats/brand-suite').default ?? require('../formats/brand-suite'),
+  email:           () => require('../formats/email').default ?? require('../formats/email'),
 };
 
 // Shared commands that auto-detect format

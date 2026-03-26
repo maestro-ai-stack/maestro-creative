@@ -33,13 +33,13 @@ function goTo(next) {
         //   5. Clear inline overrides + add .active in ONE sync block
         //      Browser: previous=-100%, new=0% (from .active) → transition fires ✓
         //      If you reflow between 4 and 5, CSS default (100%) becomes prev state → wrong direction
-        slides[next].style.transition = 'none';
-        slides[next].style.transform  = 'translateY(-100%)';
-        slides[next].style.visibility = 'visible';
-        slides[next].offsetHeight;          // commit -100%
-        slides[next].style.transition = '';
-        slides[next].style.transform  = ''; // ← clear inline   } atomic:
-        slides[next].style.visibility = ''; // ← clear inline   } no reflow
+        (slides[next] ).style.transition = 'none';
+        (slides[next] ).style.transform  = 'translateY(-100%)';
+        (slides[next] ).style.visibility = 'visible';
+        (slides[next] ).offsetHeight;          // commit -100%
+        (slides[next] ).style.transition = '';
+        (slides[next] ).style.transform  = ''; // ← clear inline   } atomic:
+        (slides[next] ).style.visibility = ''; // ← clear inline   } no reflow
         slides[next].classList.add('active'); //  CSS 0% wins    } between these
         slides[prev].classList.remove('active');
     }

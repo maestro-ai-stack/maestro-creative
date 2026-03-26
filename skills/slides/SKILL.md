@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Slides
 
-**CLI**: `node ./cli/creative.js slides {command}`
+**CLI**: `bun cli/creative.ts slides {command}`
 **Styles**: 12 slide presets + 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -27,12 +27,12 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=./cli/creative.js
+CLI=cli/creative.ts
 
-node $CLI slides new ./deck --preset bold-signal --title "Quarterly Review"
-node $CLI slides new ./pitch --preset swiss-modern --title-zh "融资路演"
-node $CLI build --serve
-node $CLI pdf --open
+bun $CLI slides new ./deck --preset bold-signal --title "Quarterly Review"
+bun $CLI slides new ./pitch --preset swiss-modern --title-zh "融资路演"
+bun $CLI build --serve
+bun $CLI pdf --open
 ```
 
 ## 12 Presets
@@ -76,9 +76,9 @@ Each preset defines: color scheme, font pairing, animation easing, slide transit
 ## Export
 
 ```bash
-node $CLI slides export --format pdf     # Static PDF (default)
-node $CLI slides export --format mp4     # Video via Puppeteer + ffmpeg
-node $CLI slides export --format pptx    # PowerPoint (lossy conversion)
+bun $CLI slides export --format pdf     # Static PDF (default)
+bun $CLI slides export --format mp4     # Video via Puppeteer + ffmpeg
+bun $CLI slides export --format pptx    # PowerPoint (lossy conversion)
 ```
 
 ## Gotchas

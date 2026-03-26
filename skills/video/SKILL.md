@@ -8,7 +8,7 @@ description: |
 
 # maestro-creative · Video
 
-**CLI**: `node ./cli/creative.js video {command}`
+**CLI**: `bun cli/creative.ts video {command}`
 **Styles**: 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
 
 ## When to Use
@@ -28,16 +28,16 @@ description: |
 ## Quick Reference
 
 ```bash
-CLI=./cli/creative.js
+CLI=cli/creative.ts
 
 # Remotion composition
-node $CLI video new ./brand-video --style bauhaus --duration 15
-node $CLI video render ./brand-video --output brand.mp4
-node $CLI video preview ./brand-video
+bun $CLI video new ./brand-video --style bauhaus --duration 15
+bun $CLI video render ./brand-video --output brand.mp4
+bun $CLI video preview ./brand-video
 
 # AI video generation
-node $CLI video gen-hero --prompt "aerial yunnan terraces" --model wan2.1 --output hero.mp4
-node $CLI video gen-animate --image ./still.png --model svd --output animated.mp4
+bun $CLI video gen-hero --prompt "aerial yunnan terraces" --model wan2.1 --output hero.mp4
+bun $CLI video gen-animate --image ./still.png --model svd --output animated.mp4
 ```
 
 ## 5 Subcommands
