@@ -154,6 +154,7 @@ const HELP = `
   creative social new ./cards --style art-deco --platform all --brand-name "Luxe" --tagline "Refined Living"
   creative business-card new ./bcard --style bauhaus --brand-name "Studio" --name "Jane Doe" --title "Founder"
   creative packaging new ./pkg --style art-nouveau --type bottle --brand-name "Verdant" --product "Olive Oil"
+  creative email new ./emails --style art-deco --title "Acme Inc" --template newsletter
   creative brand-suite new ./wuyin --style ink-wash --brand-name "\u96fe\u9690" --brand-name-en "WUYIN" \\
     --tagline "\u5c71\u96fe\u4e4b\u95f4\uff0c\u4e00\u53f6\u77e5\u79cb" --industry "artisan tea"
   creative brand-tokens art-nouveau --brand-name "\u68ee\u5f84" --brand-name-en "SENJING"
