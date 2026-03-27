@@ -1,8 +1,7 @@
-# maestro-creative
-
-> 创意大师 — Unified creative toolkit for AI agents and designers. Handbooks, posters, slides, documents, and brand assets from one CLI.
-
-**[maestro.onl](https://maestro.onl)** | [Spec](docs/) | [Examples](examples/)
+<p align="center"><img src=".github/maestro-logo.png" alt="Maestro" width="120" /></p>
+<h1 align="center">maestro-creative</h1>
+<p align="center"><strong>创意大师 — Unified creative toolkit for AI agents and designers. Handbooks, posters, slides, documents, and brand assets from one CLI.</strong></p>
+<p align="center"><a href="https://maestro.onl"><img src="https://img.shields.io/badge/maestro.onl-website-blue" alt="maestro.onl" /></a></p>
 
 ---
 
@@ -88,3 +87,5 @@ maestro-creative/
 ## License
 
 MIT — Maestro AI Pte. Ltd.
+
+<p align="center">Built by <a href="https://maestro.onl">Maestro</a> — Singapore AI product studio.</p>
