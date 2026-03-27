@@ -6,93 +6,115 @@ description: |
   Part of maestro-creative toolkit. CLI: creative handbook {command}.
 ---
 
-# maestro-creative · Handbook
+# Handbook — Design Intelligence
 
-**CLI**: `bun cli/creative.ts handbook {command}`
-**Styles**: 6 legacy themes OR 54 art styles via `--style <slug>`. See `_creative-shared/style-system.md`.
+> Design foundation: [Impeccable](~/.claude/skills/frontend-design/SKILL.md) aesthetic system.
+> Style system: 54 art styles via [style-system.md](../_creative-shared/style-system.md).
+> **Parent skill**: [`handbook`](~/maestro/maestro-skills/skills/handbook/SKILL.md) — 485 lines of deep design intelligence. **READ IT FIRST.**
 
-## When to Use
+## Design Philosophy
 
-- Multi-page printed booklet (4–48 pages, A4, saddle-stitch binding)
-- Travel guides, product catalogs, science handbooks, food guides, outdoor manuals
-- Bilingual CJK+Latin content with editorial magazine quality
-- PDF output via Puppeteer + pagedjs-cli
+A handbook is **sequential reading** — designed for page turns, not glances.
 
-## When NOT to Use
+1. **Each page is a composition, each spread is a canvas** — The reader sees two pages at once. Left and right must balance visually.
+2. **Layout-first, content-second** — Decide page primitives and density before writing content. Content that doesn't fit should be cut, not crammed.
+3. **The parent skill is the source of truth** — This skill adds style system connection and CLI scaffolding. The deep intelligence (7 primitives, 6 themes, 5 use-cases, CJK rules, overflow prevention) lives in the parent. ALWAYS read it first.
+4. **Print is unforgiving** — Overflow = lost content. Bleed errors = white edges. Font failures = fallback rendering.
 
-- Single-page poster or flyer → `creative-poster`
-- Screen-only presentation → `creative-slides`
-- Data-heavy visualization → `creative-infographic`
-- Web-first landing page → `creative-web-landing`
+## Parent Skill Contents
 
-## Quick Reference
+| Component | Content |
+|-----------|---------|
+| **7 Page Primitives** | hero-page, intro-page, card-grid, deep-block, feature-spread, reference-page, cover |
+| **6 Themes** | editorial-classic, science-clean, natural-luxe, vivid-pop, avant-garde, monochrome-minimal |
+| **5 Use-Cases** | travel, science, food, product, outdoor — with YAML schemas |
+| **CJK Typography** | 5 bilingual rules: size ratio, color contrast, alignment, adjacency, font pairing |
+| **Overflow Prevention** | 4-tier: prevent → elastic → truncate → expand |
+| **Density Targets** | Magazine: 50-60% image, 25-35% text, 10-20% whitespace |
+
+**Do NOT duplicate.** Read the parent, then return here for the knowledge pipeline.
+
+## What This Skill Adds
+
+1. **Style → Theme mapping** — How 54 art styles override the 6 legacy themes
+2. **Knowledge pipeline** — Which files to read and when
+3. **CLI scaffolding** — `creative handbook init` with `--style`
+4. **Cross-format integration** — Handbook tokens connecting to other formats
+
+## Design-First Workflow
+
+### Phase 1: INSPIRE
+```bash
+bun scripts/inspire.ts --style <slug>
+```
+**Read in order:**
+1. `~/maestro/maestro-skills/skills/handbook/SKILL.md` — Parent skill
+2. `_creative-shared/anti-slop.md` — Universal quality gates
+3. `styles/{era}/{slug}.md` — Design DNA + palette
+4. `knowledge/workflows/style-to-format-matrix.md` — Handbook column
+
+### Phase 2: DESIGN
+1. **Use-case** — travel / science / food / product / outdoor
+2. **Theme or style** — Legacy theme (6) OR art style slug (54, overrides theme)
+3. **Page sequence** — Which primitives per chapter, how many chapters
+4. **Content density** — Magazine (image-heavy) vs reference (text-heavy)
+5. **Language split** — Chinese-primary? English-primary? 50/50?
+
+### Phase 3: BUILD
+```bash
+bun scripts/scaffold.ts ./guide --use-case travel --style editorial-classic \
+  --title-zh "云南慢游" --chapters "kunming,dali,tengchong"
+```
+After scaffolding: edit YAML in `src/_data/cities/`, add images, `build --serve`.
+
+### Phase 4: QA
+```bash
+bun scripts/qa.ts ./guide
+```
+- [ ] No overflow (scrollHeight ≤ clientHeight on every `.page`)
+- [ ] Page count ÷ 4 (saddle-stitch)
+- [ ] Every `zh` block has matching `en`
+- [ ] Fonts rendered (not fallback — check after 5s delay)
+
+## Required Reading
+
+| When | File | Extract |
+|------|------|---------|
+| **Always (first)** | `~/maestro/maestro-skills/skills/handbook/SKILL.md` | Primitives, themes, overflow, CJK |
+| Always | `_creative-shared/anti-slop.md` | All rules |
+| Style specified | `styles/{era}/{slug}.md` | Design DNA, palette |
+| Style specified | `knowledge/workflows/style-to-format-matrix.md` | Handbook column |
+| Typography | `knowledge/principles/typography.md` | Type scale, CJK body |
+| Grid | `knowledge/principles/grid-systems.md` | A4 grids, bleed, columns |
+| Print | `knowledge/principles/print-rules.md` | @page, Puppeteer, dual-mode CSS |
+
+## Gotchas
+
+1. **Print overflow is LOST content** — `overflow: hidden` on `.page`. Run `qa` before every export.
+2. **8pt grid** — Use 8pt increments. 4pt only for fine card padding.
+3. **CJK font loading: 5s** — Puppeteer wait after `networkidle0`. Noto Serif SC ~5MB.
+4. **Page count ÷ 4** — Saddle-stitch. Add blank pages if needed.
+5. **pt/mm only** — Never `rem`/`px` for print. `clamp()` meaningless in PDF.
+6. **`print-color-adjust: exact`** — Both `-webkit-` prefix AND unprefixed.
+7. **Parent skill has 10+ more gotchas** — Read it for the complete list.
+
+## CLI Quick Reference
 
 ```bash
 CLI=cli/creative.ts
 
-# Initialize a new handbook project
 bun $CLI handbook init ./guide --use-case travel --theme editorial-classic \
-  --title-zh "云南慢游" --chapters "kunming,dali,tengchong" --wireframe
-
-# Build and preview
+  --title-zh "标题" --chapters "ch1,ch2,ch3" --wireframe
 bun $CLI build --serve
-
-# Export to PDF
 bun $CLI pdf --open
-
-# Run QA checks
 bun $CLI qa --profile magazine
+bun $CLI inspire --style art-deco --format handbook
 ```
-
-## Key Options
 
 | Option | Values | Default |
 |--------|--------|---------|
 | `--use-case` | travel, science, food, product, outdoor | travel |
-| `--theme` | editorial-classic, science-clean, natural-luxe, vivid-pop, avant-garde, monochrome-minimal | editorial-classic |
-| `--style` | Any of 54 art style slugs (overrides --theme) | — |
-| `--chapters` | Comma-separated chapter slugs | — |
+| `--theme` | 6 legacy themes | editorial-classic |
+| `--style` | 54 art style slugs (overrides theme) | — |
+| `--chapters` | Comma-separated slugs | — |
 | `--wireframe` | Generate placeholder SVGs | false |
-| `--title-zh` | Chinese title | — |
-| `--title-en` | English title | — |
-
-## Workflow
-
-1. `handbook init` scaffolds: Eleventy config, YAML data files, page templates, CSS
-2. Edit YAML in `src/_data/cities/` (one file per chapter)
-3. Add images to `src/assets/images/{city}/`
-4. `build --serve` for live preview at localhost
-5. `qa` checks overflow, contrast, bilingual completeness
-6. `pdf` exports via Puppeteer → pagedjs-cli
-
-## Page Primitives (7)
-
-| Primitive | Purpose |
-|-----------|---------|
-| hero-page | Full-bleed image + title overlay |
-| intro-page | City overview, stats sidebar, map |
-| card-grid | 3–6 cards (spots, food, activities) |
-| deep-block | Long-form essay with pull quotes |
-| feature-spread | Thematic two-page spread |
-| reference-page | Practical info, contacts, packing list |
-| cover | Front/back cover with bleed |
-
-## Chapter Structure (Travel use-case)
-
-5 pages per chapter/city: Hero → Intro → Spots → Food → History.
-Extra pages: feature spreads, practical info, itinerary summary.
-
-## Composability
-
-- Feed handbook pages into `creative-motion from-slides` for video walkthrough
-- Extract single pages as poster with `creative-poster`
-- Brand tokens shared via `core/brand-tokens.js`
-
-## Gotchas
-
-- Print overflow is invisible — content that overflows is LOST. Run `qa` before every PDF export.
-- Use 8pt grid (not 4pt) for print spacing. 4pt only for fine card padding.
-- Puppeteer needs 5s font-loading wait for CJK fonts. Do not reduce.
-- `--wireframe` generates placeholder SVGs — replace before final PDF.
-- Page count must be divisible by 4 for saddle-stitch binding.
-- Design tokens: use `pt` and `mm` for print, never `rem` or `px`.
